@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in Netloom does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+  - type: input
+    id: version
+    attributes:
+      label: Netloom version
+      description: The output of `netloom version`
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: macOS 15 on Apple silicon, KiCad 10.0.6 / Ubuntu 24.04 with Docker
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Schematic, PCB, 3D, Simulation, Agent, Parts, Install or update, Other]
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: From `netloom logs` or the Log panel in the app, if relevant
+      render: text

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# the user-level gitignore excludes **/src/; the client sources live here
+!src/
+e2e-results/
+playwright-report/

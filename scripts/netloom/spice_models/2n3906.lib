@@ -1,0 +1,4 @@
+* 2N3906 general-purpose PNP transistor.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Nodes: collector base emitter (Q<name> c b e Q2N3906)
+.model Q2N3906 PNP(Is=1.4f Bf=180 Br=4 Vaf=18 Ikf=0.08 Rb=10 Rc=2.5 Re=0.5 Cje=8p Cjc=7p Tf=0.5n Tr=70n)

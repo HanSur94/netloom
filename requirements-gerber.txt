@@ -1,0 +1,3 @@
+# Gerber view of a fab output folder (scripts/netloom/gerber_svg.py).
+# Only rendering Gerber/drill files to SVG needs it; pinned for a fresh machine:
+gerbonara>=1.6,<2

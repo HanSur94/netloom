@@ -1,0 +1,12 @@
+{
+  "meta": { "name": "E2E small", "version": 5 },
+  "schematic": {
+    "wire": "#d81b60",
+    "pin_name": "#00897b",
+    "background": "#101820"
+  },
+  "board": {
+    "copper": { "f": "#ff8f00", "b": "#3949ab" },
+    "pad_through_hole": "#c8c800"
+  }
+}

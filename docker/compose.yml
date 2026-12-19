@@ -1,0 +1,35 @@
+# Netloom as one container. From the repository root:
+#   docker compose -f docker/compose.yml up -d --build
+# then open http://localhost:8765/
+#
+# Settings, from the shell or from a settings file passed with --env-file:
+#   NETLOOM_PORT       port on the host, default 8765
+#   NETLOOM_BIND       address on the host the port is published on, default 127.0.0.1
+#                      (this machine only). Netloom has no login: whoever reaches the port
+#                      can read and change the projects. Set 0.0.0.0 only on a network you
+#                      trust, such as a tailnet.
+#   NETLOOM_PROJECTS   folder on the host that holds the projects, as an absolute path;
+#                      default docker/projects
+#   NETLOOM_VIEW_HOSTS names and addresses the page may be opened under, comma separated.
+#                      Netloom refuses any other Host header; localhost always works.
+name: netloom
+services:
+  netloom:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: netloom:local
+    container_name: netloom
+    platform: linux/amd64
+    restart: unless-stopped
+    ports:
+      - "${NETLOOM_BIND:-127.0.0.1}:${NETLOOM_PORT:-8765}:8765"
+    environment:
+      NETLOOM_VIEW_HOSTS: "${NETLOOM_VIEW_HOSTS:-}"
+    volumes:
+      - "${NETLOOM_PROJECTS:-./projects}:/projects"
+      - netloom-state:/home/kicad/.netloom
+      - claude-state:/home/kicad/.claude        # the Claude Code sign-in
+volumes:
+  netloom-state:
+  claude-state:

@@ -1,0 +1,16 @@
+# The DeepAgents harness for the in-app agent (settings: agent.harness=deepagents).
+# Install into an ISOLATED venv — it upgrades langchain-core to 1.x and would
+# break other projects that share the system interpreter:
+#
+#   python3 -m venv .venv-deepagents
+#   .venv-deepagents/bin/pip install -r requirements-deepagents.txt
+#   .venv-deepagents/bin/python scripts/netloom/netloom.py <project> [port]
+#
+# The MCP server (scripts/netloom/mcp_server.py) needs fastmcp; the venv has it too.
+#
+deepagents==0.7.32
+langchain-openai==1.7.3
+
+# optional, only for a future DeepAgent-over-MCP path; currently incompatible
+# with the mcp 2.x that fastmcp 4.x pulls in (ImportError: RequestContext):
+# langchain-mcp-adapters==0.3.2

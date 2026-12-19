@@ -1,0 +1,7 @@
+{
+  "netloom_version": "v0.10.0",
+  "rows": [
+    {"name": "rc_led_zone", "layers": 2, "routed": false, "drc_errors": 3, "drc_clean": false, "tracks": 20, "vias": 2, "seconds": 9.5, "error": null},
+    {"name": "rc_led", "layers": 2, "routed": true, "drc_errors": 0, "drc_clean": true, "tracks": 14, "vias": 1, "seconds": 4.2, "error": null}
+  ]
+}

@@ -1,0 +1,7 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+C1,100nF,C_0402_1005Metric,10.5,-20.25,90,top
+C2,100nF,C_0402_1005Metric,12,-20.25,270,top
+R1,10k,R_0402_1005Metric,15,-22,0,top
+U1,STM32G030F6P6,TSSOP-20_4.4x6.5mm_P0.65mm,30,-30,180,top
+C3,1uF,C_0603_1608Metric,40.125,-35,30,bottom
+J1,Conn_01x02,PinHeader_1x02_P2.54mm_Vertical,50,-10,0,top

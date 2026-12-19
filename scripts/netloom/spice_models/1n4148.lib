@@ -1,0 +1,4 @@
+* 1N4148 small-signal switching diode.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Nodes: anode cathode (D<name> anode cathode D1N4148)
+.model D1N4148 D(Is=2.7n N=1.8 Rs=0.6 Cjo=4p M=0.33 Vj=0.6 Bv=100 Ibv=100n Tt=11n)

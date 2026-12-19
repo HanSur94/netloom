@@ -1,0 +1,13 @@
+NE555 Precision Timer
+5 Pin Configuration and Functions
+D, P, PS or PW package, 8-pin PDIP, SOIC, SOP, TSSOP (Top View)
+PIN NAME NO. I/O DESCRIPTION
+GND 1 - Ground
+TRIG 2 I Start of timing input
+OUT 3 O High current timer output signal
+RESET 4 I Active low reset input
+CONT 5 I/O Controls comparator thresholds
+THRES 6 I End of timing input
+DISCH 7 O Open collector output to discharge timing capacitor
+VCC 8 - Input supply voltage, 4.5 V to 16 V
+Mechanical data: D (R-PDSO-G8) plastic small outline package, dimensions in millimeters, pitch 1.27

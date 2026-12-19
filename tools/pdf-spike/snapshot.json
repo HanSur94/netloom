@@ -1,0 +1,141 @@
+{
+  "candidates": [
+    "Amplifier_Operational:LM358",
+    "Device:C",
+    "Device:C_Polarized",
+    "Device:C_Small",
+    "Device:Crystal",
+    "Device:D",
+    "Device:Fuse",
+    "Device:L",
+    "Device:LED",
+    "Device:R",
+    "Device:R_Potentiometer",
+    "Device:R_Small",
+    "power:+12V",
+    "power:+3V3",
+    "power:+5V",
+    "power:-5V",
+    "power:GND",
+    "power:VCC"
+  ],
+  "results": [
+    {
+      "library_matches": 5,
+      "mismatches": [
+        {
+          "detail": "Device:R != Device:C",
+          "kind": "wrong_library",
+          "reference": "C1",
+          "scope": "symbol"
+        }
+      ],
+      "pdf": "divider-power.pdf",
+      "symbols": {
+        "found": 6,
+        "labelled": 6,
+        "library_matches": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 6
+      },
+      "symbols_found": 6,
+      "texts": {
+        "found": 3,
+        "labelled": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 3
+      },
+      "texts_found": 3,
+      "wire_count": 5,
+      "wires_found": 5
+    },
+    {
+      "library_matches": 2,
+      "mismatches": [
+        {
+          "detail": "Device:C_Polarized != Amplifier_Operational:LM358",
+          "kind": "wrong_library",
+          "reference": "U1",
+          "scope": "symbol"
+        },
+        {
+          "detail": "Device:C_Polarized != Amplifier_Operational:LM358",
+          "kind": "wrong_library",
+          "reference": "U1",
+          "scope": "symbol"
+        }
+      ],
+      "pdf": "dual-opamp-multiunit.pdf",
+      "symbols": {
+        "found": 5,
+        "labelled": 5,
+        "library_matches": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 5
+      },
+      "symbols_found": 6,
+      "texts": {
+        "found": 4,
+        "labelled": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 4
+      },
+      "texts_found": 4,
+      "wire_count": 4,
+      "wires_found": 4
+    },
+    {
+      "library_matches": 6,
+      "mismatches": [
+        {
+          "detail": "Device:R != Device:C",
+          "kind": "wrong_library",
+          "reference": "C1",
+          "scope": "symbol"
+        },
+        {
+          "detail": "Device:R != Device:C",
+          "kind": "wrong_library",
+          "reference": "C2",
+          "scope": "symbol"
+        },
+        {
+          "detail": "Device:R != Device:C",
+          "kind": "wrong_library",
+          "reference": "C3",
+          "scope": "symbol"
+        },
+        {
+          "detail": "Device:R != Device:C",
+          "kind": "wrong_library",
+          "reference": "C4",
+          "scope": "symbol"
+        }
+      ],
+      "pdf": "dense-grid.pdf",
+      "symbols": {
+        "found": 11,
+        "labelled": 11,
+        "library_matches": 6,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 11
+      },
+      "symbols_found": 11,
+      "texts": {
+        "found": 9,
+        "labelled": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 9
+      },
+      "texts_found": 9,
+      "wire_count": 20,
+      "wires_found": 20
+    }
+  ]
+}

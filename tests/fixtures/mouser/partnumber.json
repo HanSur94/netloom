@@ -1,0 +1,29 @@
+{
+  "Errors": [],
+  "SearchResults": {
+    "NumberOfResult": 2,
+    "Parts": [
+      {
+        "Availability": "1,234 In Stock",
+        "ManufacturerPartNumber": "LM358DR",
+        "MouserPartNumber": "595-LM358DR",
+        "Manufacturer": "Texas Instruments",
+        "PriceBreaks": [
+          {"Quantity": 1000, "Price": "$0.30", "Currency": "USD"},
+          {"Quantity": 1, "Price": "$0.52", "Currency": "USD"},
+          {"Quantity": 10, "Price": "$0.431", "Currency": "USD"}
+        ]
+      },
+      {
+        "Availability": "None",
+        "ManufacturerPartNumber": "NE555P",
+        "MouserPartNumber": "595-NE555P",
+        "Manufacturer": "Texas Instruments",
+        "PriceBreaks": [
+          {"Quantity": 1, "Price": "0,52 €", "Currency": "EUR"},
+          {"Quantity": 100, "Price": "0,40 €", "Currency": "EUR"}
+        ]
+      }
+    ]
+  }
+}

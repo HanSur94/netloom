@@ -1,0 +1,28 @@
+{
+  "models": [
+    {"values": ["1N4148"], "lib_ids": ["Diode:1N4148"], "file": "1n4148.lib", "name": "D1N4148", "kind": "diode"},
+    {"values": ["1N5819"], "lib_ids": ["Diode:1N5819"], "file": "1n5819.lib", "name": "D1N5819", "kind": "diode"},
+    {"values": ["red LED"], "lib_ids": ["Device:LED_Red"], "file": "led_red.lib", "name": "DLED_RED", "kind": "diode"},
+    {"values": ["green LED"], "lib_ids": ["Device:LED_Green"], "file": "led_green.lib", "name": "DLED_GREEN", "kind": "diode"},
+    {"values": ["2N3904"], "lib_ids": ["Transistor_BJT:2N3904"], "file": "2n3904.lib", "name": "Q2N3904", "kind": "npn"},
+    {"values": ["2N3906"], "lib_ids": ["Transistor_BJT:2N3906"], "file": "2n3906.lib", "name": "Q2N3906", "kind": "pnp"},
+    {"values": ["BSS138"], "lib_ids": ["Transistor_FET:BSS138"], "file": "bss138.lib", "name": "MBSS138", "kind": "nmos"},
+    {"values": ["AO3400"], "lib_ids": ["Transistor_FET:AO3400"], "file": "ao3400.lib", "name": "MAO3400", "kind": "nmos"},
+    {"values": ["LM358"], "lib_ids": ["Amplifier_Operational:LM358"], "file": "lm358.lib", "name": "LM358", "kind": "opamp"},
+    {"values": ["opamp"], "lib_ids": ["Amplifier_Operational:Generic"], "file": "opamp.lib", "name": "OPAMP_IDEAL", "kind": "opamp"},
+    {"values": ["AMS1117-3.3"], "lib_ids": ["Regulator_Linear:AMS1117-3.3"], "file": "ams1117-3.3.lib", "name": "AMS1117_3V3", "kind": "regulator"},
+    {"values": ["PC817"], "lib_ids": ["Isolator:PC817"], "file": "pc817.lib", "name": "PC817", "kind": "optocoupler"},
+    {"values": ["2N7002"], "lib_ids": ["Transistor_FET:2N7002"], "file": "2n7002.lib", "name": "M2N7002", "kind": "nmos",
+     "source": "Diodes Incorporated 2N7002 datasheet, DS11303 Rev. 29", "origin": "Specs partly from kicad-happy (MIT); behavioural model written in-house.",
+     "check": {"figure": "Rds(on) at Vgs=10 V, Id=500 mA", "vgs": 10, "value": 2.0, "tolerance": 0.2}},
+    {"values": ["SI2302"], "lib_ids": ["Transistor_FET:Si2302CDS", "Transistor_FET:SI2302"], "file": "si2302.lib", "name": "MSI2302", "kind": "nmos",
+     "source": "Vishay Si2302CDS datasheet, document 68750 Rev. B", "origin": "Specs come from the datasheet only; behavioural model written in-house.",
+     "check": {"figure": "Rds(on) at Vgs=4.5 V, Id=3.6 A", "vgs": 4.5, "value": 0.05, "tolerance": 0.2}},
+    {"values": ["AO3401", "AO3401A"], "lib_ids": ["Transistor_FET:AO3401A", "Transistor_FET:AO3401"], "file": "ao3401.lib", "name": "MAO3401", "kind": "pmos",
+     "source": "Alpha & Omega Semiconductor AO3401A datasheet, Rev. 4", "origin": "Specs come from the datasheet only; behavioural model written in-house.",
+     "check": {"figure": "Rds(on) at Vgs=-4.5 V, Id=-4 A", "vgs": -4.5, "value": 0.05, "tolerance": 0.2}},
+    {"values": ["BSS84"], "lib_ids": ["Transistor_FET:BSS84"], "file": "bss84.lib", "name": "MBSS84", "kind": "pmos",
+     "source": "Nexperia BSS84 datasheet, Rev. 11", "origin": "Specs partly from kicad-happy (MIT); behavioural model written in-house.",
+     "check": {"figure": "Rds(on) at Vgs=-5 V, Id=-100 mA", "vgs": -5, "value": 6.0, "tolerance": 0.2}}
+  ]
+}

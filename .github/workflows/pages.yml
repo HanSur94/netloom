@@ -1,0 +1,45 @@
+name: pages
+
+# The product page https://hansur94.github.io/netloom/ : site/ plus a copy of install.sh, so
+# `curl -fsSL https://hansur94.github.io/netloom/install.sh | bash` serves the installer of master.
+# Runs only in the public repository (Pages needs it); Settings > Pages > Source must be "GitHub Actions".
+on:
+  push:
+    branches: [master]
+    paths: [site/**, install.sh, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'HanSur94/netloom'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -R site/. _site/
+          rm -rf _site/.preview
+          cp install.sh _site/install.sh
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

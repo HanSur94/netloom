@@ -1,0 +1,50 @@
+{"ts": "2026-10-13T22:39:13+02:00", "tool": "kicad_drc", "detail": "spec probe: DRC on the copied board (rule check baseline)", "exit": 0, "duration_s": 1.1}
+{"ts": "2026-10-13T22:39:17+02:00", "tool": "kicad_drc", "detail": "placement legality: courtyard/outline categories", "exit": 0, "duration_s": 0.7}
+{"ts": "2026-10-13T22:39:22+02:00", "tool": "pcbnew", "detail": "unroute: strip all tracks+vias from the demo copy (bare board)", "exit": 0, "duration_s": 0.5}
+{"ts": "2026-10-13T22:39:26+02:00", "tool": "kicad_autoroute", "detail": "DSN export -> Freerouting (edge 500um) -> SES import, in place", "exit": 0, "duration_s": 4.0}
+{"ts": "2026-10-13T22:39:31+02:00", "tool": "kicad_drc", "detail": "validation: DRC on routed board", "exit": 0, "duration_s": 1.0}
+{"ts": "2026-10-13T22:39:32+02:00", "tool": "kicad_erc", "detail": "validation: ERC on schematic", "exit": 0, "duration_s": 0.8}
+{"ts": "2026-10-13T22:39:38+02:00", "tool": "kicad_fab", "detail": "fabrication bundle -> fab/ (gerbers, drill, pos, stats)", "exit": 0, "duration_s": 2.1}
+{"ts": "2026-10-13T22:39:38+02:00", "tool": "kicad_bom", "detail": "BOM CSV -> fab/bom.csv", "exit": 0, "duration_s": 0.5}
+{"ts": "2026-10-13T22:41:11+02:00", "tool": "kicad_drc", "detail": "spec probe: DRC on the copied board (rule check baseline)", "exit": 0, "duration_s": 1.4}
+{"ts": "2026-10-13T22:41:52+02:00", "tool": "kicad_drc", "detail": "placement legality: courtyard/outline categories", "exit": 0, "duration_s": 0.7}
+{"ts": "2026-10-13T22:42:33+02:00", "tool": "pcbnew", "detail": "unroute: strip all tracks+vias from the demo copy (bare board)", "exit": 0, "duration_s": 0.5}
+{"ts": "2026-10-13T22:42:36+02:00", "tool": "kicad_autoroute", "detail": "DSN export -> Freerouting (edge 500um) -> SES import, in place", "exit": 0, "duration_s": 3.8}
+{"ts": "2026-10-13T22:43:18+02:00", "tool": "kicad_drc", "detail": "validation: DRC on routed board", "exit": 0, "duration_s": 1.4}
+{"ts": "2026-10-13T22:43:19+02:00", "tool": "kicad_erc", "detail": "validation: ERC on schematic", "exit": 0, "duration_s": 0.8}
+{"ts": "2026-10-13T22:43:47+0200", "tool": "kicad_drc.py (baseline)", "detail": "rc_led.kicad_pcb before change", "exit": 0, "errors": 0, "warnings": 0}
+{"ts": "2026-10-13T22:43:47+0200", "tool": "kicad_erc.py (baseline)", "detail": "rc_led.kicad_sch before change", "exit": 0, "errors": 0, "warnings": 0}
+{"ts": "2026-10-13T22:43:47+0200", "tool": "backup", "detail": "rc_led.kicad_{sch,pcb}.bak-add-led written", "exit": 0}
+{"ts": "2026-10-13T22:44:01+02:00", "tool": "kicad_fab", "detail": "fabrication bundle -> fab/ (gerbers, drill, pos, stats)", "exit": 0, "duration_s": 2.6}
+{"ts": "2026-10-13T22:44:02+02:00", "tool": "kicad_bom", "detail": "BOM CSV -> fab/bom.csv", "exit": 0, "duration_s": 0.6}
+{"ts": "2026-10-13T22:55:41+0200", "tool": "add_led_sch.py", "detail": "R2 + D2 + LED2_A wires/junctions/label added (mirrors R1/D1 blocks)", "exit": 0}
+{"ts": "2026-10-13T22:55:41+0200", "tool": "kicad_erc", "detail": "ERC after schematic edit", "exit": 0, "errors": 0, "warnings": 0}
+{"ts": "2026-10-13T22:55:41+0200", "tool": "kicad_netlist", "detail": "netlist-after-add-led.net: +3V3{R2.1}, LED2_A{R2.2,D2.2}, GND{D2.1}", "exit": 0}
+{"ts": "2026-10-13T22:55:41+0200", "tool": "add_led_pcb.py", "detail": "pcbnew: R2+D2 footprints placed, 7 tracks added", "exit": 0, "footprints_added": 2, "tracks_added": 7}
+{"ts": "2026-10-13T22:55:41+0200", "tool": "kicad_drc", "detail": "DRC after change", "exit": 0, "errors": 0, "warnings": 0, "unconnected": 0}
+{"ts": "2026-10-13T22:55:41+0200", "tool": "kicad_drc --schematic-parity", "detail": "parity after change (baseline was 6 warnings, same classes)", "exit": 5, "errors": 0, "warnings": 10}
+{"ts": "2026-10-13T22:55:41+0200", "tool": "kicad_render", "detail": "after renders: reports/after/{board,sch}", "exit": 0}
+{"ts": "2026-10-13T22:55:41+0200", "tool": "kicad_fab", "detail": "fab/ regenerated with D2/R2 (bom.csv 6 rows, pos.csv, gerbers, drill)", "exit": 0}
+{"ts": "2026-10-14T20:18:56.427005+02:00", "tool": "kicad_drc", "detail": "status probe while answering viewer chat 'hi' (ace4afc9)", "exit": 0, "duration_s": 1, "errors": 0, "warnings": 0}
+{"ts": "2026-10-15T21:48:10+02:00", "tool": "state-check", "detail": "greeting probe (6a415c06): board/sch mtimes + fab file count; read-only, no board write", "exit": 0, "duration_s": 0.1, "fab_files": 29, "board_mtime": "2026-10-13T22:46:21+02:00"}
+{"ts": "2026-10-15T21:53:23+02:00", "tool": "add_led3_sch.py", "detail": "R3 + D3 + LED3_A added (cloned R2/D2 blocks, rails extended, junctions at R2.1/D2-K taps)", "exit": 0}
+{"ts": "2026-10-15T21:53:23+02:00", "tool": "kicad_erc", "detail": "ERC after schematic change", "exit": 0, "errors": 0, "warnings": 0}
+{"ts": "2026-10-15T21:53:23+02:00", "tool": "kicad_netlist", "detail": "netlist exported: reports/netlist-after-add-led3.net; +3V3{R1.1,R2.1,R3.1,J1.1,C1.1}, /LED3_A{R3.2,D3.2}, GND{D3.1,D2.1,D1.1,J1.2,C1.2}", "exit": 0}
+{"ts": "2026-10-15T21:53:23+02:00", "tool": "add_led3_pcb.py", "detail": "R3 (127.5,108) + D3 (127.475,113) placed, 5 hand-routed segs @0.3mm (clearances pre-audited)", "exit": 0, "tracks_added": 5}
+{"ts": "2026-10-15T21:53:23+02:00", "tool": "kicad_drc --schematic-parity", "detail": "DRC after add-led3: copper clean, 0 unconnected; 14 warnings = same 2 artifact classes (baseline 10)", "exit": 5, "errors": 0, "warnings": 14, "unconnected": 0}
+{"ts": "2026-10-15T21:53:23+02:00", "tool": "kicad_render", "detail": "after renders: reports/after/{board,sch}", "exit": 0}
+{"ts": "2026-10-15T21:53:23+02:00", "tool": "kicad_fab", "detail": "fab/ regenerated with D3/R3 (29 files, bom.csv 8 rows, pos.csv, gerbers, drill)", "exit": 0}
+{"ts": "2026-10-15T21:53:23+02:00", "tool": "kicad_bom", "detail": "fab/bom.csv rewritten: 8 rows (D3, R3 added)", "exit": 0}
+{"ts": "2026-10-15T23:11:23.355774+02:00", "tool": "backup", "detail": "rc_led.kicad_pcb.bak-mount-holes", "exit": 0}
+{"ts": "2026-10-15T23:18:24.162254+02:00", "tool": "add_mount_holes_pcb.py", "detail": "H1..H4 M3 NPTH @ (102.15,102.15)(127.85,102.15)(102.15,115.85)(127.85,115.85); R3/D3 -3.0mm x; 5 segs remapped in place; audit: walls 0.55, copper>=1.16, courtyard>=2.28", "exit": 0, "holes": 4}
+{"ts": "2026-10-15T23:18:24.162254+02:00", "tool": "kicad_drc --schematic-parity", "detail": "DRC after mount-holes: copper clean, 0 unconnected; 18 warnings = 2 pre-existing classes + 4x extra_footprint (holes w/o symbol)", "exit": 5, "errors": 0, "warnings": 18, "unconnected": 0}
+{"ts": "2026-10-15T23:18:24.162254+02:00", "tool": "kicad_render", "detail": "after board 3D render: reports/after/board/rc_led.png", "exit": 0}
+{"ts": "2026-10-15T23:18:24.162254+02:00", "tool": "kicad_fab", "detail": "fab/ regenerated: 29 files; drill T2C3.200 NonPlated with 4 hole coords", "exit": 0, "fab_files": 29}
+{"ts": "2026-10-15T23:18:24.162254+02:00", "tool": "kicad_bom", "detail": "fab/bom.csv unchanged: 8 rows (mounting holes exclude_from_bom)", "exit": 0, "bom_rows": 8}
+{"ts": "2026-10-17T11:54:10+02:00", "tool": "pcb_info", "detail": "rc_led.kicad_pcb readout", "exit": 0, "metrics": {"layers": 2, "footprints": 12, "tracks": 25, "vias": 0, "nets": 6}}
+{"ts": "2026-10-17T11:54:10+02:00", "tool": "kicad_drc", "detail": "probe DRC on rc_led.kicad_pcb", "exit": 0, "duration_s": 1.2, "error": 0, "warning": 0, "score": 1000}
+{"ts": "2026-10-17T13:21:17+02:00", "tool": "spice_run.py", "detail": "sim/led_pulse.cir tran 20ms (raw for viewer)", "exit": 0, "duration_s": 0.4, "points": 2055}
+{"ts": "2026-10-17T13:21:17+02:00", "tool": "spice_run.py", "detail": "sim/led_pulse.cir measures: i_on/vf_on/i_off/i_avg", "exit": 0, "duration_s": 0.4, "measures": {"i_on_A": 0.00135465, "vf_on_V": 1.94535, "i_avg_20ms_A": 0.0005479}}
+{"ts": "2026-10-17T13:24:52+02:00", "tool": "kicad_drc + pcb_info", "detail": "read-only state probe (request 463d8ab8)", "exit": 0, "duration_s": 1.2, "error": 0, "warning": 0, "metrics": {"footprints": 12, "tracks": 25, "vias": 0, "nets": 6, "fab_files": 29}}
+{"ts": "2026-10-17T14:06:48", "tool": "kicad_drc.py", "label": "Design rule check", "exit": 0, "duration_s": 1.3, "detail": "clean", "errors": 0, "warnings": 0}
+{"ts": "2026-10-17T22:25:36", "tool": "kicad_drc.py", "label": "Design rule check", "exit": 0, "duration_s": 2.0, "detail": "clean", "errors": 0, "warnings": 0}

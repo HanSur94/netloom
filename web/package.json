@@ -1,0 +1,28 @@
+{
+  "name": "netloom-web",
+  "private": true,
+  "version": "0.6.0",
+  "description": "netloom v6 client (docs/design/netloom-v6-architecture.md)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && python3 ../scripts/netloom/web_build.py dist",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3",
+    "vite": "6.4.6",
+    "vitest": "4.1.12"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-sans": "5.3.0",
+    "@types/three": "0.170.0",
+    "pdfjs-dist": "6.4.299",
+    "three": "0.170.0"
+  }
+}

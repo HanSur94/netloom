@@ -1,0 +1,2406 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "6f1e2d3c-4b5a-4968-8776-655443322110")
+	(paper "User" 420 304.48)
+	(lib_symbols
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:LED"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LED"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Light emitting diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "LED diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LED_0_1"
+				(polyline
+					(pts
+						(xy -3.048 -0.762)
+						(xy -4.572 -2.286)
+						(xy -3.81 -2.286)
+						(xy -4.572 -2.286)
+						(xy -4.572 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 -0.762)
+						(xy -3.302 -2.286)
+						(xy -2.54 -2.286)
+						(xy -3.302 -2.286)
+						(xy -3.302 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0)
+						(xy 1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27)
+						(xy -1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27)
+						(xy 1.27 1.27)
+						(xy -1.27 0)
+						(xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "LED_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Amplifier_Operational:LM2904"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "LM2904"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm358.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Dual Operational Amplifiers, DIP-8/SOIC-8/TSSOP-8/VSSOP-8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "dual opamp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* TO*99* OnSemi*Micro8* TSSOP*3x3mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm* MSOP*3x3mm*P0.65mm* SSOP*3.9x4.9mm*P0.635mm* LFCSP*2x2mm*P0.5mm* *SIP* SOIC*5.3x6.2mm*P1.27mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LM2904_1_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08)
+						(xy 5.08 0)
+						(xy -5.08 -5.08)
+						(xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "LM2904_2_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08)
+						(xy 5.08 0)
+						(xy -5.08 -5.08)
+						(xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "LM2904_3_1"
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "74xx:74LS00"
+			(body_styles demorgan)
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 0 1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "74LS00"
+				(at 0 -1.27 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/gpn/sn74ls00"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "quad 2-input NAND gate"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "TTL nand 2-input"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "DIP*W7.62mm* SO14*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "74LS00_1_1"
+				(arc
+					(start 0 3.81)
+					(mid 3.7934 0)
+					(end 0 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 3.81)
+						(xy -3.81 3.81)
+						(xy -3.81 -3.81)
+						(xy 0 -3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74LS00_1_2"
+				(arc
+					(start -3.81 3.81)
+					(mid -2.589 0)
+					(end -3.81 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 3.81)
+						(xy -0.635 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 -3.81)
+						(xy -0.635 -3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(arc
+					(start 3.81 0)
+					(mid 2.1855 -2.584)
+					(end -0.6096 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(arc
+					(start -0.6096 3.81)
+					(mid 2.1928 2.5924)
+					(end 3.81 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.635 3.81)
+						(xy -3.81 3.81)
+						(xy -3.81 3.81)
+						(xy -3.556 3.4036)
+						(xy -3.0226 2.2606)
+						(xy -2.6924 1.0414)
+						(xy -2.6162 -0.254)
+						(xy -2.7686 -1.4986)
+						(xy -3.175 -2.7178)
+						(xy -3.81 -3.81)
+						(xy -3.81 -3.81)
+						(xy -0.635 -3.81)
+					)
+					(stroke
+						(width -25.4)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input inverted
+					(at -7.62 2.54 0)
+					(length 4.318)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input inverted
+					(at -7.62 -2.54 0)
+					(length 4.318)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74LS00_2_1"
+				(arc
+					(start 0 3.81)
+					(mid 3.7934 0)
+					(end 0 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 3.81)
+						(xy -3.81 3.81)
+						(xy -3.81 -3.81)
+						(xy 0 -3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74LS00_2_2"
+				(arc
+					(start -3.81 3.81)
+					(mid -2.589 0)
+					(end -3.81 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 3.81)
+						(xy -0.635 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 -3.81)
+						(xy -0.635 -3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(arc
+					(start 3.81 0)
+					(mid 2.1855 -2.584)
+					(end -0.6096 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(arc
+					(start -0.6096 3.81)
+					(mid 2.1928 2.5924)
+					(end 3.81 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.635 3.81)
+						(xy -3.81 3.81)
+						(xy -3.81 3.81)
+						(xy -3.556 3.4036)
+						(xy -3.0226 2.2606)
+						(xy -2.6924 1.0414)
+						(xy -2.6162 -0.254)
+						(xy -2.7686 -1.4986)
+						(xy -3.175 -2.7178)
+						(xy -3.81 -3.81)
+						(xy -3.81 -3.81)
+						(xy -0.635 -3.81)
+					)
+					(stroke
+						(width -25.4)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin input inverted
+					(at -7.62 2.54 0)
+					(length 4.318)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input inverted
+					(at -7.62 -2.54 0)
+					(length 4.318)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74LS00_3_1"
+				(arc
+					(start 0 3.81)
+					(mid 3.7934 0)
+					(end 0 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 3.81)
+						(xy -3.81 3.81)
+						(xy -3.81 -3.81)
+						(xy 0 -3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74LS00_3_2"
+				(arc
+					(start -3.81 3.81)
+					(mid -2.589 0)
+					(end -3.81 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 3.81)
+						(xy -0.635 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 -3.81)
+						(xy -0.635 -3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(arc
+					(start 3.81 0)
+					(mid 2.1855 -2.584)
+					(end -0.6096 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(arc
+					(start -0.6096 3.81)
+					(mid 2.1928 2.5924)
+					(end 3.81 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.635 3.81)
+						(xy -3.81 3.81)
+						(xy -3.81 3.81)
+						(xy -3.556 3.4036)
+						(xy -3.0226 2.2606)
+						(xy -2.6924 1.0414)
+						(xy -2.6162 -0.254)
+						(xy -2.7686 -1.4986)
+						(xy -3.175 -2.7178)
+						(xy -3.81 -3.81)
+						(xy -3.81 -3.81)
+						(xy -0.635 -3.81)
+					)
+					(stroke
+						(width -25.4)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input inverted
+					(at -7.62 2.54 0)
+					(length 4.318)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input inverted
+					(at -7.62 -2.54 0)
+					(length 4.318)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74LS00_4_1"
+				(arc
+					(start 0 3.81)
+					(mid 3.7934 0)
+					(end 0 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 3.81)
+						(xy -3.81 3.81)
+						(xy -3.81 -3.81)
+						(xy 0 -3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin output inverted
+					(at 7.62 0 180)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74LS00_4_2"
+				(arc
+					(start -3.81 3.81)
+					(mid -2.589 0)
+					(end -3.81 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 3.81)
+						(xy -0.635 3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 -3.81)
+						(xy -0.635 -3.81)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(arc
+					(start 3.81 0)
+					(mid 2.1855 -2.584)
+					(end -0.6096 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(arc
+					(start -0.6096 3.81)
+					(mid 2.1928 2.5924)
+					(end 3.81 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.635 3.81)
+						(xy -3.81 3.81)
+						(xy -3.81 3.81)
+						(xy -3.556 3.4036)
+						(xy -3.0226 2.2606)
+						(xy -2.6924 1.0414)
+						(xy -2.6162 -0.254)
+						(xy -2.7686 -1.4986)
+						(xy -3.175 -2.7178)
+						(xy -3.81 -3.81)
+						(xy -3.81 -3.81)
+						(xy -0.635 -3.81)
+					)
+					(stroke
+						(width -25.4)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin output line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input inverted
+					(at -7.62 2.54 0)
+					(length 4.318)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input inverted
+					(at -7.62 -2.54 0)
+					(length 4.318)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74LS00_5_0"
+				(pin power_in line
+					(at 0 -12.7 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 12.7 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "74LS00_5_1"
+				(rectangle
+					(start -5.08 7.62)
+					(end 5.08 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol (lib_id "Device:R") (at 25.4 30.48 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "238063c0-c84d-58cd-87e9-15c110763fdd")
+		(property "Reference" "R1" (at 25.4 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 25.4 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R1") (unit 1)))))
+	(label "R1_1" (at 25.4 26.67 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "3d02d8bd-7673-5579-8975-84e759ea1a65"))
+	(label "R1_2" (at 25.4 34.29 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "1bd3e7a1-7138-5a0a-8c64-3736b67770db"))
+	(symbol (lib_id "Device:R") (at 55.88 30.48 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f85bc004-cc09-5f3b-9f22-4036e63c8c63")
+		(property "Reference" "R2" (at 55.88 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 55.88 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 55.88 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R2") (unit 1)))))
+	(label "R2_1" (at 52.07 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "bd843d45-1810-5ca9-bff0-adffd15089e0"))
+	(label "R2_2" (at 59.69 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b70e06b5-3ead-5c45-b3d3-06058e40339d"))
+	(symbol (lib_id "Device:R") (at 86.36 30.48 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "70728e47-6282-5a44-91f1-7fc51f13b48d")
+		(property "Reference" "R3" (at 86.36 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 86.36 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R3") (unit 1)))))
+	(label "R3_1" (at 86.36 34.29 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "3c411401-3bfd-5ff5-a49b-f81879a9950c"))
+	(label "R3_2" (at 86.36 26.67 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "8fee0ac5-fb18-5321-8aee-8c65fc01e2f7"))
+	(symbol (lib_id "Device:R") (at 116.84 30.48 270) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "84bd076c-f7ce-5c52-ac0c-1b49c3746a85")
+		(property "Reference" "R4" (at 116.84 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 116.84 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 116.84 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R4") (unit 1)))))
+	(label "R4_1" (at 120.65 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "034828a3-d546-5c26-989e-c8bd644ce810"))
+	(label "R4_2" (at 113.03 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "86403e01-7788-5654-894c-56485175b269"))
+	(symbol (lib_id "Device:R") (at 147.32 30.48 0) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d658a3f2-c962-5272-80a1-0834105465d7")
+		(property "Reference" "R5" (at 147.32 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 147.32 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 147.32 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R5") (unit 1)))))
+	(label "R5_1" (at 147.32 34.29 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e373310b-bf57-5369-b5f7-1bae6fa370cc"))
+	(label "R5_2" (at 147.32 26.67 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e78317b0-e6c6-5029-9cb4-155525cd4d8a"))
+	(symbol (lib_id "Device:R") (at 177.8 30.48 90) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "273f20e4-2741-539b-afbb-d25c84eef9bc")
+		(property "Reference" "R6" (at 177.8 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 177.8 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 177.8 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R6") (unit 1)))))
+	(label "R6_1" (at 173.99 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "04c2a4d7-a4eb-586f-99e2-c5ccb49534a4"))
+	(label "R6_2" (at 181.61 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a86785eb-2ab0-5cf9-a15a-c7b8b97ef510"))
+	(symbol (lib_id "Device:R") (at 208.28 30.48 180) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3606ee0b-dd64-589d-86f5-4acb97ff9b36")
+		(property "Reference" "R7" (at 208.28 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 208.28 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 208.28 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R7") (unit 1)))))
+	(label "R7_1" (at 208.28 26.67 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "95721b93-f0c8-53e5-b7e0-0601a57a1887"))
+	(label "R7_2" (at 208.28 34.29 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "459174d6-7371-59af-8608-b296273d2051"))
+	(symbol (lib_id "Device:R") (at 238.76 30.48 270) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "40764c81-ce95-542c-9daf-5e6e0ae061fb")
+		(property "Reference" "R8" (at 238.76 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 238.76 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 238.76 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R8") (unit 1)))))
+	(label "R8_1" (at 242.57 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d2f32bcd-ac5a-50c7-9f05-93439659be92"))
+	(label "R8_2" (at 234.95 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "86aa0485-b7be-52f0-bbe9-05047bc18eec"))
+	(symbol (lib_id "Device:R") (at 269.24 30.48 0) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f24f29cd-74ea-57ab-8486-e6c62cf85ac9")
+		(property "Reference" "R9" (at 269.24 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 269.24 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 269.24 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R9") (unit 1)))))
+	(label "R9_1" (at 269.24 26.67 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "eae09182-d990-56c1-952d-3e961e3ba8a9"))
+	(label "R9_2" (at 269.24 34.29 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "026f2eb0-43e7-5c9e-ad19-2dfb70a6746a"))
+	(symbol (lib_id "Device:R") (at 299.72 30.48 90) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4f2bd5d2-3c4d-5edb-9c7d-d941a7fc74bb")
+		(property "Reference" "R10" (at 299.72 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 299.72 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 299.72 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R10") (unit 1)))))
+	(label "R10_1" (at 303.53 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "497bf94a-2a2f-5fcd-8735-f5cba538f1a5"))
+	(label "R10_2" (at 295.91 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "f9547232-ecef-5116-a453-0fed8adbd0fc"))
+	(symbol (lib_id "Device:R") (at 330.2 30.48 180) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a3934a25-82a2-5a41-a0be-0ab9d36d25d9")
+		(property "Reference" "R11" (at 330.2 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 330.2 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 330.2 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R11") (unit 1)))))
+	(label "R11_1" (at 330.2 34.29 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "06c95194-e8f7-5992-b6cd-bd7d510f3b74"))
+	(label "R11_2" (at 330.2 26.67 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "1c0d6975-8f9d-57c2-80bb-3537647c56f4"))
+	(symbol (lib_id "Device:R") (at 360.68 30.48 270) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "271ac5c8-08b8-5a76-ace8-408b69a6a9e4")
+		(property "Reference" "R12" (at 360.68 22.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "10k" (at 360.68 38.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 360.68 30.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "R12") (unit 1)))))
+	(label "R12_1" (at 356.87 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d0b39847-499e-58fd-b330-db41e9a35a73"))
+	(label "R12_2" (at 364.49 30.48 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a83e4767-e491-560a-a5cc-a98e435d6fcf"))
+	(symbol (lib_id "Device:LED") (at 25.4 68.58 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9f1ed081-2a20-5087-a447-be164287febb")
+		(property "Reference" "D1" (at 25.4 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 25.4 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D1") (unit 1)))))
+	(label "D1_1" (at 21.59 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "07c6e8b7-1d87-5683-830a-0689ddaa78e2"))
+	(label "D1_2" (at 29.21 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "9c7568db-8632-50f0-ab81-80257b9de469"))
+	(symbol (lib_id "Device:LED") (at 55.88 68.58 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e45d3302-d7e6-5857-935a-145c83a9e268")
+		(property "Reference" "D2" (at 55.88 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 55.88 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 55.88 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D2") (unit 1)))))
+	(label "D2_1" (at 55.88 72.39 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "6e186ce7-5979-530a-84d6-c120d73c0e5a"))
+	(label "D2_2" (at 55.88 64.77 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "9e7cc79b-023e-5172-a2e3-465451d390bd"))
+	(symbol (lib_id "Device:LED") (at 86.36 68.58 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "29f9ecbf-27ae-58b2-9df1-5e53e668d1d5")
+		(property "Reference" "D3" (at 86.36 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 86.36 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D3") (unit 1)))))
+	(label "D3_1" (at 90.17 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b9c9bc03-a515-5d72-b35e-c48829f5f366"))
+	(label "D3_2" (at 82.55 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "8550db68-e122-5bff-984a-bb7790c0fbcd"))
+	(symbol (lib_id "Device:LED") (at 116.84 68.58 270) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6fca0fc0-62b7-5d66-abd7-34ceb152ecf8")
+		(property "Reference" "D4" (at 116.84 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 116.84 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 116.84 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D4") (unit 1)))))
+	(label "D4_1" (at 116.84 64.77 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "5455367e-8d62-5832-9b5d-3cd613d709d5"))
+	(label "D4_2" (at 116.84 72.39 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "78bc4898-0d54-5eba-9230-7902f14e3064"))
+	(symbol (lib_id "Device:LED") (at 147.32 68.58 0) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "76e69ca6-5e36-58e7-bdda-833005b25cec")
+		(property "Reference" "D5" (at 147.32 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 147.32 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 147.32 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D5") (unit 1)))))
+	(label "D5_1" (at 143.51 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "1a886ff8-6412-523b-a28c-38ec2b52623a"))
+	(label "D5_2" (at 151.13 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "7d304738-4fbf-54a1-ae49-2ed29751133c"))
+	(symbol (lib_id "Device:LED") (at 177.8 68.58 90) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "55ee515c-e66b-5d32-b120-b510de3bb3e2")
+		(property "Reference" "D6" (at 177.8 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 177.8 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 177.8 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D6") (unit 1)))))
+	(label "D6_1" (at 177.8 64.77 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "5ea5b2f1-0c49-5a6e-876b-038528de3df6"))
+	(label "D6_2" (at 177.8 72.39 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "606e81bd-8d11-5a8c-a2ae-92543606e0cb"))
+	(symbol (lib_id "Device:LED") (at 208.28 68.58 180) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d454073d-ac08-56c4-8c7f-5348fcda394a")
+		(property "Reference" "D7" (at 208.28 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 208.28 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 208.28 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D7") (unit 1)))))
+	(label "D7_1" (at 212.09 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "81fa7188-2571-5f55-94c9-400f8e592333"))
+	(label "D7_2" (at 204.47 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "15beb3cb-e757-5044-81a9-ea771494a8f5"))
+	(symbol (lib_id "Device:LED") (at 238.76 68.58 270) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5956b967-dec6-5f6d-a6b3-9ba0f6f4c38b")
+		(property "Reference" "D8" (at 238.76 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 238.76 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 238.76 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D8") (unit 1)))))
+	(label "D8_1" (at 238.76 72.39 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "740fd7df-4866-56fa-aeb8-b2b492dd8cdf"))
+	(label "D8_2" (at 238.76 64.77 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "57c66df5-806d-5e29-a0fe-db9f9a0ab50b"))
+	(symbol (lib_id "Device:LED") (at 269.24 68.58 0) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "415675ce-5c4e-5017-a861-a72542d71ea7")
+		(property "Reference" "D9" (at 269.24 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 269.24 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 269.24 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D9") (unit 1)))))
+	(label "D9_1" (at 273.05 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "249c46f2-9932-5aed-a750-24e858072a5f"))
+	(label "D9_2" (at 265.43 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a242c2a3-9d43-50e2-b3e6-2fac28573ea2"))
+	(symbol (lib_id "Device:LED") (at 299.72 68.58 90) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8bfd9cc7-a81b-5638-98e3-4498a7b31735")
+		(property "Reference" "D10" (at 299.72 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 299.72 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 299.72 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D10") (unit 1)))))
+	(label "D10_1" (at 299.72 72.39 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "933a274e-a875-5cf3-8730-efde5696043e"))
+	(label "D10_2" (at 299.72 64.77 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "fd8b1591-833f-5874-82f7-294efbbbd2d4"))
+	(symbol (lib_id "Device:LED") (at 330.2 68.58 180) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "659d321a-4cf0-5081-af1b-4db7138cebf0")
+		(property "Reference" "D11" (at 330.2 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 330.2 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 330.2 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D11") (unit 1)))))
+	(label "D11_1" (at 326.39 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "39363f74-f655-53fa-9745-9a373be8c7d3"))
+	(label "D11_2" (at 334.01 68.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "50a4a603-153a-5c09-93cb-4077690c3f92"))
+	(symbol (lib_id "Device:LED") (at 360.68 68.58 270) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6acda886-a0d6-5a05-84b6-fa234c76ec22")
+		(property "Reference" "D12" (at 360.68 60.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LED" (at 360.68 76.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 360.68 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "D12") (unit 1)))))
+	(label "D12_1" (at 360.68 64.77 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e5783965-8fb0-514c-80f4-374deef2b908"))
+	(label "D12_2" (at 360.68 72.39 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "c0a89f4c-904f-5f91-bf54-785119f9c4f7"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 25.4 106.68 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "be678e2d-13d2-5b2d-a2af-effcd61001fd")
+		(property "Reference" "U1" (at 25.4 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 25.4 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U1") (unit 1)))))
+	(label "U1_1" (at 33.02 106.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "002cf773-462d-50e5-9c74-4dbab9832095"))
+	(label "U1_2" (at 17.78 109.22 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "31212a44-91db-5dfb-8870-95eb0444bc4b"))
+	(label "U1_3" (at 17.78 104.14 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "203a8b8b-fedd-5ddf-a4f2-5ce1e4e8da5d"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 25.4 132.08 0) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "97d99741-97b8-54b9-a2ed-c9d5fab8378a")
+		(property "Reference" "U1" (at 25.4 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 25.4 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U1") (unit 2)))))
+	(label "U1_5" (at 17.78 129.54 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "3e0f9b18-3852-597f-b7af-dbbc0ed42951"))
+	(label "U1_6" (at 17.78 134.62 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "73149b3a-514a-53d1-8148-41a0705eed60"))
+	(label "U1_7" (at 33.02 132.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "f4a71187-efc7-517b-bce4-c62e5d3d2abb"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 25.4 157.48 0) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "41379278-a042-5da7-a198-d36e3141c77a")
+		(property "Reference" "U1" (at 25.4 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 25.4 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U1") (unit 3)))))
+	(label "U1_4" (at 22.86 165.1 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e8fc47b9-0fc3-53cd-9cec-ec70d87f4c5a"))
+	(label "U1_8" (at 22.86 149.86 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "14b26e68-f7ff-5dc7-aa6a-f0b5bbab6bc5"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 55.88 106.68 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1a5e6a3e-ee07-51aa-b560-1b917143d6dd")
+		(property "Reference" "U2" (at 55.88 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 55.88 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 55.88 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U2") (unit 1)))))
+	(label "U2_1" (at 55.88 99.06 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "7ca40bf8-c83a-52ae-9b99-7f0789e83d16"))
+	(label "U2_2" (at 58.42 114.3 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "c9e52b8c-031e-5330-9311-3f26f82d17a2"))
+	(label "U2_3" (at 53.34 114.3 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "caa58007-10a8-594a-8cb2-cbd9cef46800"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 55.88 132.08 90) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0d084850-1011-5c46-a934-99808a67842b")
+		(property "Reference" "U2" (at 55.88 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 55.88 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 55.88 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U2") (unit 2)))))
+	(label "U2_5" (at 53.34 139.7 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "326e9827-011e-5252-8d04-fc3dca903251"))
+	(label "U2_6" (at 58.42 139.7 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "403b7e18-2bd2-5439-9eb6-b56eccedd9bb"))
+	(label "U2_7" (at 55.88 124.46 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "5fa59d64-d58e-5264-bb15-9aed03167713"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 55.88 157.48 90) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "258321a4-9743-5e02-bb58-990f5cf02a0c")
+		(property "Reference" "U2" (at 55.88 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 55.88 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 55.88 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U2") (unit 3)))))
+	(label "U2_4" (at 63.5 160.02 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "377d8d17-ee2c-5807-92e8-e9a0a2b578d4"))
+	(label "U2_8" (at 48.26 160.02 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "ba68b9d1-3b0b-5040-be42-d2c0367b07cd"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 86.36 106.68 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fa2068e9-a8a5-5ab0-afd1-d4cadbf6baf1")
+		(property "Reference" "U3" (at 86.36 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 86.36 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U3") (unit 1)))))
+	(label "U3_1" (at 78.74 106.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "456da06c-c734-58b9-b6a4-b13dee3b5736"))
+	(label "U3_2" (at 93.98 104.14 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "86d1fbf9-4c21-5258-ba2d-c700fa58ad5f"))
+	(label "U3_3" (at 93.98 109.22 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "1c085195-87fb-5f3f-9f92-7a15f2c57d7b"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 86.36 132.08 180) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "da6a48ea-dc8e-51b6-be65-6abd930fa9c4")
+		(property "Reference" "U3" (at 86.36 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 86.36 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U3") (unit 2)))))
+	(label "U3_5" (at 93.98 134.62 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "c01621cb-dd7c-5df3-bc26-d37a2261bdbb"))
+	(label "U3_6" (at 93.98 129.54 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "bcb868cc-f30f-55eb-9981-844907b9a6a0"))
+	(label "U3_7" (at 78.74 132.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "2c5ede66-b261-5ced-8a54-0b373c9868bd"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 86.36 157.48 180) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "882df317-1c9a-5fba-985f-17292a3c2645")
+		(property "Reference" "U3" (at 86.36 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 86.36 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U3") (unit 3)))))
+	(label "U3_4" (at 88.9 149.86 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "7fec713f-de89-5369-9c38-edf44e886223"))
+	(label "U3_8" (at 88.9 165.1 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "dc60f7e2-5cdf-5bac-9209-3dedd4d2700e"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 116.84 106.68 270) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7c06b393-89d8-5ea3-8c36-005a1caf1098")
+		(property "Reference" "U4" (at 116.84 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 116.84 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 116.84 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U4") (unit 1)))))
+	(label "U4_1" (at 116.84 114.3 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "109f4b59-c409-5c4a-ba2b-047162bdd89b"))
+	(label "U4_2" (at 114.3 99.06 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "2ee3b1e6-a05e-500f-929c-a9661b5bd18f"))
+	(label "U4_3" (at 119.38 99.06 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a11d63b9-0bad-5a87-8012-fcc34f8e5b26"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 116.84 132.08 270) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "871bf3b2-7e61-54e8-a6f1-0bad0a4a6561")
+		(property "Reference" "U4" (at 116.84 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 116.84 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 116.84 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U4") (unit 2)))))
+	(label "U4_5" (at 119.38 124.46 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a324a49f-7ece-5b66-ba88-5fa94a12baba"))
+	(label "U4_6" (at 114.3 124.46 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e16d6384-c6bf-56de-a430-f2ab26d88a7c"))
+	(label "U4_7" (at 116.84 139.7 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "f91185c4-bc83-52d7-84de-92f464367051"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 116.84 157.48 270) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "65bd5904-b39f-5f3d-8156-1fe33881e04c")
+		(property "Reference" "U4" (at 116.84 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 116.84 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 116.84 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U4") (unit 3)))))
+	(label "U4_4" (at 109.22 154.94 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "686c8b24-43c9-5061-9e0e-7733809e15f6"))
+	(label "U4_8" (at 124.46 154.94 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "5d8e5057-9e54-5f97-a7ad-f82b6468994b"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 147.32 106.68 0) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "52f00cba-88d1-5ff8-8703-d9b95247c615")
+		(property "Reference" "U5" (at 147.32 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 147.32 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 147.32 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U5") (unit 1)))))
+	(label "U5_1" (at 154.94 106.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "cbc6b884-4172-5364-92a9-11006a53adcb"))
+	(label "U5_2" (at 139.7 104.14 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a762cc9d-23b7-5328-894e-0e0e0b94b5ee"))
+	(label "U5_3" (at 139.7 109.22 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b5edba53-2059-5c65-a3da-dbbcece12852"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 147.32 132.08 0) (mirror x) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "535fabb6-2531-5aac-b1f5-1cf29f71df0d")
+		(property "Reference" "U5" (at 147.32 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 147.32 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 147.32 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U5") (unit 2)))))
+	(label "U5_5" (at 139.7 134.62 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b6e2efc9-6593-51ed-b014-e37dac85433b"))
+	(label "U5_6" (at 139.7 129.54 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "777b2854-bf83-5c1f-bfff-41b4c6d15c8a"))
+	(label "U5_7" (at 154.94 132.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b4dc29c5-bab3-5336-ac5c-b570532538f7"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 147.32 157.48 0) (mirror x) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2a80895f-6986-515f-98ee-5c0d22616b6e")
+		(property "Reference" "U5" (at 147.32 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 147.32 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 147.32 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U5") (unit 3)))))
+	(label "U5_4" (at 144.78 149.86 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "be6a079d-4e3f-5870-9484-2b0a6abe1996"))
+	(label "U5_8" (at 144.78 165.1 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "320eebf2-674a-5f65-a616-9aad8cb0c2a9"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 177.8 106.68 90) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "20f25e06-fb92-5d48-ae09-5992e2bda656")
+		(property "Reference" "U6" (at 177.8 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 177.8 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 177.8 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U6") (unit 1)))))
+	(label "U6_1" (at 177.8 114.3 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "58c28813-366a-5de3-8a2f-3415ccc89591"))
+	(label "U6_2" (at 180.34 99.06 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "512edbb9-5dc2-53a0-b040-c758841089a0"))
+	(label "U6_3" (at 175.26 99.06 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "cbb67bcc-e6d0-52b3-b340-a59a51861961"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 177.8 132.08 90) (mirror x) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e69b565d-a73d-59b2-8773-70d4c2fdf753")
+		(property "Reference" "U6" (at 177.8 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 177.8 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 177.8 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U6") (unit 2)))))
+	(label "U6_5" (at 175.26 124.46 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "f32efe79-5fa0-5bbf-b98d-48f852ffcf8b"))
+	(label "U6_6" (at 180.34 124.46 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "9f654412-c2e3-5307-a3f5-9395bd3542b9"))
+	(label "U6_7" (at 177.8 139.7 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "4ff22072-6acc-582c-b24b-f5730797dafc"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 177.8 157.48 90) (mirror x) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e8b767ec-ff59-57f8-8a5a-171cb67aaf13")
+		(property "Reference" "U6" (at 177.8 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 177.8 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 177.8 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U6") (unit 3)))))
+	(label "U6_4" (at 185.42 154.94 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "6b58a79f-e98c-5fcf-805e-803eb9b31db3"))
+	(label "U6_8" (at 170.18 154.94 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "eb5f0377-a0db-5697-b1a3-b202b1833223"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 208.28 106.68 180) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "42f8e4de-be68-5ee2-bc57-8edbd224ac59")
+		(property "Reference" "U7" (at 208.28 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 208.28 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 208.28 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U7") (unit 1)))))
+	(label "U7_1" (at 200.66 106.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "5f9b4513-e4ba-5086-8566-c7341002776a"))
+	(label "U7_2" (at 215.9 109.22 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "dd0cb8a2-f376-59b9-a44f-ae8e7b33494f"))
+	(label "U7_3" (at 215.9 104.14 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "bd558295-fbe5-56da-9254-bf724dd246aa"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 208.28 132.08 180) (mirror x) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ace04af9-177e-5633-828d-5b1793d47ba6")
+		(property "Reference" "U7" (at 208.28 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 208.28 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 208.28 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U7") (unit 2)))))
+	(label "U7_5" (at 215.9 129.54 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "fa498250-e33e-5f70-b148-51516cc01967"))
+	(label "U7_6" (at 215.9 134.62 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "531be325-2bae-50d7-9b49-2b3da7c648a8"))
+	(label "U7_7" (at 200.66 132.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "ced4f646-ab2d-5239-8872-e3248188ec76"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 208.28 157.48 180) (mirror x) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac0d8c67-23fe-5e41-b224-2fbf9d15979a")
+		(property "Reference" "U7" (at 208.28 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 208.28 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 208.28 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U7") (unit 3)))))
+	(label "U7_4" (at 210.82 165.1 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "c44b4100-daac-5221-a477-78f76eca412a"))
+	(label "U7_8" (at 210.82 149.86 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "48f780aa-2f01-5c2d-831f-3ceb74911190"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 238.76 106.68 270) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f289540b-5c95-5983-979d-4779bcaded2c")
+		(property "Reference" "U8" (at 238.76 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 238.76 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 238.76 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U8") (unit 1)))))
+	(label "U8_1" (at 238.76 99.06 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "7bd2f9a0-e795-535d-b0fa-f04d7210a81b"))
+	(label "U8_2" (at 236.22 114.3 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "61c34187-c39e-5a18-b6c4-658002575cb6"))
+	(label "U8_3" (at 241.3 114.3 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d2757977-2fee-5ee8-bb4d-5ddf1a52a27d"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 238.76 132.08 270) (mirror x) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "432d5a23-ad55-5d57-8202-ac06a3fb33a2")
+		(property "Reference" "U8" (at 238.76 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 238.76 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 238.76 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U8") (unit 2)))))
+	(label "U8_5" (at 241.3 139.7 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "9e3a977b-755a-5233-9363-987e2f56b3e8"))
+	(label "U8_6" (at 236.22 139.7 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "931ce35f-8f83-516b-bf35-e27326371599"))
+	(label "U8_7" (at 238.76 124.46 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e9d5bc94-83f4-594f-8b92-08ba974b04ac"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 238.76 157.48 270) (mirror x) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dc31c405-d9ec-5afa-982e-d55bd885d125")
+		(property "Reference" "U8" (at 238.76 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 238.76 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 238.76 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U8") (unit 3)))))
+	(label "U8_4" (at 231.14 160.02 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b196d804-c84a-569c-8163-144e5c94618a"))
+	(label "U8_8" (at 246.38 160.02 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "c37be5ad-ffec-595a-8b71-684baf4c3d3f"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 269.24 106.68 0) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "80681121-5c3f-570e-b9bf-8b317ae82c72")
+		(property "Reference" "U9" (at 269.24 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 269.24 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 269.24 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U9") (unit 1)))))
+	(label "U9_1" (at 261.62 106.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "6596a0b5-b37b-564b-ad29-391789bc126d"))
+	(label "U9_2" (at 276.86 109.22 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "cbb3e944-4f66-506a-b1a4-e8270e8fe41f"))
+	(label "U9_3" (at 276.86 104.14 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "413fbb2a-9178-5640-b4ac-988fa0b88fda"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 269.24 132.08 0) (mirror y) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b93949df-4064-5f35-ac81-0483f21fc271")
+		(property "Reference" "U9" (at 269.24 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 269.24 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 269.24 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U9") (unit 2)))))
+	(label "U9_5" (at 276.86 129.54 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "403ed8bc-c5af-579b-839c-bbcad25d993e"))
+	(label "U9_6" (at 276.86 134.62 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "5bbe6af9-95e3-561a-9207-acecff192042"))
+	(label "U9_7" (at 261.62 132.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "93c52b7e-5e19-51e3-b9ba-8e678cdc6fec"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 269.24 157.48 0) (mirror y) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ca459082-0a4a-5c2c-943d-0b5bf4e3f513")
+		(property "Reference" "U9" (at 269.24 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 269.24 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 269.24 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U9") (unit 3)))))
+	(label "U9_4" (at 271.78 165.1 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "1b2e575d-99c9-527b-a0d0-90f70e6f1fab"))
+	(label "U9_8" (at 271.78 149.86 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "86d3d198-d4b6-5802-8099-e3fbe85950e6"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 299.72 106.68 90) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e69b960a-0e40-5c28-9ade-7406483d5982")
+		(property "Reference" "U10" (at 299.72 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 299.72 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 299.72 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U10") (unit 1)))))
+	(label "U10_1" (at 299.72 99.06 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "028b6e60-164e-5dbc-9887-c7cada321446"))
+	(label "U10_2" (at 297.18 114.3 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "9e206fba-fa38-56e3-930e-e76e3042dc5b"))
+	(label "U10_3" (at 302.26 114.3 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "9a05d1d8-f1e2-5ce6-b04d-c58041c1a862"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 299.72 132.08 90) (mirror y) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "405c2270-4a72-55e7-9561-db77ffeb6ed9")
+		(property "Reference" "U10" (at 299.72 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 299.72 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 299.72 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U10") (unit 2)))))
+	(label "U10_5" (at 302.26 139.7 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "39404d59-a621-5035-b9aa-73385712504f"))
+	(label "U10_6" (at 297.18 139.7 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d8201dde-5a25-5731-a861-9d02c2de32d4"))
+	(label "U10_7" (at 299.72 124.46 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "875b1a86-c843-5aeb-a6fb-4329abc91afc"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 299.72 157.48 90) (mirror y) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "af177257-faf2-5538-bfdc-5a8142a4488e")
+		(property "Reference" "U10" (at 299.72 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 299.72 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 299.72 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U10") (unit 3)))))
+	(label "U10_4" (at 292.1 160.02 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "9517b5e6-ab11-54e9-b3b9-bdda7c184163"))
+	(label "U10_8" (at 307.34 160.02 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "75440b78-a821-5901-8561-94b006a85474"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 330.2 106.68 180) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3c8e43e7-de28-5d11-b37c-1b54eea1801d")
+		(property "Reference" "U11" (at 330.2 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 330.2 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 330.2 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U11") (unit 1)))))
+	(label "U11_1" (at 337.82 106.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "99a284d7-6549-5136-8db0-8e71f4cf0963"))
+	(label "U11_2" (at 322.58 104.14 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "52c5cc99-a1ec-5e9e-8fbb-0973b1326e15"))
+	(label "U11_3" (at 322.58 109.22 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "116433d1-cfe2-545f-b117-0c7d6dacf40f"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 330.2 132.08 180) (mirror y) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c1aae91e-e27d-59ce-a4fa-ce87b0147722")
+		(property "Reference" "U11" (at 330.2 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 330.2 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 330.2 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U11") (unit 2)))))
+	(label "U11_5" (at 322.58 134.62 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "bf1fe687-e9e1-5cf2-9f20-04ea860669f5"))
+	(label "U11_6" (at 322.58 129.54 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "fa21bb36-5e31-5c5b-9bae-611a2978bf49"))
+	(label "U11_7" (at 337.82 132.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "53550739-1daf-5bbc-bac8-7adc5bd66c36"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 330.2 157.48 180) (mirror y) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bad0b070-cc9f-5641-b237-6ed582a3d1db")
+		(property "Reference" "U11" (at 330.2 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 330.2 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 330.2 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U11") (unit 3)))))
+	(label "U11_4" (at 327.66 149.86 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "21f7a30e-cd15-5688-8b0c-1615f21c34fc"))
+	(label "U11_8" (at 327.66 165.1 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "48c04bf1-98b8-5afc-8456-e26091a94632"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 360.68 106.68 270) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b0a12855-835d-51fb-90eb-a9e72c061892")
+		(property "Reference" "U12" (at 360.68 98.68 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 360.68 114.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 360.68 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U12") (unit 1)))))
+	(label "U12_1" (at 360.68 114.3 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e32fcd47-e6c8-5333-bff0-5a5941836792"))
+	(label "U12_2" (at 363.22 99.06 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "6dcdb497-3bf4-5993-a74c-e6fe5bf840e2"))
+	(label "U12_3" (at 358.14 99.06 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a90aa53f-1b3f-5fb8-b8c8-a54293378dd1"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 360.68 132.08 270) (mirror y) (unit 2) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "80fac862-871e-5908-a321-e74eefb4ef3a")
+		(property "Reference" "U12" (at 360.68 124.08 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 360.68 140.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 360.68 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U12") (unit 2)))))
+	(label "U12_5" (at 358.14 124.46 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "4376319c-88dd-5466-9274-92737b2e6797"))
+	(label "U12_6" (at 363.22 124.46 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d20f12cf-785f-5de2-ba42-16b980ccf421"))
+	(label "U12_7" (at 360.68 139.7 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "eca134cd-4881-551f-ade0-2cd4c1fb410b"))
+	(symbol (lib_id "Amplifier_Operational:LM2904") (at 360.68 157.48 270) (mirror y) (unit 3) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "04903aa3-e27c-50de-8629-50f9f2112ab3")
+		(property "Reference" "U12" (at 360.68 149.48 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LM2904" (at 360.68 165.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 360.68 157.48 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U12") (unit 3)))))
+	(label "U12_4" (at 368.3 154.94 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "303bc707-e86c-51bb-ac9a-fb96e3249fa4"))
+	(label "U12_8" (at 353.06 154.94 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "965bc654-5f0d-57a0-9ddc-a4ae0f7c42ac"))
+	(symbol (lib_id "74xx:74LS00") (at 25.4 195.58 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e2e92346-8507-5c02-ae26-0286cb3cd898")
+		(property "Reference" "U13" (at 25.4 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 25.4 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U13") (unit 1)))))
+	(label "U13_1" (at 17.78 193.04 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "78def263-b0ce-534a-b5e1-f46ee11a645f"))
+	(label "U13_2" (at 17.78 198.12 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "71a2580b-a5d7-5412-b975-d0940a9e9e67"))
+	(label "U13_3" (at 33.02 195.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "f9d32a2b-9423-51fa-b26c-cb2902199b36"))
+	(symbol (lib_id "74xx:74LS00") (at 25.4 220.98 0) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0497c635-043a-5b12-b6ad-0e3a5a10798a")
+		(property "Reference" "U13" (at 25.4 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 25.4 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U13") (unit 2)))))
+	(label "U13_4" (at 17.78 218.44 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d3599bf0-4531-5303-b791-43e0a3e306ad"))
+	(label "U13_5" (at 17.78 223.52 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "bc15d061-6fdc-5597-bc2e-767bfda288af"))
+	(label "U13_6" (at 33.02 220.98 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "6e748585-a930-5ce2-8c2b-75141ace6322"))
+	(symbol (lib_id "74xx:74LS00") (at 25.4 246.38 0) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "87747d88-f860-5d1b-b4b1-0e250f116c20")
+		(property "Reference" "U13" (at 25.4 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 25.4 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U13") (unit 5)))))
+	(label "U13_7" (at 25.4 259.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "4c6cdc21-26a6-53e5-b34d-b78b4559fc94"))
+	(label "U13_14" (at 25.4 233.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "96c1ec6c-eb27-54d7-bdaf-631fc5869893"))
+	(symbol (lib_id "74xx:74LS00") (at 55.88 195.58 90) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5dbe2bbd-889d-5b8b-92ae-06130b94743f")
+		(property "Reference" "U14" (at 55.88 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 55.88 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 55.88 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U14") (unit 1)))))
+	(label "U14_1" (at 53.34 203.2 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "f165a5f5-e782-50b1-93af-cabf597484af"))
+	(label "U14_2" (at 58.42 203.2 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "0f225997-674c-58cb-a4f0-451602210571"))
+	(label "U14_3" (at 55.88 187.96 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "08c6b363-6f7c-5495-aa45-647a03e0fc66"))
+	(symbol (lib_id "74xx:74LS00") (at 55.88 220.98 90) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "83e87fc8-4573-5e50-a06d-35523237f083")
+		(property "Reference" "U14" (at 55.88 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 55.88 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 55.88 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U14") (unit 2)))))
+	(label "U14_4" (at 53.34 228.6 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "24126bba-b977-5654-88a6-ac6bfebfa3ec"))
+	(label "U14_5" (at 58.42 228.6 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e12db0ed-ef2f-5b86-8cd2-77d9fc5aa63f"))
+	(label "U14_6" (at 55.88 213.36 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "62d9d480-eb5f-561d-89a2-fdc920877eef"))
+	(symbol (lib_id "74xx:74LS00") (at 55.88 246.38 90) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "142a9dac-7497-51bf-9b59-58824041adf4")
+		(property "Reference" "U14" (at 55.88 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 55.88 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 55.88 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U14") (unit 5)))))
+	(label "U14_7" (at 68.58 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e4cca445-bc15-5ddc-9e77-e66eb211adb2"))
+	(label "U14_14" (at 43.18 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a6a57084-fe0a-5fe5-bf5c-1f70d26c61db"))
+	(symbol (lib_id "74xx:74LS00") (at 86.36 195.58 180) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8a2f4154-fcd8-5352-92bd-0ef85f178bc4")
+		(property "Reference" "U15" (at 86.36 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 86.36 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U15") (unit 1)))))
+	(label "U15_1" (at 93.98 198.12 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b063e59f-b1fe-5b16-a0d7-11b3a155ed9e"))
+	(label "U15_2" (at 93.98 193.04 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "7e87460a-ff1d-58f6-bcc5-cae92dd38478"))
+	(label "U15_3" (at 78.74 195.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "99ef0115-cf87-5bf5-ac50-1686fdf48fc5"))
+	(symbol (lib_id "74xx:74LS00") (at 86.36 220.98 180) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0c5b7449-f483-5fd7-91e2-3e92f7eeaefd")
+		(property "Reference" "U15" (at 86.36 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 86.36 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U15") (unit 2)))))
+	(label "U15_4" (at 93.98 223.52 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "4c35ccdf-55ba-5958-b9a1-73b957ba8221"))
+	(label "U15_5" (at 93.98 218.44 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "fbd2626c-078a-5682-9583-e58f5be20605"))
+	(label "U15_6" (at 78.74 220.98 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d561693b-44c6-5f3a-afa1-6453ddcfbfd2"))
+	(symbol (lib_id "74xx:74LS00") (at 86.36 246.38 180) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7378d1cb-006f-5d87-89c4-48b6b0dfdcbb")
+		(property "Reference" "U15" (at 86.36 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 86.36 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 86.36 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U15") (unit 5)))))
+	(label "U15_7" (at 86.36 233.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "823ebd6e-9c04-57f8-9505-c9cf27854200"))
+	(label "U15_14" (at 86.36 259.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "1e852d77-6385-546f-8d0e-a6a830b1b916"))
+	(symbol (lib_id "74xx:74LS00") (at 116.84 195.58 270) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2e5fa1fc-1df4-5819-9249-8176adf9464d")
+		(property "Reference" "U16" (at 116.84 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 116.84 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 116.84 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U16") (unit 1)))))
+	(label "U16_1" (at 119.38 187.96 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "cb1b15ca-d04e-5fa3-bdd0-d9a899a5ebac"))
+	(label "U16_2" (at 114.3 187.96 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a9b5d1c0-6cbb-542c-b9e5-59fc99f75924"))
+	(label "U16_3" (at 116.84 203.2 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "8641de77-733f-52c2-b2f9-d4ba25dc3071"))
+	(symbol (lib_id "74xx:74LS00") (at 116.84 220.98 270) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5de05e49-f06a-5a3b-a004-2178cc533317")
+		(property "Reference" "U16" (at 116.84 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 116.84 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 116.84 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U16") (unit 2)))))
+	(label "U16_4" (at 119.38 213.36 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "24046373-c339-5e32-885d-8ebd92c323bc"))
+	(label "U16_5" (at 114.3 213.36 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "1b2e552f-a5b5-5b21-95dc-cd7ea8acdb29"))
+	(label "U16_6" (at 116.84 228.6 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d1d631ca-bdf6-520c-90b5-cf489e194763"))
+	(symbol (lib_id "74xx:74LS00") (at 116.84 246.38 270) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "972e0425-710b-5756-a7fe-dc952bf7b7ed")
+		(property "Reference" "U16" (at 116.84 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 116.84 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 116.84 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U16") (unit 5)))))
+	(label "U16_7" (at 104.14 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "dc6eaacf-dd39-5fa1-a4a4-82e04e9c6743"))
+	(label "U16_14" (at 129.54 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "0195e10f-1a56-5fbc-ad75-2ef1945258ff"))
+	(symbol (lib_id "74xx:74LS00") (at 147.32 195.58 0) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7765eb7c-776f-563b-8ca6-793faa0cd407")
+		(property "Reference" "U17" (at 147.32 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 147.32 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 147.32 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U17") (unit 1)))))
+	(label "U17_1" (at 139.7 198.12 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "669305bd-6355-53a4-bd98-270449d42aab"))
+	(label "U17_2" (at 139.7 193.04 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "ad1254ac-96a0-5158-9f29-cc3bc56084dd"))
+	(label "U17_3" (at 154.94 195.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d9574354-107f-5f61-8fb7-c91540baeb92"))
+	(symbol (lib_id "74xx:74LS00") (at 147.32 220.98 0) (mirror x) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "526f1ce0-ede9-50e8-8120-4d2ddf9df120")
+		(property "Reference" "U17" (at 147.32 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 147.32 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 147.32 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U17") (unit 2)))))
+	(label "U17_4" (at 139.7 223.52 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "16f3a8fb-12d5-5b71-a0f9-02c904990dbb"))
+	(label "U17_5" (at 139.7 218.44 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "1928ed39-34a1-5c09-8a50-00030e790232"))
+	(label "U17_6" (at 154.94 220.98 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "fa594c8d-892c-55f1-81ab-297ae1d4cea7"))
+	(symbol (lib_id "74xx:74LS00") (at 147.32 246.38 0) (mirror x) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3edb5dfb-3adc-5328-9764-6e2f366caa9f")
+		(property "Reference" "U17" (at 147.32 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 147.32 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 147.32 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U17") (unit 5)))))
+	(label "U17_7" (at 147.32 233.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "23721024-47f2-5feb-bec7-61a3f641323c"))
+	(label "U17_14" (at 147.32 259.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "110eb935-3053-55b1-8501-d5fc13404530"))
+	(symbol (lib_id "74xx:74LS00") (at 177.8 195.58 90) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "09df9748-35b6-5ef7-b03f-4a15f5240d46")
+		(property "Reference" "U18" (at 177.8 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 177.8 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 177.8 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U18") (unit 1)))))
+	(label "U18_1" (at 175.26 187.96 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b3dcdada-f12e-5c7e-ae0e-e03dbe42d0b6"))
+	(label "U18_2" (at 180.34 187.96 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b26a94b9-50e2-5bb0-b574-30a23c4fe747"))
+	(label "U18_3" (at 177.8 203.2 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d2a962b7-a785-5de4-8696-aa5694c94e10"))
+	(symbol (lib_id "74xx:74LS00") (at 177.8 220.98 90) (mirror x) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "64c68d2c-bfc7-5e3e-b2d5-a48280499640")
+		(property "Reference" "U18" (at 177.8 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 177.8 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 177.8 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U18") (unit 2)))))
+	(label "U18_4" (at 175.26 213.36 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "0ef14bc3-4f46-559b-a408-df1b5432e30a"))
+	(label "U18_5" (at 180.34 213.36 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "6aa36017-c2af-59a2-8649-3afca9b62936"))
+	(label "U18_6" (at 177.8 228.6 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "0f2dc06d-4bec-5fd9-a58f-40d5992cde46"))
+	(symbol (lib_id "74xx:74LS00") (at 177.8 246.38 90) (mirror x) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f9bc180b-b541-537c-a54c-d9419dd5d269")
+		(property "Reference" "U18" (at 177.8 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 177.8 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 177.8 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U18") (unit 5)))))
+	(label "U18_7" (at 190.5 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "07bafc4f-5602-5c5d-8966-73d5063c4bbc"))
+	(label "U18_14" (at 165.1 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b1554f81-1fe0-5be4-b2ed-186995037cef"))
+	(symbol (lib_id "74xx:74LS00") (at 208.28 195.58 180) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6cc798c7-5b85-57b7-9cb5-743b3f87e152")
+		(property "Reference" "U19" (at 208.28 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 208.28 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 208.28 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U19") (unit 1)))))
+	(label "U19_1" (at 215.9 193.04 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "336f7950-b584-56bb-a481-6e710b7a0a7e"))
+	(label "U19_2" (at 215.9 198.12 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "4834d1c0-ee28-5d3c-93d4-eba66646d208"))
+	(label "U19_3" (at 200.66 195.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "abb0ce03-52e5-54bc-9a0a-f431fdcb2445"))
+	(symbol (lib_id "74xx:74LS00") (at 208.28 220.98 180) (mirror x) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7223d61f-3b86-53f1-8aaa-3e9c501bf8b6")
+		(property "Reference" "U19" (at 208.28 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 208.28 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 208.28 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U19") (unit 2)))))
+	(label "U19_4" (at 215.9 218.44 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "abb6ec29-ce04-5783-8f82-e65324caffb5"))
+	(label "U19_5" (at 215.9 223.52 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "48e77a39-c9df-5fed-8ed1-dc7f94cec774"))
+	(label "U19_6" (at 200.66 220.98 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "aa3dba53-f4d3-5fc4-af8a-76a0f1e9f469"))
+	(symbol (lib_id "74xx:74LS00") (at 208.28 246.38 180) (mirror x) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "23e659cb-1e88-539b-9171-6fe01ac3e97d")
+		(property "Reference" "U19" (at 208.28 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 208.28 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 208.28 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U19") (unit 5)))))
+	(label "U19_7" (at 208.28 259.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "7a025c1d-213e-54c2-a011-8810fa5941a7"))
+	(label "U19_14" (at 208.28 233.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "d17f6ced-e6d9-5e4f-8f2e-0b0553ac9571"))
+	(symbol (lib_id "74xx:74LS00") (at 238.76 195.58 270) (mirror x) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "80e48a8a-8ed2-55b6-b583-f093272584dc")
+		(property "Reference" "U20" (at 238.76 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 238.76 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 238.76 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U20") (unit 1)))))
+	(label "U20_1" (at 241.3 203.2 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "f4222f2a-80cf-58fd-b2ad-43233c59d3bd"))
+	(label "U20_2" (at 236.22 203.2 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "cd7aeeef-1a4c-5870-961a-8999c2ca3669"))
+	(label "U20_3" (at 238.76 187.96 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "fced1c87-1a36-5b3a-9cde-53491c78ba41"))
+	(symbol (lib_id "74xx:74LS00") (at 238.76 220.98 270) (mirror x) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "320f268b-975d-5995-b755-3e7ace8f6f25")
+		(property "Reference" "U20" (at 238.76 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 238.76 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 238.76 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U20") (unit 2)))))
+	(label "U20_4" (at 241.3 228.6 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "0716ed6b-8027-5407-9f5a-60a179f7c0fe"))
+	(label "U20_5" (at 236.22 228.6 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "63c354ef-8c4a-5aed-b528-ddff058ff2f3"))
+	(label "U20_6" (at 238.76 213.36 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "992a5a48-963d-54e0-868a-ce329af8e933"))
+	(symbol (lib_id "74xx:74LS00") (at 238.76 246.38 270) (mirror x) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cbe53f10-929e-55ca-934a-e7f9f3797af7")
+		(property "Reference" "U20" (at 238.76 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 238.76 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 238.76 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U20") (unit 5)))))
+	(label "U20_7" (at 226.06 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "3f245e6d-419c-5b33-93c9-40a2a1c77c3f"))
+	(label "U20_14" (at 251.46 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "106c44c9-4da3-5957-912d-28cdcab8467a"))
+	(symbol (lib_id "74xx:74LS00") (at 269.24 195.58 0) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "20d56af5-3003-53ad-879b-0bbb8a44487a")
+		(property "Reference" "U21" (at 269.24 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 269.24 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 269.24 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U21") (unit 1)))))
+	(label "U21_1" (at 276.86 193.04 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "f3fa78c8-d7ea-5fe9-9248-192e0e4bcceb"))
+	(label "U21_2" (at 276.86 198.12 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "0b32b95a-9f46-56ab-b95a-62aad78b2883"))
+	(label "U21_3" (at 261.62 195.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e044d33a-6f28-5f28-b407-0ab07ba7fc6d"))
+	(symbol (lib_id "74xx:74LS00") (at 269.24 220.98 0) (mirror y) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "100be9f3-e2b5-5650-96fb-a515dbaa7975")
+		(property "Reference" "U21" (at 269.24 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 269.24 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 269.24 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U21") (unit 2)))))
+	(label "U21_4" (at 276.86 218.44 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "355502d0-1d2e-58e7-a81b-228bc57a85a9"))
+	(label "U21_5" (at 276.86 223.52 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "90100579-fe9a-54aa-a4eb-178e88e0facf"))
+	(label "U21_6" (at 261.62 220.98 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "6b0302bd-c65c-5712-be73-11bf27acae7e"))
+	(symbol (lib_id "74xx:74LS00") (at 269.24 246.38 0) (mirror y) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1e3bfdcc-2645-5630-9901-d4bb14db6a25")
+		(property "Reference" "U21" (at 269.24 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 269.24 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 269.24 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U21") (unit 5)))))
+	(label "U21_7" (at 269.24 259.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "9192e5e2-a7bf-5e6f-a93a-75b215d2ddc3"))
+	(label "U21_14" (at 269.24 233.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "60bd7f84-5f5a-55f8-bf64-d260de0d6c3f"))
+	(symbol (lib_id "74xx:74LS00") (at 299.72 195.58 90) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "11cd8777-14a4-5ad4-b11f-4be87479cb54")
+		(property "Reference" "U22" (at 299.72 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 299.72 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 299.72 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U22") (unit 1)))))
+	(label "U22_1" (at 302.26 203.2 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "b5ccb116-ce5f-5ec5-b546-2015ac470e81"))
+	(label "U22_2" (at 297.18 203.2 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "6d63268b-c6d7-5266-afaa-5ca4f0971270"))
+	(label "U22_3" (at 299.72 187.96 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "9c9bd752-19cf-52fb-baf9-1e470b1ac61d"))
+	(symbol (lib_id "74xx:74LS00") (at 299.72 220.98 90) (mirror y) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a7e92b7a-7b37-58f5-9f05-772034f3472b")
+		(property "Reference" "U22" (at 299.72 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 299.72 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 299.72 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U22") (unit 2)))))
+	(label "U22_4" (at 302.26 228.6 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "2812ae7c-9ae6-5151-937f-46cf41ffc1b2"))
+	(label "U22_5" (at 297.18 228.6 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e601b1b3-6a9a-5acb-89c6-425d4e03bbdb"))
+	(label "U22_6" (at 299.72 213.36 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "9b5ee885-0135-55a2-b8fd-3534bdc0ed2c"))
+	(symbol (lib_id "74xx:74LS00") (at 299.72 246.38 90) (mirror y) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "59b3cf60-1352-5a0d-8f1c-558c4531fc76")
+		(property "Reference" "U22" (at 299.72 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 299.72 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 299.72 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U22") (unit 5)))))
+	(label "U22_7" (at 287.02 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "f6d3ec65-cfa2-5b72-8046-5aa9d7b44925"))
+	(label "U22_14" (at 312.42 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "61b628bc-45ae-5024-a872-539ffa0fd559"))
+	(symbol (lib_id "74xx:74LS00") (at 330.2 195.58 180) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fda51e2a-226d-588e-83ec-ecab039e01fd")
+		(property "Reference" "U23" (at 330.2 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 330.2 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 330.2 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U23") (unit 1)))))
+	(label "U23_1" (at 322.58 198.12 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "bea8d115-b55e-5f50-9fa2-7ffb460b5700"))
+	(label "U23_2" (at 322.58 193.04 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "bcaa9d7c-510c-5559-b008-56165570299c"))
+	(label "U23_3" (at 337.82 195.58 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "11443543-fd74-5008-b146-50828d7288c9"))
+	(symbol (lib_id "74xx:74LS00") (at 330.2 220.98 180) (mirror y) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "42b80234-0009-5f55-ab61-821b6ece9271")
+		(property "Reference" "U23" (at 330.2 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 330.2 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 330.2 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U23") (unit 2)))))
+	(label "U23_4" (at 322.58 223.52 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "6099b9da-b35b-5a52-800a-74412a95c105"))
+	(label "U23_5" (at 322.58 218.44 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "00e7328f-a5e3-557c-acef-f6653cfc3439"))
+	(label "U23_6" (at 337.82 220.98 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "f3fd6e26-dad9-5494-8478-f6b720f428c4"))
+	(symbol (lib_id "74xx:74LS00") (at 330.2 246.38 180) (mirror y) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fd6f9d2e-b85d-53f4-8c28-0b9b9c94c9e4")
+		(property "Reference" "U23" (at 330.2 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 330.2 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 330.2 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U23") (unit 5)))))
+	(label "U23_7" (at 330.2 233.68 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a113506a-e640-5644-b4a2-62865e7bd944"))
+	(label "U23_14" (at 330.2 259.08 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "6b9236a3-5564-5dee-ad28-99bcf2a2db34"))
+	(symbol (lib_id "74xx:74LS00") (at 360.68 195.58 270) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4b3a41d9-8b02-56f7-9d09-4beebf11c6ec")
+		(property "Reference" "U24" (at 360.68 187.58 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 360.68 203.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 360.68 195.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U24") (unit 1)))))
+	(label "U24_1" (at 358.14 187.96 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "bc21554f-ed1b-5aff-92c6-954e90459437"))
+	(label "U24_2" (at 363.22 187.96 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "12e36468-19de-5cf5-ba17-72a2c2de895b"))
+	(label "U24_3" (at 360.68 203.2 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "a90dfff6-b84b-501e-a4da-d8febc239043"))
+	(symbol (lib_id "74xx:74LS00") (at 360.68 220.98 270) (mirror y) (unit 2) (body_style 2) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9c75ff4b-ec1d-54bc-809c-e9e4a75a0585")
+		(property "Reference" "U24" (at 360.68 212.98 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 360.68 228.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 360.68 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U24") (unit 2)))))
+	(label "U24_4" (at 358.14 213.36 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "e2fe02cf-aa6a-5534-b83a-1a02747a7525"))
+	(label "U24_5" (at 363.22 213.36 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "c56b7b1b-f9cb-5a05-b1e4-9397906b243d"))
+	(label "U24_6" (at 360.68 228.6 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "34269721-be5b-5997-a853-523c3bc24f4c"))
+	(symbol (lib_id "74xx:74LS00") (at 360.68 246.38 270) (mirror y) (unit 5) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "636001a6-da26-5ab8-8008-1cbaddc57264")
+		(property "Reference" "U24" (at 360.68 238.38 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "74LS00" (at 360.68 254.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 360.68 246.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances (project "orient" (path "/6f1e2d3c-4b5a-4968-8776-655443322110" (reference "U24") (unit 5)))))
+	(label "U24_7" (at 373.38 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "700d4b6b-4ed5-5817-886c-a95959651da9"))
+	(label "U24_14" (at 347.98 246.38 0) (effects (font (size 0.8 0.8)) (justify left bottom)) (uuid "2c737b89-dc56-5f05-a6d9-20bca481d7fa"))
+	(sheet_instances (path "/" (page "1")))
+)

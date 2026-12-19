@@ -1,0 +1,3 @@
+# CAD export of the enclosure (scripts/netloom/enclosure_cad.py).
+# Only building and writing the STEP/STL/GLB file needs it; pinned for a fresh machine:
+build123d>=0.9,<1

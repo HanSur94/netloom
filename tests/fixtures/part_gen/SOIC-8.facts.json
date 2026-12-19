@@ -1,0 +1,17 @@
+{
+ "dims": {
+  "body_h": 4.9,
+  "body_w": 3.9,
+  "ep": null,
+  "layout": "dual",
+  "pad_count": 8,
+  "pad_h": 0.6,
+  "pad_w": 1.95,
+  "pitch": 1.27,
+  "smd": true,
+  "span": 4.95
+ },
+ "mpn": "X",
+ "package": "SOIC-8",
+ "pins": []
+}

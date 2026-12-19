@@ -1,0 +1,12 @@
+* 2N7002 N-channel 60 V small-signal MOSFET, Vth about 1.8 V.
+* This is a behavioural model written in-house for Netloom (no vendor model text);
+* it models DC and first-order AC only.
+* Nodes: drain gate source bulk (M<name> d g s b M2N7002)
+* Specs partly taken from kicad-happy (MIT License).
+* Permission is hereby granted, free of charge, to any person obtaining a copy of
+* the kicad-happy software and associated documentation files, to deal in them
+* without restriction, subject to the following conditions: the copyright notice
+* and this permission notice shall be included in all copies or substantial
+* portions of it. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+* EXPRESS OR IMPLIED.
+.model M2N7002 NMOS(Level=1 Vto=1.8 Kp=0.0642 Lambda=0.02 Rd=0.1 Rs=0.1 Cbd=25p Cgso=20p Cgdo=5p)

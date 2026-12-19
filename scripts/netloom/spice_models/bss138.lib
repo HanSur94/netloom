@@ -1,0 +1,4 @@
+* BSS138 N-channel logic-level MOSFET, Vth about 1.2 V.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Nodes: drain gate source bulk (M<name> d g s b MBSS138)
+.model MBSS138 NMOS(Level=1 Vto=1.2 Kp=0.25 Lambda=0.01 Rd=0.5 Rs=0.5 Cbd=10p Cgso=20p Cgdo=10p)

@@ -1,0 +1,185 @@
+{
+ "stages": [
+  {
+   "n": 0,
+   "name": "Setup",
+   "ts": "2026-10-13T22:40:30+02:00",
+   "t_s": 0.0
+  },
+  {
+   "n": 1,
+   "name": "Spec",
+   "ts": "2026-10-13T22:41:10+02:00",
+   "t_s": 40.0
+  },
+  {
+   "n": 2,
+   "name": "Placement",
+   "ts": "2026-10-13T22:41:51+02:00",
+   "t_s": 81.4
+  },
+  {
+   "n": 3,
+   "name": "Routing",
+   "ts": "2026-10-13T22:42:32+02:00",
+   "t_s": 122.1
+  },
+  {
+   "n": 4,
+   "name": "Validation",
+   "ts": "2026-10-13T22:43:16+02:00",
+   "t_s": 166.4
+  },
+  {
+   "n": 5,
+   "name": "Fab",
+   "ts": "2026-10-13T22:43:59+02:00",
+   "t_s": 208.5
+  }
+ ],
+ "reports": {
+  "drc-spec.json": {
+   "error": 0,
+   "warning": 0
+  },
+  "drc-placement.json": {
+   "error": 0,
+   "warning": 0
+  },
+  "route.json": {
+   "before": {
+    "export_ok": true,
+    "tracks": 0,
+    "vias": 0,
+    "unconnected": 5
+   },
+   "after": {
+    "import_ok": true,
+    "tracks": 13,
+    "vias": 0,
+    "unconnected": 0
+   },
+   "routing_seconds": 3.0
+  },
+  "drc-routed.json": {
+   "error": 0,
+   "warning": 0
+  },
+  "erc.json": {
+   "error": 0,
+   "warning": 0
+  },
+  "fab.json": {
+   "files": [
+    "~/netloom/demos/live-demo/fab/bom.csv",
+    "~/netloom/demos/live-demo/fab/drill/rc_led.drl",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-B_Adhesive.gba",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-B_Courtyard.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-B_Cu.gbl",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-B_Fab.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-B_Mask.gbs",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-B_Paste.gbp",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-B_Silkscreen.gbo",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-Edge_Cuts.gm1",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-F_Adhesive.gta",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-F_Courtyard.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-F_Cu.gtl",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-F_Fab.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-F_Mask.gts",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-F_Paste.gtp",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-F_Silkscreen.gto",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-Margin.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-User_1.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-User_2.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-User_3.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-User_4.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-User_Comments.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-User_Drawings.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-User_Eco1.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-User_Eco2.gbr",
+    "~/netloom/demos/live-demo/fab/gerbers/rc_led-job.gbrjob",
+    "~/netloom/demos/live-demo/fab/pos.csv",
+    "~/netloom/demos/live-demo/fab/stats.json"
+   ]
+  },
+  "bom.json": {
+   "rows": 4
+  }
+ },
+ "notes": [
+  "- Viewer chat request 864f4500 ('please add an led') acknowledged: the board already carries D1 (LED_0805) + R1; this run is the requested design loop, the LED change is tracked by its own chat card."
+ ],
+ "spec": {
+  "netclass": "Default",
+  "track_width_mm": 0.2,
+  "clearance_mm": 0.2,
+  "via_mm": [
+   0.6,
+   0.3
+  ],
+  "min_track_width_mm": 0.2,
+  "min_copper_edge_clearance_mm": 0.5,
+  "min_hole_clearance_mm": 0.25,
+  "min_hole_to_hole_mm": 0.25
+ },
+ "route": {
+  "before": {
+   "export_ok": true,
+   "tracks": 0,
+   "vias": 0,
+   "unconnected": 5
+  },
+  "after": {
+   "import_ok": true,
+   "tracks": 13,
+   "vias": 0,
+   "unconnected": 0
+  },
+  "routing_seconds": 3.0
+ },
+ "freerouting_score_line": "final score:1000.00 (0 unrouted and 0 violations), using 0.00 total CPU ",
+ "validation": {
+  "drc": {
+   "error": 0,
+   "warning": 0
+  },
+  "erc": {
+   "error": 0,
+   "warning": 0
+  },
+  "copper_violation_types": [],
+  "routed_board_sha12": "3b814b7fb974"
+ },
+ "fab_files": [
+  "fab/bom.csv",
+  "fab/drill/rc_led.drl",
+  "fab/gerbers/rc_led-B_Adhesive.gba",
+  "fab/gerbers/rc_led-B_Courtyard.gbr",
+  "fab/gerbers/rc_led-B_Cu.gbl",
+  "fab/gerbers/rc_led-B_Fab.gbr",
+  "fab/gerbers/rc_led-B_Mask.gbs",
+  "fab/gerbers/rc_led-B_Paste.gbp",
+  "fab/gerbers/rc_led-B_Silkscreen.gbo",
+  "fab/gerbers/rc_led-Edge_Cuts.gm1",
+  "fab/gerbers/rc_led-F_Adhesive.gta",
+  "fab/gerbers/rc_led-F_Courtyard.gbr",
+  "fab/gerbers/rc_led-F_Cu.gtl",
+  "fab/gerbers/rc_led-F_Fab.gbr",
+  "fab/gerbers/rc_led-F_Mask.gts",
+  "fab/gerbers/rc_led-F_Paste.gtp",
+  "fab/gerbers/rc_led-F_Silkscreen.gto",
+  "fab/gerbers/rc_led-Margin.gbr",
+  "fab/gerbers/rc_led-User_1.gbr",
+  "fab/gerbers/rc_led-User_2.gbr",
+  "fab/gerbers/rc_led-User_3.gbr",
+  "fab/gerbers/rc_led-User_4.gbr",
+  "fab/gerbers/rc_led-User_Comments.gbr",
+  "fab/gerbers/rc_led-User_Drawings.gbr",
+  "fab/gerbers/rc_led-User_Eco1.gbr",
+  "fab/gerbers/rc_led-User_Eco2.gbr",
+  "fab/gerbers/rc_led-job.gbrjob",
+  "fab/pos.csv",
+  "fab/stats.json"
+ ],
+ "total_s": 211.7
+}

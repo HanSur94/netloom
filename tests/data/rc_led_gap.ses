@@ -1,0 +1,59 @@
+(session gap
+  (base_design gap)
+  (placement
+    (resolution um 10)
+    (component "C_0805_2012Metric"
+      (place C1 1130000 -1035000 front 0)
+    )
+    (component "LED_0805_2012Metric"
+      (place D1 1110000 -1130000 front 0)
+    )
+    (component "PinHeader_1x02_P2.54mm_Vertical"
+      (place J1 1050000 -1060000 front 0)
+    )
+    (component "R_0805_2012Metric"
+      (place R1 1109625 -1080000 front 0)
+    )
+  )
+  (was_is
+  )
+  (routes 
+    (resolution um 10)
+    (parser
+      (host_cad "KiCad's Pcbnew")
+      (host_version "10.0.8")
+    )
+    (library_out 
+      (padstack "Via[0-1]_600:300_um"
+        (shape
+          (circle F.Cu 6000 0 0)
+        )
+        (shape
+          (circle B.Cu 6000 0 0)
+        )
+        (attach off)
+      )
+    )
+    (network_out 
+      (net GND
+        (wire
+          (path F.Cu 2000
+            1139500 -1035000
+            1128932 -1024432
+            1063585 -1024432
+            1038184 -1049833
+            1038184 -1073584
+            1050000 -1085400
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            1050000 -1085400
+            1056025 -1085400
+            1100625 -1130000
+          )
+        )
+      )
+    )
+  )
+)

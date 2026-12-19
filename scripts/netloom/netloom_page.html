@@ -1,0 +1,2948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>netloom v3</title>
+<style>
+/* ===== tokens (v2 + trace/data colors) ===== */
+:root{
+  color-scheme:dark;
+  --bg:#0b0d11;
+  --panel:rgba(255,255,255,.05);
+  --panel2:rgba(255,255,255,.03);
+  --line:rgba(255,255,255,.085);
+  --line-soft:rgba(255,255,255,.05);
+  --t1:#e9ebee; --t2:#9aa0a8; --t3:#5f646c;
+  --accent:#7ab0f5; --accent-dim:rgba(122,176,245,.15);
+  --ok:#57b87f; --ok-dim:rgba(87,184,127,.16);
+  --run:#4cc36a; --run-dim:rgba(76,195,106,.08);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--t1);
+  font:14px/1.45 var(--sys);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.mono{font-family:var(--mono)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ===== glass panel ===== */
+.panel,.pane{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028));
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 8px 24px rgba(0,0,0,.25);
+  backdrop-filter:blur(24px) saturate(140%);
+}
+.panel h2{
+  margin:0;font:600 11px/1 var(--sys);letter-spacing:.09em;
+  text-transform:uppercase;color:var(--t3);
+}
+
+/* ===== topbar ===== */
+.topbar{
+  flex:none;height:46px;display:flex;align-items:center;gap:14px;
+  padding:0 18px;border-bottom:1px solid var(--line-soft);
+  background:rgba(255,255,255,.02);
+}
+.brand{font:600 12px/1 var(--sys);letter-spacing:.14em;color:var(--t1)}
+.brand em{font-style:normal;color:var(--t3);font-weight:500}
+.proj{font:600 12px var(--mono);color:var(--t2);padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel2)}
+.topbar .sp{flex:1}
+.live{display:flex;align-items:center;gap:7px;font:11px var(--mono);color:var(--t3)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--run)}
+.dot.on{animation:pulse 2s ease-in-out infinite}
+.dot.err{background:#c25b5b}
+.url{font:11px var(--mono);color:var(--t3)}
+.expwrap{position:relative}
+.expbtn{
+  display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:8px;
+  border:1px solid var(--line);background:var(--panel2);cursor:pointer;
+  font:600 11px var(--mono);letter-spacing:.08em;color:var(--t2);
+}
+.expbtn:hover{color:var(--t1)}
+.expbtn.dis{opacity:.4;cursor:default}
+.expmenu{
+  position:absolute;top:34px;right:0;width:300px;padding:12px 14px;z-index:50;
+  display:none;max-height:70vh;overflow-y:auto;
+}
+.expmenu.open{display:block}
+.expgrp{margin-bottom:10px}
+.expgrp:last-child{margin-bottom:0}
+.expgrp h3{margin:0 0 5px;font:600 10px var(--mono);letter-spacing:.1em;color:var(--t3);text-transform:uppercase}
+.exprow{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:7px;cursor:pointer;color:var(--t1)}
+.exprow:hover{background:var(--accent-dim)}
+.exprow .fn{flex:1;font:12px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exprow .fs{font:11px var(--mono);color:var(--t3)}
+.exprow .dl{color:var(--t2);font:12px var(--mono)}
+.expnote{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft);font:11px/1.5 var(--mono);color:var(--t3)}
+
+/* ===== layout: 3 columns — left NOW/decisions/ladder · middle views+tabs · right chat ===== */
+main{flex:1;min-height:0;display:grid;grid-template-columns:340px minmax(0,1fr) minmax(0,300px);gap:14px;padding:14px}
+.colL{display:grid;grid-template-rows:minmax(0,1fr) 296px;gap:14px;min-height:0;min-width:0}
+.lstack{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
+.colM{display:grid;grid-template-rows:minmax(0,1fr) 218px;gap:14px;min-height:0;min-width:0}
+
+/* ===== NOW card (most prominent element) ===== */
+.now{padding:18px 18px 14px;overflow:hidden}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.09em;color:var(--t3);text-transform:uppercase}
+.now h1{margin:6px 0 0;font:600 30px/1.15 var(--sys);letter-spacing:-.02em;color:var(--t1)}
+.now-sub{margin-top:4px;font:12px var(--mono);color:var(--t3)}
+.now-act{
+  margin-top:14px;display:flex;align-items:center;gap:11px;
+  padding:11px 13px;border-radius:11px;
+  border:1px solid rgba(76,195,106,.28);background:var(--run-dim);
+}
+.now-act.idle{border-color:var(--line);background:var(--panel2)}
+.pulse{flex:none;width:9px;height:9px;border-radius:50%;background:var(--run);animation:pulse 1.6s ease-in-out infinite}
+.na-tag{flex:none;font:600 10px var(--mono);letter-spacing:.12em;color:var(--t3);
+  padding:2px 6px;border:1px solid var(--line);border-radius:4px}
+.now-act>div{flex:1;min-width:0;overflow:hidden}
+.na-main{display:block;font:600 15px/1.2 var(--sys);color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.na-meta{display:block;margin-top:2px;font:11.5px var(--mono);color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+
+/* convergence strip (inside NOW card) */
+.conv{display:flex;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line-soft);overflow:hidden}
+.cv{flex:1;min-width:0}
+.cv .cl{display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.06em;color:var(--t3);text-transform:uppercase;white-space:nowrap}
+.cv .cl b{font-weight:600;color:var(--t1);letter-spacing:0}
+.cv svg{display:block;width:100%;height:20px;margin-top:4px}
+
+/* ===== decisions ===== */
+.decisions{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 16px}
+.d-text{flex:1;min-height:0;overflow-y:auto;margin-top:10px;
+  font:13px/1.55 var(--sys);color:var(--t2);white-space:pre-line}
+.d-updated{flex:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);
+  font:11px var(--mono);color:var(--t3)}
+
+/* ===== stage ladder + per-stage timeline ===== */
+.ladder{padding:14px 16px 12px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.ladder h2{margin-bottom:8px}
+.ladder .rows{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around}
+.st{display:grid;grid-template-columns:22px 26px 1fr auto;align-items:center;gap:8px;padding:3px 0}
+.st .mk{
+  width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+  font:600 11px var(--mono);border:1.5px solid var(--t3);color:transparent;
+}
+.st .ix{font:11px var(--mono);color:var(--t3)}
+.st .nm{font:13.5px var(--sys);color:var(--t3)}
+.st .du{font:10.5px var(--mono);color:var(--t3)}
+.st.done .mk{border-color:transparent;background:var(--ok-dim);color:var(--ok)}
+.st.done .nm{color:var(--t2)}
+.st.cur .mk{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);animation:pulse 2.4s ease-in-out infinite}
+.st.cur .nm{color:var(--t1);font-weight:600}
+.st.cur .ix{color:var(--accent)}
+.tl{flex:none;margin-top:8px}
+.tl-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--panel2);border:1px solid var(--line-soft)}
+.tl-bar i{display:block;height:100%}
+.tl-bar .done{background:var(--ok-dim)}
+.tl-bar .cur{background:var(--accent-dim);animation:pulse 2.4s ease-in-out infinite}
+.tl-lb{margin-top:6px;font:10px var(--mono);color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== views 2×2 ===== */
+.views{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.pane-head{flex:none;display:flex;justify-content:space-between;align-items:center;
+  padding:8px 13px;border-bottom:1px solid var(--line-soft)}
+.pane-head .lb{font:600 11px var(--sys);letter-spacing:.09em;text-transform:uppercase;color:var(--t2);white-space:nowrap}
+.pane-head .lb .cnt{margin-left:7px;font:600 9.5px var(--mono);color:var(--t3);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px;letter-spacing:.04em}
+.pane-head .rd{font:11px var(--mono);color:var(--t3);white-space:nowrap;margin-left:10px}
+/* sub-tab strip (copper layers / sim analyses) */
+.subtabs{flex:none;display:flex;align-items:center;gap:3px;padding:4px 8px;border-bottom:1px solid var(--line-soft)}
+.subtabs button{
+  border:0;background:transparent;color:var(--t3);font:11px var(--mono);
+  padding:3px 9px;border-radius:6px;cursor:pointer;
+}
+.subtabs button:hover{color:var(--t1)}
+.subtabs button.on{background:var(--accent-dim);color:var(--accent)}
+
+/* ===== pan & zoom viewport ===== */
+.zp{position:relative;flex:1;min-height:0;overflow:hidden;background:#0d1015;cursor:grab;touch-action:none}
+.zp.drag{cursor:grabbing}
+.zp img,.zp>svg.plot{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.zp img{object-fit:contain;transform-origin:0 0}
+.zp .zbadge{
+  position:absolute;left:9px;bottom:9px;z-index:3;pointer-events:none;
+  font:10.5px var(--mono);color:var(--t2);padding:3px 8px;border-radius:6px;
+  border:1px solid var(--line);background:rgba(11,13,17,.72);backdrop-filter:blur(8px);
+}
+.zp .zctl{position:absolute;right:9px;bottom:9px;z-index:3;display:flex;gap:3px;
+  padding:3px;border-radius:8px;border:1px solid var(--line);
+  background:rgba(11,13,17,.72);backdrop-filter:blur(8px)}
+.zp .zctl button{
+  width:24px;height:22px;border:0;border-radius:5px;background:transparent;cursor:pointer;
+  color:var(--t2);font:600 12px var(--mono);display:grid;place-items:center;
+}
+.zp .zctl button:hover{color:var(--t1);background:var(--accent-dim)}
+.zp .zph{position:absolute;inset:0;display:grid;place-items:center;font:11.5px var(--mono);color:var(--t3);text-align:center;line-height:1.7}
+
+/* ===== sim plot ===== */
+.plot{display:block}
+.plot .grid-l{stroke:rgba(255,255,255,.07);stroke-width:1}
+.plot .ax{stroke:rgba(255,255,255,.35);stroke-width:1}
+.plot .tick{font:9px var(--mono);fill:var(--t3)}
+.plot .tr{fill:none;stroke-width:1.4}
+.plot .xh line{stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:3 3}
+.plot .xh text{font:10px var(--mono);fill:var(--t1)}
+.simfoot{flex:none;padding:6px 13px;border-top:1px solid var(--line-soft);
+  font:10px var(--mono);color:var(--t2);display:flex;flex-wrap:wrap;gap:3px 12px;overflow:hidden;white-space:nowrap}
+.simfoot b{color:var(--t1);font-weight:600}
+.lgd{display:flex;gap:4px;align-items:center}
+#simmeas{display:contents}
+
+/* ---- G3c: SIM schematic subview + probe markers ---- */
+.simsch{position:relative;flex:1;min-height:0;overflow:hidden;background:#0d1015}
+.simsch #img-simsch{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none}
+.simsch .zph{position:absolute;inset:0;display:grid;place-items:center;padding:0 18px;font:11.5px var(--mono);color:var(--t3);text-align:center;line-height:1.7}
+.simsch .zph[hidden]{display:none}
+.probelay{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.probelay .probe{cursor:pointer}
+.probelay .probenum{font-family:var(--mono);font-weight:600;paint-order:stroke;stroke:#0d1015;stroke-width:.7px;stroke-linejoin:round}
+.probelay .probe.on circle{stroke:#fff;stroke-width:.8px}
+.lgd button.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.lgd button{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel2);color:var(--t1);font:10.5px var(--mono);padding:2px 8px;cursor:pointer}
+.lgd button i{width:8px;height:8px;border-radius:2px;display:block}
+.lgd button.off{opacity:.35}
+.lgd button.off i{background:var(--t3)!important}
+
+/* ===== G3a: saved SIM graphs bar ===== */
+.simgbar{flex:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:5px 13px;border-top:1px solid var(--line-soft);font:10.5px var(--mono)}
+.simgbar select,.simgbar input{background:var(--panel2);color:var(--t1);
+  border:1px solid var(--line);border-radius:6px;padding:3px 7px;font:10.5px var(--mono)}
+.simgbar input{width:86px}
+.simgbar .simgax{width:64px}
+
+/* ===== bottom tabs: ACTIVITY | RUNS | BOM ===== */
+.tabs{display:flex;flex-direction:column;min-height:0;padding:11px 16px 8px}
+.tabbar{display:flex;gap:2px;margin-bottom:10px}
+.tabbar button{
+  border:0;background:transparent;color:var(--t3);cursor:pointer;
+  font:600 10.5px var(--mono);letter-spacing:.1em;padding:4px 10px;border-radius:6px;
+}
+.tabbar button.on{background:var(--accent-dim);color:var(--accent)}
+.tabbody{flex:1;min-height:0;display:flex;flex-direction:column}
+
+/* activity tab */
+.act-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chip{display:flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel2);
+  font:11.5px var(--mono);color:var(--t1)}
+.chip .pulse{width:7px;height:7px}
+.chip .el{color:var(--t3)}
+.chip.none{color:var(--t3);border-style:dashed}
+.events{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0 0 6px;list-style:none;
+  font:12px var(--mono);
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 16px),transparent 100%);
+  mask-image:linear-gradient(180deg,#000 calc(100% - 16px),transparent 100%)}
+.events li{border-bottom:1px solid var(--line-soft)}
+.events .erow{display:grid;grid-template-columns:60px 236px 1fr auto auto;gap:10px;align-items:baseline;
+  padding:5px 0}
+.events .tm{color:var(--t3)}
+.events .kk{color:var(--t2)}
+.events .ff{color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font:10px var(--mono);color:var(--t2);border:1px solid var(--line);
+  border-radius:4px;padding:1px 6px;letter-spacing:.05em}
+.events li.peek .erow{cursor:pointer}
+.events li.peek .erow:hover .kk{color:var(--t1)}
+.peekrow{display:none;padding:2px 0 8px 70px}
+.events li.open .peekrow{display:flex;flex-wrap:wrap;gap:6px}
+.pk{font:10.5px var(--mono);color:var(--t2);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;background:var(--panel2)}
+.pk b{color:var(--t1);font-weight:600}
+.events .emptyline{display:block;color:var(--t3);padding:8px 0;border:none}
+
+/* runs tab */
+.runs{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0 0 6px;list-style:none;font:12px var(--mono)}
+.runs li{border-bottom:1px solid var(--line-soft)}
+.runs .rrow{display:grid;grid-template-columns:60px 1fr 44px 62px 14px;gap:10px;align-items:baseline;padding:6px 0;cursor:pointer}
+.runs .rrow:hover .rl{color:var(--t1)}
+.runs .tm{color:var(--t3)}
+.runs .rl{color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.runs .rl b{color:var(--t1);font-weight:600}
+.runs .rl span{color:var(--t3)}
+.xb{font:600 10px var(--mono);border-radius:4px;padding:1px 7px;text-align:center}
+.xb.pass{color:var(--ok);background:var(--ok-dim)}
+.xb.fail{color:#d07b7b;background:rgba(208,123,123,.14)}
+.xb.run{color:var(--run);background:var(--run-dim)}
+.runs .du{color:var(--t3);text-align:right}
+.runs .cv2{color:var(--t3);text-align:center}
+.runs .rdet{display:none;padding:0 0 8px 70px;color:var(--t3);font-size:11px}
+.runs li.open .rdet{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.runs .emptyline{display:block;color:var(--t3);padding:8px 0;border:none;cursor:default}
+
+/* bom tab */
+.bomhead{flex:none;display:flex;gap:12px;font:10.5px var(--mono);color:var(--t3);margin-bottom:6px}
+.bomhead b{color:var(--t2);font-weight:600}
+.bom{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0 0 6px;list-style:none;font:12px var(--mono)}
+.bom li{display:grid;grid-template-columns:1.2fr .9fr 1.3fr 34px;gap:10px;padding:5px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.bom .rf{color:var(--t1)}
+.bom .vl{color:var(--t2)}
+.bom .fp{color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bom .qt{color:var(--t3);text-align:right}
+.bom .bh{color:var(--t3);font-size:10px;letter-spacing:.08em;border-bottom-color:var(--line)}
+.bom .emptyline{display:block;color:var(--t3);padding:8px 0;border:none}
+
+/* ===== chat column ===== */
+.chat{display:flex;flex-direction:column;min-height:0}
+.chat-head{flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:1px solid var(--line-soft)}
+.chat-head h2{margin:0;font:600 11px var(--sys);letter-spacing:.09em;text-transform:uppercase;color:var(--t3)}
+.workind{display:none;align-items:center;gap:6px;font:10.5px var(--mono);color:var(--run)}
+.workind.on{display:flex}
+.workind .pulse{width:6px;height:6px}
+.transcript{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:86%;display:flex;flex-direction:column}
+.msg.agent{align-self:flex-start}
+.msg.user{align-self:flex-end;align-items:flex-end}
+.bub{padding:8px 11px;border-radius:13px;font:13px/1.45 var(--sys);color:var(--t1);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.04));
+  border:1px solid var(--line);word-break:break-word}
+.msg.agent .bub{border-top-left-radius:4px}
+.msg.user .bub{background:linear-gradient(180deg,rgba(122,176,245,.20),rgba(122,176,245,.12));
+  border-color:rgba(122,176,245,.30);border-top-right-radius:4px}
+.mmeta{display:flex;align-items:center;gap:6px;margin-top:3px;font:10px var(--mono);color:var(--t3)}
+.mdot{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--t3);flex:none}
+.mdot.dispatched{border-color:transparent;background:var(--accent)}
+.mdot.answered{border-color:transparent;background:var(--ok)}
+.newpill{align-self:center;margin:2px 0;padding:3px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel2);cursor:pointer;
+  font:10.5px var(--mono);color:var(--t2);display:none}
+.newpill.on{display:block}
+.chat-in{flex:none;display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line-soft)}
+.chat-in input{
+  flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--t1);font:13px var(--sys);outline:none;
+}
+.chat-in input:focus{border-color:rgba(122,176,245,.45)}
+.chat-in input::placeholder{color:var(--t3)}
+.chat-in button{
+  flex:none;padding:0 14px;border-radius:10px;border:1px solid rgba(122,176,245,.35);
+  background:var(--accent-dim);color:var(--accent);font:600 12px var(--sys);cursor:pointer;
+}
+.chat-in button:hover{color:var(--t1)}
+
+/* ===== empty-project dimming ===== */
+body.empty .panel,body.empty .pane{opacity:.45}
+body.empty .now h1{color:var(--t3)}
+
+
+/* ===== v3 addendum: workflow gate card + verify meta (netloom-workflow spec) ===== */
+.now-vfy{margin-top:8px;font:11px var(--mono);color:var(--ok)}
+.now-vfy.bad{color:#d07b7b}
+.gate{flex:none;margin:10px 12px 0;padding:11px 13px;border-radius:13px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.04));
+  border:1px solid var(--line)}
+.gate[hidden]{display:none}
+.gate .gk{font:600 9.5px var(--mono);letter-spacing:.12em;color:var(--t3);text-transform:uppercase}
+.gate .gq{margin-top:6px;font:13px/1.45 var(--sys);color:var(--t1)}
+.gate .gchoices{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.gate .gchoices button{padding:5px 12px;border-radius:9px;border:1px solid rgba(122,176,245,.35);
+  background:var(--accent-dim);color:var(--accent);font:600 11.5px var(--sys);cursor:pointer}
+.gate .gchoices button:hover{color:var(--t1)}
+.gate .gchoices button:disabled{opacity:.45;cursor:default}
+.gate.answered{opacity:.75}
+.zp>.zph{position:absolute;inset:0;display:grid;place-items:center;padding:0 18px;
+  text-align:center;font:12px var(--mono);color:var(--t3);background:#0d1015}
+.zp>.zph[hidden]{display:none}
+
+/* ===== v3.1: single middle window (mode tabs) + collapsible sidebars + tool feed ===== */
+main{grid-template-columns:40px minmax(0,var(--lw,340px)) var(--lh,14px) minmax(0,1fr) var(--rh,14px) var(--rw,300px);gap:0}
+body.no-left{--lw:0px;--lh:0px}
+body.no-left .colL{visibility:hidden}
+body.no-right{--rw:0px;--rh:0px}
+body.no-right .chat{visibility:hidden}
+.sbbtn{width:28px;height:28px;flex:none;border:1px solid var(--line);border-radius:8px;
+  background:var(--panel2);color:var(--t2);cursor:pointer;font:11px var(--mono)}
+.sbbtn:hover{color:var(--t1);background:var(--accent-dim)}
+.colM{display:flex;flex-direction:column;min-height:0;min-width:0;gap:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028));
+  border:1px solid var(--line);border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.25);
+  backdrop-filter:blur(24px) saturate(140%);overflow:hidden}
+.midtabs{flex:none;flex-wrap:wrap;margin:0;padding:8px 10px;border-bottom:1px solid var(--line-soft)}
+.views{flex:1;display:flex;flex-direction:column;min-height:0;gap:0}
+.views>.pane{display:none;flex:1;border:0;border-radius:0;box-shadow:none;background:transparent;backdrop-filter:none}
+.views>.pane.on{display:flex}
+.views>.pane.mdata{padding:2px 6px 8px}
+.mdata .act-tools{padding:8px 8px 0}
+.mdata .bomhead{padding:8px 8px 0}
+.mdata .events,.mdata .runs,.mdata .bom{padding-left:8px;padding-right:8px}
+.ladder .st{cursor:pointer;border-radius:6px;padding:3px 6px}
+.ladder .st:hover{background:var(--panel2)}
+.ladder .st.sel{background:var(--accent-dim)}
+.stdetail{flex:none;margin-top:6px;min-height:15px;font:10.5px var(--mono);color:var(--t3)}
+.stdetail b{color:var(--t2);font-weight:600}
+
+/* ===== v3.2: KiCanvas views + inline tool calls + resizable sidebars + files ===== */
+.rsb{cursor:col-resize;display:flex;align-items:center;justify-content:center}
+.rsb::after{content:"";width:2px;height:44px;border-radius:2px;background:var(--line);transition:background .15s}
+.rsb:hover::after{background:var(--accent)}
+body.no-left #rsbL,body.no-right #rsbR{visibility:hidden}
+kicanvas-embed{display:block;flex:1;min-height:0;width:100%}
+.subview{display:none;flex:1;min-height:0;position:relative;flex-direction:column}
+.subview.on{display:flex}
+.tc{margin:6px 0 2px;font:10.5px var(--mono);color:var(--t3);border-left:2px solid var(--line);padding-left:8px}
+.tc summary{cursor:pointer;user-select:none;color:var(--t2)}
+.tc summary:hover{color:var(--t1)}
+.tc .tcr{display:flex;gap:8px;align-items:center;padding:1px 0;overflow:hidden}
+.tc .tcr b{color:var(--t2);font-weight:600;white-space:nowrap}
+.tc .tcr span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc.live{border-left-color:var(--accent)}
+.filetree{overflow:auto}
+.filetree .frow{display:flex;align-items:center;gap:8px;padding:2px 6px;font:11px var(--mono);color:var(--t2);border-radius:5px}
+.filetree .frow:hover{background:var(--panel2)}
+.filetree .frow.d .fn{color:var(--t1);font-weight:600}
+.filetree .fsz{margin-left:auto;color:var(--t3);font-size:10px}
+
+/* ===== v3.3: no topbar, bottom stage bar, tree sidebar, agent plan in chat ===== */
+body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+main{flex:1;min-height:0}
+.colL{display:flex;flex-direction:column;min-height:0}
+.tree-panel{display:flex;flex-direction:column;min-height:0;flex:1}
+.tree-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px 6px}
+.tree-head h2{margin:0;font:600 11px var(--sys);letter-spacing:.09em;text-transform:uppercase;color:var(--t3)}
+.tree-head .rd{font:10px var(--mono);color:var(--t3)}
+.tree-head .expwrap{margin-left:auto}
+.tree-panel .filetree{flex:1;min-height:0;padding:0 6px 8px}
+.plan{flex:none;margin:0;border-bottom:1px solid var(--line-soft);padding:8px 14px 6px}
+.plan summary{cursor:pointer;user-select:none;font:600 11px var(--sys);letter-spacing:.08em;text-transform:uppercase;color:var(--t3)}
+.plan summary:hover{color:var(--t1)}
+.plan .d-text{max-height:170px;overflow:auto;padding:6px 0 0;font:11.5px/1.5 var(--mono);color:var(--t2)}
+.plan .d-updated{position:static;font:10px var(--mono);color:var(--t3);padding-top:4px}
+.ladderbar{flex:none;display:flex;flex-direction:column;gap:5px;margin:0 14px 12px;padding:10px 14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028));
+  border:1px solid var(--line);border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(24px) saturate(140%)}
+.ladderbar .lbrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.ladderbar h2{margin:0;font:600 11px var(--sys);letter-spacing:.09em;text-transform:uppercase;color:var(--t3);flex:none}
+.ladderbar .rows{display:flex;gap:5px;flex-wrap:wrap;flex:1;min-width:0}
+.ladderbar .st{display:flex;align-items:center;gap:6px;cursor:pointer;border-radius:7px;
+  padding:4px 9px;font:10.5px var(--mono);color:var(--t2);border:1px solid var(--line-soft);white-space:nowrap}
+.ladderbar .st:hover{background:var(--panel2)}
+.ladderbar .st.sel{background:var(--accent-dim);border-color:rgba(6,182,212,.35);color:var(--t1)}
+.ladderbar .st.cur{border-color:rgba(6,182,212,.45);color:var(--t1)}
+.ladderbar .st .mk{width:12px;text-align:center;color:var(--ok)}
+.ladderbar .st.cur .mk{color:var(--run)}
+.ladderbar .st .ix{color:var(--t3)}
+.ladderbar .st .nm{font-weight:600}
+.ladderbar .st .du{color:var(--t3)}
+.ladderbar .stdetail{margin-top:0;flex:1;min-width:0}
+.ladderbar .tl{flex:1;min-width:120px}
+.ladderbar .live{margin-left:auto;flex:none}
+
+/* ===== v3.4: slim stage bar, top toggles, jump highlight ===== */
+.ladderbar{margin:0 14px 8px;padding:5px 12px}
+.ladderbar .rows{gap:4px;flex-wrap:nowrap;overflow-x:auto}
+.ladderbar .st{padding:2px 7px;font:10px var(--mono)}
+.ladderbar .stdetail{flex:1 1 auto;min-width:0;font-size:10px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.midtabs{padding:6px 10px}
+.midtabs .sbbtn{width:24px;height:24px}
+.msg.hl{outline:1px solid var(--accent);border-radius:10px}
+
+/* ===== v3.5: modes, image thumbs, panes ===== */
+.chatimg{max-width:240px;max-height:180px;border-radius:8px;display:block;margin:4px 0}
+/* ===== G3b: mermaid diagram chips + diagram tabs ===== */
+.dgchip{display:inline-flex;align-items:center;gap:6px;margin:5px 0;padding:5px 10px;border-radius:9px;
+  border:1px solid rgba(122,176,245,.35);background:rgba(122,176,245,.12);color:var(--t1);
+  font:11px var(--mono);cursor:pointer}
+.dgchip:hover{background:rgba(122,176,245,.22)}
+.dgchip .dgi{width:8px;height:8px;border-radius:2px;background:var(--accent);flex:none}
+.dgpane{flex-direction:column}
+.dgwrap{flex:1;min-height:0;display:flex;flex-direction:column}
+.dgview{flex:1;min-height:0;overflow:auto;padding:10px;text-align:center}
+.dgview svg{max-width:100%;height:auto}
+.dgsrc{flex:none;height:170px;resize:vertical;border:0;border-top:1px solid var(--line-soft);
+  background:var(--panel2);color:var(--t1);font:11px/1.5 var(--mono);padding:8px 10px;outline:none}
+.modes{display:flex;gap:3px;align-items:center;padding:4px 12px 0;flex-wrap:wrap}
+.modes .sm{padding:3px 8px;font:9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  border-radius:6px;border:1px solid transparent;background:transparent;color:var(--t3);cursor:pointer}
+.modes .sm:hover{color:var(--t1)}
+.modes .sm.on{background:var(--accent-dim);border-color:rgba(6,182,212,.35);color:var(--t1)}
+.modenote{font:9.5px var(--mono);color:var(--t3);margin-left:6px}
+.modes .attach{margin-left:auto}
+.thumbs{display:flex;gap:6px;padding:4px 12px 0;flex-wrap:wrap}
+.thumbs .thumb{position:relative}
+.thumbs img{height:42px;border-radius:6px;display:block}
+.thumbs .minbtn{position:absolute;top:0;right:0;padding:1px 5px}
+#branch-bar{flex-wrap:wrap;gap:4px;padding:4px 6px}
+#branch-bar .bchip{padding:2px 8px;font:10px var(--mono);border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--t2);cursor:pointer}
+#branch-bar .bchip:hover{color:var(--t1)}
+#branch-bar .bchip.on{background:var(--accent-dim);border-color:rgba(6,182,212,.35);color:var(--t1);cursor:default}
+#branch-bar input{width:110px;padding:2px 6px;font:10px var(--mono);border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--t1)}
+
+/* ===== v4: ProtoFlow chrome — activity rail, action toolbar, parts pane ===== */
+.actbar{display:flex;flex-direction:column;align-items:center;gap:6px;width:40px;padding:2px 0}
+.actbar .ab{position:relative;display:flex;align-items:center;justify-content:center;
+  width:32px;height:32px;padding:0;border:1px solid transparent;border-radius:9px;
+  background:transparent;color:var(--t2);cursor:pointer;font:15px/1 var(--sys)}
+.actbar .ab:hover{color:var(--t1);background:var(--panel2)}
+.actbar .ab.on{background:var(--accent-dim);border-color:rgba(122,176,245,.35);color:var(--t1)}
+.actbar .ab[data-badge="1"]::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;
+  border-radius:50%;background:var(--run);border:1px solid var(--bg)}
+.actionbar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.02)}
+.actionbar .act-tools{margin:0}
+.actionbar .live{margin-left:auto}
+.colL>section.panel{display:none}
+.colL>section.panel.on{display:flex;flex-direction:column;min-height:0;flex:1}
+.parts-q{padding:2px 12px 6px}
+.parts-q input{width:100%;padding:5px 9px;font:12px var(--mono);border-radius:8px;
+  border:1px solid var(--line);background:var(--panel2);color:var(--t1)}
+.prow{display:flex;flex-direction:column;gap:2px;padding:5px 6px;border-radius:6px;
+  font:11px var(--mono);color:var(--t2)}
+.prow:hover{background:var(--panel2)}
+.prow .pl1{display:flex;align-items:center;gap:8px}
+.prow .fn{font-weight:600;color:var(--t1)}
+.prow .pl2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .pl3{display:flex;gap:10px;color:var(--t3);font-size:10px}
+.prow .minbtn{margin-left:auto;flex:none}
+.chip:empty{display:none}
+
+/* ===== v4.1: datasheet pane + part price tiers ===== */
+#ds-frame{flex:1;min-height:0;width:100%;border:0;background:#0d1015}
+.ds-pick{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;align-items:center;flex:none}
+.pdet{font:10.5px var(--mono);color:var(--t3);padding:2px 0 6px}
+.pdet .ptier{border-collapse:collapse;margin:2px 0}
+.pdet .ptier td{padding:1px 12px 1px 0;color:var(--t2)}
+.pdet a{color:var(--accent)}
+/* ===== G1: ProtoFlow chrome — quick switcher, tab groups, board side ===== */
+.vsw{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);flex:none}
+.vsw button{border:0;background:transparent;color:var(--t3);cursor:pointer;
+  font:600 11px var(--mono);letter-spacing:.05em;padding:4px 10px;border-radius:6px;white-space:nowrap}
+.vsw button:hover{color:var(--t1)}
+.vsw button.on{background:var(--accent-dim);color:var(--accent)}
+.vsw button:focus-visible{outline:1px solid var(--accent);color:var(--t1)}
+.tgroup{display:flex;align-items:center;gap:3px}
+.tgb{display:flex;gap:2px}
+.tgroup.collapsed .tgb{display:none}   /* chrome-style: the colored group chip stays */
+.tgroup .tgh{display:flex;align-items:center;gap:6px;border:1px solid var(--line-soft);
+  background:transparent;cursor:pointer;padding:3px 9px;border-radius:6px;
+  font:600 9.5px var(--mono);letter-spacing:.11em}
+.tgroup .tgh:hover{background:var(--panel2)}
+.tgroup .tgh .gd{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.tgroup[data-g="views"] .tgh{color:#7ab0f5}
+.tgroup[data-g="analysis"] .tgh{color:#d8a657}
+.tgroup[data-g="data"] .tgh{color:#57b87f}
+.phtools{display:flex;align-items:center;gap:10px}
+.bside{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)}
+.bside button{border:0;background:transparent;color:var(--t3);cursor:pointer;
+  font:600 10px var(--mono);letter-spacing:.05em;padding:2px 10px;border-radius:6px}
+.bside button:hover{color:var(--t1)}
+.bside button.on{background:var(--accent-dim);color:var(--accent)}
+.subtabs .rd{font:11px var(--mono);color:var(--t3);margin-left:auto;white-space:nowrap}
+.zmw{position:absolute;inset:0}
+.zmw.mirrored{transform:scaleX(-1)}   /* bottom side: render/copper SVGs as seen from below */
+/* ===== G4b-2: PCB edit mode — track/via overlay above the copper render ===== */
+.pe-tools{display:flex;gap:6px;align-items:center}
+.pe-btn{border:1px solid var(--line);background:var(--panel2);color:var(--t3);cursor:pointer;
+  font:600 10px var(--mono);letter-spacing:.05em;padding:3px 10px;border-radius:7px}
+.pe-btn:hover{color:var(--t1)}
+.pe-btn.on{background:var(--accent-dim);border-color:rgba(122,176,245,.35);color:var(--accent)}
+#pe-svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pe-seg{stroke:#7ab0f5;stroke-opacity:.35;stroke-linecap:round;fill:none;vector-effect:non-scaling-stroke}
+.pe-seg.sel{stroke:#ffd166;stroke-opacity:.95}
+.pe-via{fill:#d8a657;fill-opacity:.45;stroke:#d8a657;stroke-opacity:.8;vector-effect:non-scaling-stroke}
+.pe-via.sel{fill:#ffd166;stroke:#ffd166}
+.pe-pad{fill:#57b87f;fill-opacity:.22;stroke:#57b87f;stroke-opacity:.45;vector-effect:non-scaling-stroke}
+.pe-grip{fill:#ffd166}
+.pe-ghost{stroke:#7ab0f5;stroke-opacity:.75;stroke-width:2;fill:none;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+.pe-route{stroke:#ffd166;stroke-width:2;fill:none;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.pe-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:60;
+  background:#3a2a12;color:#ffd7a0;border:1px solid #a8703a;border-radius:8px;
+  padding:7px 14px;font:600 11px var(--mono);opacity:0;pointer-events:none;transition:opacity .25s}
+.pe-toast.show{opacity:1}
+/* ===== G2: multi-board selector + parallel chat channels ===== */
+.bsel{font:10.5px var(--mono);color:var(--t1);background:var(--panel2);
+  border:1px solid var(--line);border-radius:7px;padding:2px 6px;max-width:170px;outline:none}
+.chanbar{flex:none;display:flex;align-items:center;gap:4px;padding:8px 12px 0;flex-wrap:wrap}
+.chb{display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel2);color:var(--t2);font:10.5px var(--mono)}
+.chb:hover{color:var(--t1)}
+.chb.on{background:var(--accent-dim);border-color:rgba(122,176,245,.35);color:var(--t1)}
+.chb .udot{width:6px;height:6px;border-radius:50%;background:var(--run);display:none}
+.chb.unread .udot{display:block}
+.scoperow{flex:none;padding:6px 12px 0}
+.scoperow input{width:100%;padding:4px 9px;font:10.5px var(--mono);color:var(--t1);
+  border:1px solid var(--line);border-radius:8px;background:var(--panel2);outline:none}
+.scoperow input:focus{border-color:rgba(122,176,245,.45)}
+</style>
+  <script type="module" src="/kicanvas.js"></script>
+  <script src="/mermaid.min.js"></script>
+</head>
+<body>
+<div class="pe-toast" id="pe-toast"></div>
+
+<div class="actionbar" id="actionbar">
+  <nav class="vsw" id="viewsw" aria-label="Quick view switcher">
+    <button class="vswb" data-m="sch" title="Schematic &#183; 1">Schematic</button>
+    <button class="vswb" data-m="pcb" title="Layout (PCB) &#183; 2">Layout</button>
+    <button class="vswb" data-m="bom" title="BOM &#183; 3">BOM</button>
+    <button class="vswb" data-m="p3d" title="3D board render &#183; 4">3D</button>
+  </nav>
+  <div class="act-tools" id="runbtns">
+    <button class="minbtn" data-run="erc">run ERC</button>
+    <button class="minbtn" data-run="drc">run DRC</button>
+    <button class="minbtn" data-run="route">auto-route board</button>
+    <button class="minbtn" data-run="place">auto-place parts</button>
+    <button class="minbtn" data-run="fab">export fab</button>
+    <button class="minbtn" data-run="tidy">tidy</button>
+    <span class="rd" id="runmsg"></span>
+  </div>
+  <button class="minbtn" onclick="poll();loadFiles(true);versLoad(true)">refresh</button>
+  <div class="expwrap">
+    <button class="expbtn" id="expbtn">EXPORT <span style="color:var(--t3)">&#9662;</span></button>
+    <div class="expmenu panel" id="expmenu"></div>
+  </div>
+  <div class="live"><i class="dot on" id="livedot"></i><span id="livetext">live · poll 1 s</span></div>
+</div>
+
+<main>
+  <nav class="actbar" id="actbar" aria-label="Panels">
+    <button class="ab" data-act="files" title="Project files">&#9636;</button>
+    <button class="ab" data-act="parts" title="Component library (LCSC parts)">&#8862;</button>
+    <button class="ab" data-act="topo" data-tab="topo" title="Topology">&#11041;</button>
+    <button class="ab" data-act="git" data-tab="vers" title="Versions (git)">&#9095;</button>
+    <button class="ab" data-act="drc" data-tab="drc" title="Design rule check">&#9888;</button>
+    <button class="ab" data-act="bom" data-tab="bom" title="Bill of materials">&#9776;</button>
+  </nav>
+  <aside class="colL">
+    <section class="panel tree-panel on" id="filespane">
+      <div class="tree-head">
+        <h2>Project files</h2>
+        <span class="rd" id="files-rd">project dir</span>
+        <button class="minbtn" onclick="loadFiles(true)">refresh</button>
+        <button class="minbtn" onclick="newProject()">+ new</button>
+      </div>
+      <ul class="events filetree" id="filetree"></ul>
+    </section>
+    <section class="panel parts-panel" id="partspane">
+      <div class="tree-head">
+        <h2>Components</h2>
+        <span class="rd" id="parts-rd">LCSC search</span>
+        <button class="minbtn" id="partgo">search</button>
+      </div>
+      <div class="parts-q"><input id="partq" placeholder="search LCSC parts (e.g. ATmega328P)" autocomplete="off"></div>
+      <ul class="events filetree" id="partresults"><li class="emptyline">type a query and press Enter</li></ul>
+      <div class="tree-head"><h2>Imported</h2></div>
+      <ul class="events filetree" id="partimported"><li class="emptyline">no imported parts yet</li></ul>
+    </section>
+  </aside>
+  <div class="rsb" id="rsbL" title="drag to resize"></div>
+
+  <section class="colM">
+
+    <div class="tabbar midtabs" id="midtabs">
+      <button class="sbbtn" id="tglL" title="Collapse left panel">&#9664;</button>
+      <div class="tgroup" data-g="views">
+        <button class="tgh" aria-expanded="true" title="Collapse group"><i class="gd"></i>VIEWS</button>
+        <span class="tgb">
+          <button data-m="pcb" class="on">PCB</button>
+          <button data-m="p3d">3D</button>
+          <button data-m="sch">SCHEMATIC</button>
+        </span>
+      </div>
+      <div class="tgroup" data-g="analysis">
+        <button class="tgh" aria-expanded="true" title="Collapse group"><i class="gd"></i>ANALYSIS</button>
+        <span class="tgb">
+          <button data-m="drc">DRC</button>
+          <button data-m="topo">TOPOLOGY</button>
+          <button data-m="sim">SIM</button>
+        </span>
+      </div>
+      <div class="tgroup" data-g="data">
+        <button class="tgh" aria-expanded="true" title="Collapse group"><i class="gd"></i>DATA</button>
+        <span class="tgb">
+          <button data-m="datasheet">DATASHEET</button>
+          <button data-m="bom">BOM</button>
+          <button data-m="runs">RUNS</button>
+          <button data-m="act">ACTIVITY</button>
+          <button data-m="vers">VERSIONS</button>
+        </span>
+      </div>
+      <button class="sbbtn" id="tglR" title="Collapse right chat">&#9654;</button>
+    </div>
+    <div class="views" id="midbody">
+
+      <div class="pane on" data-m="pcb">
+        <div class="pane-head"><span class="lb">PCB<span class="cnt" id="cu-cnt">&#8212;</span></span>
+          <div class="phtools"><span class="rd" id="rd-pcb">&#8212;</span>
+            <select id="boardsel" class="bsel" title="Board (multi-board project)"></select>
+            <div class="bside" id="bside" role="group" aria-label="Board side">
+              <button class="bsb" data-side="top">Top</button><button class="bsb" data-side="bottom">Bottom</button>
+            </div>
+            <span class="pe-tools">
+              <button class="pe-btn" id="pe-edit" title="Edit tracks and vias: drag ends (45/90 + grid), drag segments, click pads/ends to route, Delete removes, Ctrl+Z undoes">edit</button>
+              <button class="pe-btn" id="pe-clean" title="Delete same-net copper loops that carry no pad-to-pad path">cleanup loops</button>
+            </span>
+          </div>
+        </div>
+        <div class="subtabs">
+          <button class="sm on" data-sub="kc">board (interactive)</button>
+          <button class="sm" data-sub="cu">copper layers</button>
+        </div>
+        <div class="subview on" data-sub="kc">
+          <kicanvas-embed id="kc-pcb" controls="full" theme="witchhazel" zoom="objects"></kicanvas-embed>
+        </div>
+        <div class="subview" data-sub="cu">
+          <div class="subtabs"><span class="rd" id="rd-cu">&#8212;</span></div>
+          <div class="subtabs" id="cu-tabs"></div>
+          <div class="zp" id="zp-cu" data-board="1">
+            <div class="zmw"><img id="img-cu" alt="Copper layer" draggable="false"><svg id="pe-svg" class="pe-overlay" hidden xmlns="http://www.w3.org/2000/svg"></svg></div>
+            <div class="zph" id="ph-cu" hidden>waiting for first render</div>
+            <div class="zbadge" hidden></div>
+            <div class="zctl"><button data-z="in">+</button><button data-z="out">&#8722;</button><button data-z="fit">fit</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" data-m="p3d">
+        <div class="pane-head"><span class="lb">3D</span><span class="rd">board render</span></div>
+        <div class="zp" id="zp-pcb" data-board="1">
+          <div class="zmw"><img id="img-pcb" alt="PCB 3D view" draggable="false"></div>
+          <div class="zph" id="ph-pcb" hidden>waiting for first render</div>
+          <div class="zbadge" hidden></div>
+          <div class="zctl"><button data-z="in">+</button><button data-z="out">&#8722;</button><button data-z="fit">fit</button></div>
+        </div>
+      </div>
+
+      <div class="pane" data-m="sch">
+        <div class="pane-head"><span class="lb">Schematic</span><span class="rd" id="rd-sch">—</span></div>
+        <div class="subtabs"><button class="sm on" data-sub="kc">schematic (interactive)</button><button class="sm" data-sub="render">render</button></div>
+        <div class="subview on" data-sub="kc">
+          <kicanvas-embed id="kc-sch" controls="full" theme="witchhazel" zoom="objects"></kicanvas-embed>
+        </div>
+        <div class="subview" data-sub="render">
+          <div class="zp" id="zp-sch">
+            <img id="img-sch" alt="Schematic" draggable="false">
+            <div class="zph" id="ph-sch" hidden>waiting for first render</div>
+            <div class="zbadge" hidden></div>
+            <div class="zctl"><button data-z="in">+</button><button data-z="out">&#8722;</button><button data-z="fit">fit</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" data-m="sim">
+        <div class="pane-head"><span class="lb">SIM</span><span class="rd" id="rd-sim">—</span></div>
+        <div class="subtabs">
+          <button class="sm on" data-sub="wave">waveform</button>
+          <button class="sm" data-sub="sch">schematic</button>
+        </div>
+        <div class="subtabs" id="sim-tabs"></div>
+        <div class="subview on" data-sub="wave">
+          <div class="zp" id="zp-sim">
+            <div id="simhost" style="position:absolute;inset:0"></div>
+            <div class="zbadge" hidden></div>
+            <div class="zctl"><button data-z="in">+</button><button data-z="out">&#8722;</button><button data-z="fit">fit</button></div>
+          </div>
+        </div>
+        <div class="subview" data-sub="sch">
+          <div class="simsch">
+            <img id="img-simsch" alt="Schematic" draggable="false">
+            <svg id="simprobes" class="probelay" preserveAspectRatio="xMidYMid meet"></svg>
+            <div class="zph" id="ph-simsch">waiting for first render</div>
+          </div>
+        </div>
+        <div class="simfoot" id="simfoot">
+          <span class="lgd" id="simlgd"></span>
+          <span id="simmeas"></span>
+        </div>
+        <div class="simgbar" id="simgbar">
+          <select id="simgsel" title="saved graphs"><option value="">saved graphs&#8230;</option></select>
+          <input id="simgname" placeholder="graph name" autocomplete="off">
+          <button class="minbtn" id="simgsave">save</button>
+          <button class="minbtn" id="simgdel">delete</button>
+          <button class="minbtn" id="simgx" title="x axis scale">x lin</button>
+          <button class="minbtn" id="simgy" title="y axis scale">y lin</button>
+          <input id="simgx0" class="simgax" placeholder="x min" autocomplete="off">
+          <input id="simgx1" class="simgax" placeholder="x max" autocomplete="off">
+          <input id="simgy0" class="simgax" placeholder="y min" autocomplete="off">
+          <input id="simgy1" class="simgax" placeholder="y max" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="pane mdata" data-m="datasheet">
+        <div class="pane-head"><span class="lb">Datasheet</span><span class="rd" id="ds-rd">pdf</span><button class="minbtn" onclick="dsLoad(true)">refresh</button></div>
+        <div class="ds-pick" id="ds-pick"></div>
+        <iframe id="ds-frame" title="Datasheet"></iframe>
+      </div>
+      <div class="pane mdata" data-m="act">
+        <div class="pane-head"><span class="lb">Activity</span><span class="rd">file events</span></div>
+        <div class="act-tools" id="tools"></div>
+        <ul class="events" id="events"></ul>
+      </div>
+      <div class="pane mdata" data-m="runs">
+        <div class="pane-head"><span class="lb">Runs</span><span class="rd">tool history</span></div>
+        <ul class="runs" id="runs"></ul>
+      </div>
+      <div class="pane mdata" data-m="bom">
+        <div class="pane-head"><span class="lb">BOM</span><span class="rd">bill of materials</span></div>
+        <div class="bomhead" id="bomhead"></div>
+        <ul class="bom" id="bom"></ul>
+      </div>
+      <div class="pane mdata" data-m="drc">
+        <div class="pane-head"><span class="lb">DRC</span><span class="rd" id="drc-rd">design rule check</span><button class="minbtn" onclick="drcLoad(true)">refresh</button></div>
+        <div class="bomhead" id="drc-head"></div>
+        <ul class="events filetree" id="drc-list"></ul>
+      </div>
+      <div class="pane mdata" data-m="topo">
+        <div class="pane-head"><span class="lb">Topology</span><span class="rd" id="topo-rd">functional blocks</span><button class="minbtn" onclick="topoLoad(true)">refresh</button></div>
+        <ul class="events filetree" id="topo-list"></ul>
+      </div>
+      <div class="pane mdata" data-m="vers">
+        <div class="pane-head"><span class="lb">Versions</span><span class="rd" id="vers-rd">git history</span><button class="minbtn" onclick="versLoad(true)">refresh</button></div>
+        <div class="frow" id="branch-bar"><span class="fsz">branch</span><span id="branch-chips"></span><input id="branch-new" placeholder="new branch" autocomplete="off"><button class="minbtn" id="branch-add">new branch</button></div>
+        <ul class="events filetree" id="vers-list"></ul>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="rsb" id="rsbR" title="drag to resize"></div>
+
+  <section class="panel chat">
+    <div class="chat-head">
+      <h2>Chat</h2>
+      <span class="workind" id="workind"><i class="pulse"></i><span id="worktxt">agent working&#8230;</span></span>
+    </div>
+    <div class="chanbar" id="chanbar"></div>
+    <div class="scoperow"><input id="scopein" placeholder="scope: project files this chat concerns" autocomplete="off"></div>
+    <details class="plan" id="plancard" open>
+      <summary>Agent plan &#183; decisions &amp; open items</summary>
+      <div class="d-text" id="dtext"></div>
+      <div class="d-updated" id="dupdated"></div>
+    </details>
+    <div class="gate" id="gatecard" hidden>
+      <div class="gk" id="gatek">GATE</div>
+      <div class="gq" id="gateq"></div>
+      <div class="gchoices" id="gatebtns"></div>
+    </div>
+    <div class="transcript" id="transcript">
+      <button class="newpill" id="newpill">&#8595; new messages</button>
+    </div>
+    <div class="modes" id="modes">
+      <button class="sm" data-mode="ask">Ask</button>
+      <button class="sm" data-mode="plan">Plan</button>
+      <button class="sm on" data-mode="execute">Execute</button>
+      <span class="modenote" id="modenote">agent executes changes</span>
+      <button class="sm attach" id="attachbtn" title="Attach image">&#128206;</button>
+      <input type="file" id="imgin" accept="image/*" multiple hidden>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <form class="chat-in" id="chatin">
+      <input id="chatinput" placeholder="Message the agent&#8230;" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+</main>
+
+<footer class="ladderbar">
+  <div class="lbrow">
+    <h2>Stages</h2>
+    <div class="rows" id="ladder"></div>
+    <div class="stdetail" id="stdetail"></div>
+    <span class="chip" id="gitchip"></span>
+    <span id="runchip"></span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+var edv="4"; /* bump to force a view-state reset (tabs, panels, widths, pane zooms) */
+if((function(){try{return localStorage.getItem("netloom.v")}catch(e){return edv}})()!==edv){
+  try{Object.keys(localStorage).forEach(function(k){
+    if(k.indexOf("netloom.")===0)localStorage.removeItem(k)})}catch(e){}
+  try{localStorage.setItem("netloom.v",edv)}catch(e){}
+}
+/* ---------- G1 chrome core: pure config/logic (tests/test_view_chrome.py evals this) ---------- */
+/*__CHROME_BEGIN__*/
+var CHROME=(function(){
+  var GROUPS=[
+    {id:"views",label:"VIEWS",tabs:["pcb","p3d","sch"]},
+    {id:"analysis",label:"ANALYSIS",tabs:["drc","topo","sim"]},
+    {id:"data",label:"DATA",tabs:["datasheet","bom","runs","act","vers"]}
+  ];
+  var VKEYS={"1":"sch","2":"pcb","3":"bom","4":"p3d"}; /* top-bar quick switch */
+  function vkey(k){return VKEYS[String(k)]||null}
+  function groupOf(m){for(var i=0;i<GROUPS.length;i++)
+    if(GROUPS[i].tabs.indexOf(m)>=0)return GROUPS[i].id;return null}
+  function sideRest(raw){ /* splitter drag px -> resting width (0 = snap collapse) */
+    if(raw<150)return 0;
+    return Math.max(240,Math.min(620,raw));
+  }
+  function mirrored(side){return side==="bottom"}
+  return {GROUPS:GROUPS,vkey:vkey,groupOf:groupOf,sideRest:sideRest,mirrored:mirrored};
+})();
+/*__CHROME_END__*/
+
+var GHOST=document.createElement("div"); /* ponytail: shared sink so render() writes to
+   removed panels (topbar/now-card) stay safe; upgrade to null-guards if reads appear */
+GHOST.querySelector=function(){return GHOST}; /* descendant reads land here too
+   (innerHTML writes to the sink must not break later .querySelector().style reads) */
+var $=function(s){return document.querySelector(s)||GHOST};
+var LADDER=["Setup","Spec","Placement","Routing","Validation","Fab"];
+var IMG_INTERVAL_MS=5000;
+var data=null,fails=0,lastForce=0;
+var pending=[];            /* optimistic chat sends, dropped once seen in tail */
+var openPeeks={},openRuns={}; /* expand state that must survive re-renders */
+var bomSort=1;  /* 1 = refs asc, -1 = desc (click REFS header) */
+var selStage=null; /* stage-ladder selection (click a stage) */
+var lastChatKey=""; /* skip chat rebuild when nothing changed */
+var bomSeen=null,partRuns=0; /* A3 bom badge state / B3 landed import rows */
+
+function esc(v){return String(v==null?"":v).replace(/[&<>\"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+
+function fmt(s){var m=Math.floor(s/60),r=s%60;if(m>=60)return Math.floor(m/60)+"h "+(m%60)+"m";return m+"m "+String(r).padStart(2,"0")+"s"}
+function fmtDur(s){if(s==null)return "…";if(s<60)return s+"s";return fmt(s)}
+function fmtSize(n){
+  if(n==null)return "—";
+  if(n<1024)return n+" B";
+  if(n<1024*1024)return (n/1024).toFixed(1)+" kB";
+  return (n/1048576).toFixed(1)+" MB";
+}
+function fmtX(v,unit){
+  var a=Math.abs(v);
+  if(unit==="s"){if(a<1e-3&&a>0)return (v*1e3).toFixed(2)+" ms";if(a<1)return (v*1e3).toFixed(1)+" ms";return v.toFixed(2)+" s"}
+  if(unit==="Hz"){if(a>=1e6)return (v/1e6).toFixed(1)+" MHz";if(a>=1e3)return (v/1e3).toFixed(1)+" kHz";return v.toFixed(0)+" Hz"}
+  return v+" "+unit;
+}
+function pairs(o){ /* metrics/measures objects -> [[k,v],...] */
+  var out=[];
+  if(o)for(var k in o)if(Object.prototype.hasOwnProperty.call(o,k))
+    out.push([k,String(o[k])]);
+  return out;
+}
+
+/* keep the old image until the new one is decoded (mock's refreshImage) */
+function refreshImage(img,src){var pre=new Image();pre.onload=function(){img.src=src};pre.src=src}
+
+function syncPane(imgId,phId,sub,mtime,srcBase,force){
+  var img=$(imgId),ph=$(phId);
+  if(!mtime){img.hidden=true;ph.hidden=false;ph.textContent=sub;return}
+  if(img.dataset.key===mtime&&!force){img.hidden=false;ph.hidden=true;return}
+  if(!img.dataset.key){img.hidden=true;ph.hidden=false;ph.textContent="first render in progress…"}
+  refreshImage(img,srcBase+"?t="+Date.now());
+  img.dataset.key=mtime;
+  img.hidden=false;ph.hidden=true;
+}
+
+/* ---------- pan & zoom (shared by image panes + sim plot) ---------- */
+var PZ={};  /* port id -> {port, el, z, tx, ty, svg} */
+function clamp01(v,a,b){return v<a?a:(v>b?b:v)}
+function pzApply(p){
+  if(!p.el)return;
+  if(p.svg)p.el.setAttribute("transform","translate("+p.tx+","+p.ty+") scale("+p.z+")");
+  else p.el.style.transform="translate("+p.tx+"px,"+p.ty+"px) scale("+p.z+")";
+  var bd=p.port.querySelector(".zbadge");
+  if(p.z>1.005){bd.hidden=false;bd.textContent=Math.round(p.z*100)+"%"}
+  else bd.hidden=true;
+  try{localStorage.setItem("netloom.pz."+p.port.id,JSON.stringify({z:p.z,tx:p.tx,ty:p.ty}))}catch(e){}
+}
+function pzClamp(p){
+  var w=p.port.clientWidth,h=p.port.clientHeight;
+  p.tx=clamp01(p.tx,w*(1-p.z),0);p.ty=clamp01(p.ty,h*(1-p.z),0);
+}
+function pzZoomAt(p,cx,cy,f){
+  var r=p.port.getBoundingClientRect();
+  var px=p.mirror?r.width-(cx-r.left):(cx-r.left),py=cy-r.top;
+  var z2=clamp01(p.z*f,1,8);
+  p.tx=px-(px-p.tx)*(z2/p.z);p.ty=py-(py-p.ty)*(z2/p.z);p.z=z2;
+  pzClamp(p);pzApply(p);
+}
+function pzReset(p){p.z=1;p.tx=0;p.ty=0;pzApply(p)}
+function pzInit(port,mover,svg){
+  var p={port:port,el:mover||null,z:1,tx:0,ty:0,svg:!!svg};PZ[port.id]=p;
+  p.mirror=!!(port.dataset&&port.dataset.board)&&boardSide==="bottom";
+  try{var sv=JSON.parse(localStorage.getItem("netloom.pz."+port.id)||"null");
+    if(sv){p.z=clamp01(+sv.z||1,1,8);p.tx=+sv.tx||0;p.ty=+sv.ty||0;pzClamp(p);pzApply(p)}}catch(e){}
+  port.addEventListener("wheel",function(e){
+    e.preventDefault();pzZoomAt(p,e.clientX,e.clientY,Math.exp(-e.deltaY*0.0016));
+  },{passive:false});
+  port.addEventListener("pointerdown",function(e){
+    if(e.button!==0)return;
+    if(e.target.closest(".zctl"))return; /* controls never start a drag (keeps button clicks alive) */
+    if(p.z<=1)return; /* at fit there is nothing to pan: leave the gesture to page scroll */
+    p.sx=e.clientX;p.sy=e.clientY;p.tx0=p.tx;p.ty0=p.ty;p.drag=true;
+    port.classList.add("drag");port.setPointerCapture(e.pointerId);
+  });
+  port.addEventListener("pointermove",function(e){
+    if(!p.drag)return;
+    p.tx=p.tx0+(e.clientX-p.sx)*(p.mirror?-1:1);p.ty=p.ty0+(e.clientY-p.sy);pzClamp(p);pzApply(p);
+  });
+  function up(){p.drag=false;port.classList.remove("drag")}
+  port.addEventListener("pointerup",up);port.addEventListener("pointercancel",up);
+  port.addEventListener("dblclick",function(e){if(e.target.closest(".zctl"))return;pzReset(p)});
+  port.querySelectorAll(".zctl button").forEach(function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      var z=b.dataset.z;
+      if(z==="fit")pzReset(p);
+      else{
+        var r=port.getBoundingClientRect();
+        pzZoomAt(p,r.left+r.width/2,r.top+r.height/2,z==="in"?1.4:1/1.4);
+      }
+    });
+  });
+  return p;
+}
+
+/* ---------- sparkline ---------- */
+function spark(a,w,h){
+  if(!a||!a.length)return "";
+  var mn=Math.min.apply(null,a),mx=Math.max.apply(null,a),rg=(mx-mn)||1;
+  var pts="";
+  for(var i=0;i<a.length;i++){
+    pts+=(i?" L":"M")+(i/(a.length-1)*(w-2)+1).toFixed(1)+","+(h-2-(a[i]-mn)/rg*(h-5)).toFixed(1);
+  }
+  return "<svg viewBox='0 0 "+w+" "+h+"' preserveAspectRatio='none'>"+
+    "<path d='"+pts+"' fill='none' stroke='rgba(154,160,168,.85)' stroke-width='1.2'/></svg>";
+}
+
+/* ---------- sim plot (real data: status.json.sim.analyses) ---------- */
+var simState={an:0,hide:{},xlog:null,ylog:null,xr:null,yr:null},simKey=null,simView=null;
+var simProbeSel="",simProbeKey=null;  /* G3c: selected probe node + overlay build key */
+function simRender(d,force){
+  var host=$("#simhost");
+  var W=784,H=436,PX=46,PY=16;
+  var ok=d.sim&&d.sim.analyses&&d.sim.analyses.length;
+  if(simgMaybeAuto(d))return; /* G3a: one-shot restore of the remembered saved graph */
+  simgReflect();
+  var tabs="",i;
+  if(ok){
+    for(i=0;i<d.sim.analyses.length;i++)
+      tabs+="<button data-an='"+i+"' class='"+(i===simState.an?"on":"")+"'>"+d.sim.analyses[i].kind.toUpperCase()+"</button>";
+  }
+  $("#sim-tabs").innerHTML=ok?tabs:"";
+  $("#sim-tabs").style.display=ok?"flex":"none";
+  document.querySelectorAll("#sim-tabs button").forEach(function(b){
+    b.onclick=function(){simState.an=+b.dataset.an;simState.hide={};simState.xlog=null;simState.ylog=null;simState.xr=null;simState.yr=null;simgDeselect();simRender(d,true)};
+  });
+  var an=ok?d.sim.analyses[Math.min(simState.an,d.sim.analyses.length-1)]:null;
+  if(!ok){
+    host.innerHTML="<div class='zph'>"+(d.empty?"No project":"No sim outputs<br>run spice_run.py --want-raw")+"</div>";
+    $("#simlgd").innerHTML="";$("#simmeas").innerHTML="";
+    $("#rd-sim").textContent="waiting";
+    PZ["zp-sim"].el=null;
+    simView=null;
+    simKey=null;
+    return;
+  }
+  /* don't rebuild on unchanged data — keeps zoom + crosshair state across polls */
+  var key=JSON.stringify([simState.an,d.sim]);
+  if(key===simKey&&!force)return;
+  simKey=key;
+
+  $("#rd-sim").textContent=(d.sim.running?(an.kind+" running … · "):(an.kind+" · "))+
+    (an.points?an.points.toLocaleString("en")+" pts":"values only");
+  var hasPlot=!!(an.x&&an.x.v&&an.x.v.length>1&&an.series&&an.series.length);
+  if(!hasPlot){
+    host.innerHTML="<div class='zph'>"+(an.kind==="op"?"OP — no sweep<br>values in the measures row":"no sweep data")+"</div>";
+    $("#simlgd").innerHTML="";
+    $("#simmeas").innerHTML=pairs(an.measures).map(function(m){return "<span>"+esc(m[0])+" <b>"+esc(m[1])+"</b></span>"}).join("");
+    PZ["zp-sim"].el=null;
+    simView=null;
+    return;
+  }
+  /* legend */
+  var lg="";
+  for(i=0;i<an.series.length;i++){
+    var s=an.series[i],off=simState.hide[s.name];
+    var selc=(simProbeSel&&probeKeyOf(s.name)===simProbeSel)?" sel":"";
+    lg+="<button data-k='"+esc(s.name)+"' class='"+(off?"off":"")+selc+"'><i style='background:"+s.color+"'></i>"+esc(s.name)+"</button>";
+  }
+  $("#simlgd").innerHTML=lg;
+  document.querySelectorAll("#simlgd button").forEach(function(b){
+    b.onclick=function(){
+      simState.hide[b.dataset.k]=!simState.hide[b.dataset.k];
+      probeSelect(probeKeyOf(b.dataset.k),d);  /* G3c: chip <-> probe marker */
+    };
+  });
+  $("#simmeas").innerHTML=pairs(an.measures).map(function(m){return "<span>"+esc(m[0])+" <b>"+esc(m[1])+"</b></span>"}).join("");
+
+  /* scales — G3a: saved-graph overrides (x/y log toggles + fixed axis ranges) */
+  var xv=an.x.v,unit=an.x.unit||"";
+  var logx=simState.xlog==null?!!an.x.log:!!simState.xlog,logy=!!simState.ylog;
+  function XL(v){return logx?Math.log10(Math.max(v,1e-30)):v}
+  function YL(v){return logy?Math.log10(Math.max(v,1e-30)):v}
+  var x0=simState.xr?simState.xr[0]:xv[0],x1=simState.xr?simState.xr[1]:xv[xv.length-1];
+  var lx0=XL(x0),lx1=XL(x1);if(lx1<=lx0)lx1=lx0+1;
+  var ymin=Infinity,ymax=-Infinity;
+  if(simState.yr){ymin=simState.yr[0];ymax=simState.yr[1]}
+  else{
+    for(i=0;i<an.series.length;i++){
+      if(simState.hide[an.series[i].name])continue;
+      var arr=an.series[i].y;
+      for(var j=0;j<arr.length;j++){if(arr[j]<ymin)ymin=arr[j];if(arr[j]>ymax)ymax=arr[j]}
+    }
+    if(ymin===Infinity){ymin=0;ymax=1}
+    var pad=(ymax-ymin)*0.08||1;ymin-=pad;ymax+=pad;
+  }
+  var ly0=YL(ymin),ly1=YL(ymax);if(ly1<=ly0)ly1=ly0+1;
+  function X(v){return PX+(XL(v)-lx0)/(lx1-lx0)*(W-PX-10)}
+  function Y(v){return H-PY-(YL(v)-ly0)/(ly1-ly0)*(H-PY*2)}
+  function YInv(f){return logy?Math.pow(10,ly1-f*(ly1-ly0)):ymax-f*(ymax-ymin)}
+  simView={an:Math.min(simState.an,d.sim.analyses.length-1),
+           x0:x0,x1:x1,ymin:ymin,ymax:ymax,logx:logx,logy:logy};
+  simgReflect();
+
+  var grid="",tk="";
+  for(var j2=0;j2<=10;j2++){var gx=PX+j2/10*(W-PX-10);
+    grid+="<line class='grid-l' x1='"+gx+"' y1='"+PY+"' x2='"+gx+"' y2='"+(H-PY)+"'/>";}
+  for(j2=0;j2<=6;j2++){var gy=PY+j2/6*(H-PY*2);
+    grid+="<line class='grid-l' x1='"+PX+"' y1='"+gy+"' x2='"+(W-10)+"' y2='"+gy+"'/>";}
+  if(logx){ /* decade ticks */
+    var dec=Math.ceil(lx0),steps=0;
+    for(var e10=dec;e10<=lx1&&steps<8;e10++,steps++){
+      var tx0=X(Math.pow(10,e10));
+      tk+="<line class='ax' x1='"+tx0+"' y1='"+(H-PY)+"' x2='"+tx0+"' y2='"+(H-PY+3)+"'/>"+
+        "<text class='tick' x='"+tx0+"' y='"+(H-PY+12)+"' text-anchor='middle'>"+esc(fmtX(Math.pow(10,e10),unit))+"</text>";
+    }
+  }else{
+    for(j2=0;j2<=5;j2++){
+      var vx=x0+(x1-x0)*j2/5,tx1=X(vx);
+      tk+="<line class='ax' x1='"+tx1+"' y1='"+(H-PY)+"' x2='"+tx1+"' y2='"+(H-PY+3)+"'/>"+
+        "<text class='tick' x='"+tx1+"' y='"+(H-PY+12)+"' text-anchor='middle'>"+esc(fmtX(vx,unit))+"</text>";
+    }
+  }
+  for(j2=0;j2<=4;j2++){
+    var ty0=PY+j2/4*(H-PY*2),vy=YInv(j2/4);
+    tk+="<line class='ax' x1='"+(PX-3)+"' y1='"+ty0+"' x2='"+PX+"' y2='"+ty0+"'/>"+
+      "<text class='tick' x='"+(PX-6)+"' y='"+(ty0+3)+"' text-anchor='end'>"+esc(vy.toPrecision(3))+"</text>";
+  }
+  var tr="";
+  for(i=0;i<an.series.length;i++){
+    var s2=an.series[i];if(simState.hide[s2.name])continue;
+    var arr2=s2.y,pp="";
+    for(j2=0;j2<arr2.length&&j2<xv.length;j2++)pp+=(j2?" L":"M")+X(xv[j2]).toFixed(1)+","+Y(arr2[j2]).toFixed(1);
+    tr+="<path class='tr' d='"+pp+"' stroke='"+s2.color+"'/>";
+  }
+  var xh="<g class='xh' id='xh' visibility='hidden'>"+
+    "<line id='xh-v' y1='"+PY+"' y2='"+(H-PY)+"'/>"+
+    "<line id='xh-h' x1='"+PX+"' x2='"+(W-10)+"'/>"+
+    "<text id='xh-t' x='"+(W-14)+"' y='"+(PY+12)+"' text-anchor='end'></text></g>";
+  host.innerHTML="<svg class='plot' viewBox='0 0 "+W+" "+H+"' preserveAspectRatio='none'>"+
+    "<defs><clipPath id='plotclip'><rect x='"+PX+"' y='"+(PY-1)+"' width='"+(W-PX-10)+"' height='"+(H-PY*2+2)+"'/></clipPath></defs>"+
+    "<rect width='"+W+"' height='"+H+"' fill='#0d1015'/>"+grid+tk+
+    "<g id='plotg' clip-path='url(#plotclip)'>"+tr+"</g>"+xh+"</svg>";
+  PZ["zp-sim"].el=host.querySelector("#plotg");pzReset(PZ["zp-sim"]);
+  /* crosshair */
+  var svg=host.querySelector("svg"),xhg=svg.querySelector("#xh");
+  svg.addEventListener("mousemove",function(e){
+    var r=svg.getBoundingClientRect();
+    var mx=(e.clientX-r.left)/r.width*W,my=(e.clientY-r.top)/r.height*H;
+    if(mx<PX||mx>W-10||my<PY||my>H-PY){xhg.setAttribute("visibility","hidden");return}
+    xhg.setAttribute("visibility","visible");
+    svg.querySelector("#xh-v").setAttribute("x1",mx);svg.querySelector("#xh-v").setAttribute("x2",mx);
+    svg.querySelector("#xh-h").setAttribute("y1",my);svg.querySelector("#xh-h").setAttribute("y2",my);
+    var fx=lx0+(mx-PX)/(W-PX-10)*(lx1-lx0);
+    var idx=0,best=Infinity;
+    for(var q=0;q<xv.length;q++){var dd=Math.abs(XL(xv[q])-fx);if(dd<best){best=dd;idx=q}}
+    var readout=fmtX(xv[idx],unit);
+    for(var q2=0;q2<an.series.length;q2++){
+      var sr=an.series[q2];if(simState.hide[sr.name])continue;
+      readout+=" · "+sr.name+" "+sr.y[idx].toPrecision(4)+" "+(sr.unit||"");
+    }
+    svg.querySelector("#xh-t").textContent=readout;
+  });
+  svg.addEventListener("mouseleave",function(){xhg.setAttribute("visibility","hidden")});
+}
+
+/* ---- G3c: schematic probe markers <-> legend chips ---- */
+function probeKeyOf(name){
+  var s=(name||"").trim(),m=/^[vViI]\((.+)\)$/.exec(s);
+  var node=m?m[1]:s;
+  return node.charAt(0)==="/"?node.slice(1):node;
+}
+function probeSelect(node,d){
+  simProbeSel=(simProbeSel===node)?"":node;
+  simRender(d,true);        /* rebuild legend with .sel on matching chips */
+  renderSimProbes(d);       /* rebuild markers with .on highlight */
+}
+function renderSimProbes(d){
+  var svg=$("#simprobes");if(!svg)return;
+  syncPane("#img-simsch","#ph-simsch",
+           d.empty?"netloom PROJECT_DIR":"waiting for first render",
+           d.empty?null:(d.images&&d.images.sch_mtime),"sch.png",false);
+  var probes=(d.sim&&d.sim.probes)||[],page=(d.sim&&d.sim.page)||[297,210];
+  var key=JSON.stringify([probes,page,simProbeSel]);
+  if(key===simProbeKey)return;
+  simProbeKey=key;
+  svg.setAttribute("viewBox","0 0 "+page[0]+" "+page[1]);
+  var g="";
+  for(var i=0;i<probes.length;i++){
+    var p=probes[i],on=(simProbeSel===p.node),col=p.color||"#7ab0f5";
+    for(var j=0;j<(p.pins||[]).length;j++){
+      var pin=p.pins[j],cx=pin.x,cy=pin.y;
+      g+="<g class='probe"+(on?" on":"")+"' data-node='"+esc(p.node)+"'>"+
+         "<circle cx='"+cx+"' cy='"+cy+"' r='"+(on?2.4:1.6)+"' fill='"+col+"' stroke='#0d1015' stroke-width='0.4'/>"+
+         "<text class='probenum' x='"+(cx+2.4)+"' y='"+(cy-2.2)+"' font-size='3.2' fill='"+col+"'>"+p.n+"</text>"+
+         "</g>";
+    }
+  }
+  svg.innerHTML=g;
+  svg.querySelectorAll(".probe").forEach(function(el){
+    el.style.pointerEvents="all";
+    el.onclick=function(e){e.stopPropagation();probeSelect(el.dataset.node,d)};
+  });
+}
+
+/* ---------- G3a: saved graphs (SIM pane) — ids outside render()'s write set ----------
+   saved state: active analysis, visible traces, axis ranges, x/y log toggles */
+var simgGraphs={},simgSel="",simgAuto=false;
+try{simgSel=localStorage.getItem("netloom.sim.graph")||""}catch(e){}
+function simgSaveLS(){try{localStorage.setItem("netloom.sim.graph",simgSel)}catch(e){}}
+function simgDeselect(){simgSel="";simgSaveLS();var s=$("#simgsel");if(s)s.value=""}
+function simgReflect(){ /* sync toggles + axis inputs from simState (never stomp focus) */
+  var lx=simState.xlog==null?(simView?simView.logx:false):simState.xlog;
+  var bx=$("#simgx"),by=$("#simgy");
+  if(bx&&bx.textContent!==(lx?"x log":"x lin"))bx.textContent=lx?"x log":"x lin";
+  if(by&&by.textContent!==(simState.ylog?"y log":"y lin"))
+    by.textContent=simState.ylog?"y log":"y lin";
+  var vals={simgx0:simState.xr?simState.xr[0]:"",simgx1:simState.xr?simState.xr[1]:"",
+            simgy0:simState.yr?simState.yr[0]:"",simgy1:simState.yr?simState.yr[1]:""};
+  for(var id in vals)if(Object.prototype.hasOwnProperty.call(vals,id)){
+    var el=document.getElementById(id),t=vals[id]===""?"":String(vals[id]);
+    if(el&&el!==document.activeElement&&el.value!==t)el.value=t;
+  }
+}
+function simApplyGraph(g,d){ /* saved state -> simState (exact restore) */
+  var as=(d&&d.sim&&d.sim.analyses)||[];if(!as.length||!g)return false;
+  var idx=-1,i,j;
+  for(i=0;i<as.length;i++)if(g.kind&&as[i].kind===g.kind){idx=i;break}
+  if(idx<0&&typeof g.an==="number"&&g.an>=0)idx=Math.min(g.an,as.length-1);
+  if(idx<0)idx=0;
+  simState.an=idx;
+  simState.hide={};
+  if(g.show&&g.show.length){
+    var want={};for(j=0;j<g.show.length;j++)want[g.show[j]]=1;
+    for(j=0;j<(as[idx].series||[]).length;j++)
+      if(!want[as[idx].series[j].name])simState.hide[as[idx].series[j].name]=true;
+  }
+  simState.xlog=!!g.xlog;
+  simState.ylog=!!g.ylog;
+  simState.xr=(g.xrange&&g.xrange.length===2)?[+g.xrange[0],+g.xrange[1]]:null;
+  simState.yr=(g.yrange&&g.yrange.length===2)?[+g.yrange[0],+g.yrange[1]]:null;
+  return true;
+}
+function simgMaybeAuto(d){ /* once per load: restore the remembered graph after reload */
+  if(simgAuto||!simgSel||!simgGraphs[simgSel])return false;
+  if(!d||!d.sim||!d.sim.analyses||!d.sim.analyses.length)return false;
+  simgAuto=true;
+  if(simApplyGraph(simgGraphs[simgSel],d)){simRender(d,true);return true}
+  return false;
+}
+function simgSetList(){
+  var sel=$("#simgsel");if(!sel||!sel.options)return;
+  var names=Object.keys(simgGraphs).sort();
+  var key=names.join("|")+"#"+simgSel;
+  if(sel.dataset.key===key)return;
+  sel.dataset.key=key;
+  var h="<option value=''>saved graphs…</option>";
+  for(var i=0;i<names.length;i++)
+    h+="<option value='"+esc(names[i])+"'"+(names[i]===simgSel?" selected":"")+">"+esc(names[i])+"</option>";
+  sel.innerHTML=h;
+  sel.value=simgSel;
+}
+function simgLoad(){
+  fetch("/sim/graphs?_="+Date.now()).then(function(r){return r.ok?r.json():null})
+  .then(function(j){
+    if(!j||!j.ok)return;
+    simgGraphs=j.graphs||{};simgSetList();
+  }).catch(function(){});
+}
+$("#simgsel").addEventListener("change",function(){
+  simgSel=this.value;simgSaveLS();
+  var g=simgGraphs[simgSel];
+  if(g&&data&&simApplyGraph(g,data))simRender(data,true);
+});
+$("#simgsave").addEventListener("click",function(){
+  var name=$("#simgname").value.trim();
+  if(!name){$("#simgname").focus();return}
+  if(!simView){alert("nothing to save — no sim plot");return}
+  var an=(data.sim.analyses||[])[simView.an]||{},show=[],i;
+  for(i=0;i<(an.series||[]).length;i++)
+    if(!simState.hide[an.series[i].name])show.push(an.series[i].name);
+  fetch("/sim/graphs",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name:name,graph:{kind:an.kind||"",an:simView.an,show:show,
+      xlog:!!simView.logx,ylog:!!simView.logy,
+      xrange:[simView.x0,simView.x1],yrange:[simView.ymin,simView.ymax]}})})
+  .then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){alert((j&&j.reason)||"save failed");return}
+    simgGraphs=j.graphs||{};simgSel=j.name;simgSaveLS();
+    $("#simgname").value="";simgSetList();
+  }).catch(function(){alert("server unreachable")});
+});
+$("#simgdel").addEventListener("click",function(){
+  var name=simgSel||$("#simgname").value.trim();
+  if(!name){$("#simgname").focus();return}
+  if(!confirm("Delete saved graph '"+name+"'?"))return;
+  fetch("/sim/graphs",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({op:"delete",name:name})})
+  .then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){alert((j&&j.reason)||"delete failed");return}
+    simgGraphs=j.graphs||{};simgDeselect();simgSetList();
+  }).catch(function(){alert("server unreachable")});
+});
+$("#simgx").addEventListener("click",function(){
+  simState.xlog=!(simView?simView.logx:(simState.xlog==null?false:!!simState.xlog));
+  if(data)simRender(data,true);
+});
+$("#simgy").addEventListener("click",function(){
+  simState.ylog=!simState.ylog;
+  if(data)simRender(data,true);
+});
+["#simgx0","#simgx1","#simgy0","#simgy1"].forEach(function(sel){
+  $(sel).addEventListener("change",function(){
+    function num(id){var v=$(id).value.trim();if(!v)return null;
+      var n=Number(v);return isFinite(n)?n:null}
+    var x0=num("#simgx0"),x1=num("#simgx1"),y0=num("#simgy0"),y1=num("#simgy1");
+    simState.xr=(x0!=null&&x1!=null&&x0<x1)?[x0,x1]:null;
+    simState.yr=(y0!=null&&y1!=null&&y0<y1)?[y0,y1]:null;
+    if(data)simRender(data,true);
+  });
+});
+simgLoad();
+
+/* ---------- chat ---------- */
+function chatRender(d){
+  var tr=$("#transcript");
+  var stick=tr.scrollHeight-tr.scrollTop-tr.clientHeight<40;
+  var tail=(d.chat&&d.chat.tail)||[];
+  var dispatch=(d.chat&&d.chat.dispatch)||{};
+  var seen={};
+  for(var i=0;i<tail.length;i++)if(tail[i].id)seen[tail[i].id]=1;
+  pending=pending.filter(function(p){return !(p.id&&seen[p.id])&&p.channel===chatChan});
+  var rows=tail.concat(pending);
+  var html="";
+  var ckey=JSON.stringify(rows)+JSON.stringify(d.running||[]);
+  if(ckey!==lastChatKey){
+  lastChatKey=ckey;
+  var openT=[];
+  tr.querySelectorAll("details.tc[data-k]").forEach(function(x){if(x.open)openT.push(x.dataset.k)});
+  for(i=0;i<rows.length;i++){
+    var m=rows[i];
+    var st=m.id?dispatch[m.id]:null;
+    if(m.own&&m.id&&!st)st="new";           /* optimistic: hollow dot until polled */
+    var dot=st==="answered"?"<i class='mdot answered'></i>":(st==="dispatched"?"<i class='mdot dispatched'></i>":(st?"<i class='mdot'></i>":""));
+    var tc=(m.role==="agent")?toolCallsHTML(tod(m.ts),i+1<rows.length?tod(rows[i+1].ts):24*3600):"";
+    html+="<div class='msg "+m.role+"' data-ts='"+esc(m.ts)+"'><div class='bub'>"+fmtChatText(m.text,m.seg)+tc+"</div>"+
+      "<div class='mmeta'>"+dot+"<span>"+esc(m.ts)+"</span></div></div>";
+  }
+  if(d.running&&d.running.length){
+    html+="<div class='msg agent'><div class='bub'><div class='tc live'>"+d.running.map(function(r){
+      return "<div class='tcr'><i class='pulse'></i><b>"+esc(r.tool)+"</b><span>"+esc(r.label||"")+"</span><span>"+fmt(r.elapsed)+"</span><span class='xb run'>run</span></div>";
+    }).join("")+"</div></div><div class='mmeta'><span>now</span></div></div>";
+  }
+  tr.innerHTML="<button class='newpill' id='newpill'>↓ new messages</button>"+html;
+  tr.querySelectorAll("details.tc[data-k]").forEach(function(x){if(openT.indexOf(x.dataset.k)>=0)x.open=true});
+  }
+  if(stick)tr.scrollTop=tr.scrollHeight;
+  $("#newpill").onclick=function(){tr.scrollTop=tr.scrollHeight;this.classList.remove("on")};
+  var wi=$("#workind");wi.classList.toggle("on",!!(d.running&&d.running.length));
+  var wt=$("#worktxt");if(wt)wt.textContent="agent working"+
+    (d.running&&d.running.length?" · "+d.running.map(function(r){return r.tool}).join(", "):"…");
+  $("#chatinput").disabled=!!d.empty;
+  $("#chatinput").placeholder=d.empty?"No project":"Message the agent…";
+}
+
+/* ---------- gate card (netloom-workflow G1/G2) ---------- */
+function gateRender(d){
+  var card=$("#gatecard");
+  var g=d.gate;
+  if(d.empty||!g){card.hidden=true;return}
+  card.hidden=false;
+  card.classList.toggle("answered",!!g.answered);
+  $("#gatek").textContent="GATE · "+(g.kind||"approval")+(g.stage!=null?" · stage "+g.stage:"");
+  $("#gateq").textContent=g.question||"";
+  var h="";
+  var choices=(g.choices&&g.choices.length)?g.choices:["approve","reject"];
+  for(var i=0;i<choices.length;i++)
+    h+="<button data-c='"+esc(choices[i])+"'"+(g.answered?" disabled":"")+">"+esc(choices[i])+"</button>";
+  $("#gatebtns").innerHTML=h;
+  document.querySelectorAll("#gatebtns button").forEach(function(b){
+    b.onclick=function(){
+      if(b.disabled)return;
+      var choice=b.dataset.c;
+      document.querySelectorAll("#gatebtns button").forEach(function(x){x.disabled=true});
+      fetch("/answer",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({id:g.id,choice:choice,comment:""})})
+        .then(function(){poll()})
+        .catch(function(){poll()});
+    };
+  });
+}
+
+/* ---------- export menu ---------- */
+var expHTML=null;
+function expRender(d){
+  var m=$("#expmenu"),b=$("#expbtn");
+  if(d.empty||!d.export){expHTML="<div class='expnote'>no project — nothing to export</div>";b.classList.add("dis")}
+  else{
+    b.classList.remove("dis");
+    var h="";
+    for(var g=0;g<d.export.groups.length;g++){
+      var grp=d.export.groups[g];h+="<div class='expgrp'><h3>"+esc(grp.label)+"</h3>";
+      for(var i=0;i<grp.items.length;i++){
+        var it=grp.items[i];
+        h+="<div class='exprow' data-f='"+esc(it.file)+"'><span class='fn'>"+esc(it.file)+"</span><span class='fs'>"+fmtSize(it.size)+"</span><span class='dl'>↓</span></div>";
+      }
+      h+="</div>";
+    }
+    h+="<div class='expnote'>"+esc(d.export.note||"")+"</div>";
+    expHTML=h;
+  }
+  if(m.classList.contains("open"))m.innerHTML=expHTML;
+}
+
+/* ---------- v3.1: middle mode tabs ---------- */
+function setMode(m){
+  if(!document.querySelector('#midbody > .pane[data-m="'+m+'"]'))m="pcb";
+  if(m==="drc"&&typeof drcLoad==="function")drcLoad();
+  if(m==="topo"&&typeof topoLoad==="function")topoLoad();
+  if(m==="vers"&&typeof versLoad==="function")versLoad();
+  if(m==="datasheet"&&typeof dsLoad==="function")dsLoad();
+  var panes=document.querySelectorAll("#midbody > .pane");
+  for(var i=0;i<panes.length;i++)panes[i].classList.toggle("on",panes[i].dataset.m===m);
+  var btns=document.querySelectorAll("#midtabs button[data-m], #viewsw button[data-m]");
+  for(var j=0;j<btns.length;j++)btns[j].classList.toggle("on",btns[j].dataset.m===m);
+  if(m==="bom")bomSeen=(data&&data.bom&&data.bom.updated)||bomSeen; /* badge seen */
+  document.querySelectorAll("#actbar .ab[data-tab]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.tab===m)}); /* rail follows the middle tabs */
+  var g=CHROME.groupOf(m);
+  if(g&&groupCollapsed(g))setGroupCollapsed(g,false); /* active tab stays visible */
+  try{localStorage.setItem("netloom.ui.mode",m)}catch(e){}
+}
+/* ---------- G1: chrome-style tab groups (collapse; netloom.ui.grp.* persists) ---------- */
+function grpEl(g){return document.querySelector('#midtabs .tgroup[data-g="'+g+'"]')}
+function groupCollapsed(g){var el=grpEl(g);return el?el.classList.contains("collapsed"):false}
+function setGroupCollapsed(g,collapsed,persist){
+  var el=grpEl(g);if(!el)return;
+  el.classList.toggle("collapsed",!!collapsed);
+  var h=el.querySelector(".tgh");
+  if(h)h.setAttribute("aria-expanded",collapsed?"false":"true");
+  if(persist!==false)try{localStorage.setItem("netloom.ui.grp."+g,collapsed?"1":"0")}catch(e){}
+}
+CHROME.GROUPS.forEach(function(g){
+  var st=null;try{st=localStorage.getItem("netloom.ui.grp."+g.id)}catch(e){}
+  setGroupCollapsed(g.id,st==="1",false); /* load persisted collapse state */
+});
+$("#midtabs").addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("button"):null;if(!t)return;
+  if(t.dataset.m){setMode(t.dataset.m);return}
+  var gh=t.closest?t.closest(".tgh"):null; /* group header toggles its group */
+  if(gh){var gt=gh.closest(".tgroup");
+    if(gt)setGroupCollapsed(gt.dataset.g,!groupCollapsed(gt.dataset.g))}
+});
+$("#viewsw").addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("[data-m]"):null;if(!b)return;
+  setMode(b.dataset.m); /* same activator as the mid tabs */
+});
+/* keyboard: 1..4 quick switch (typing surfaces keep their keys), arrows rove the switcher */
+document.addEventListener("keydown",function(e){
+  var t=e.target;
+  if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var m=CHROME.vkey(e.key);
+  if(m){e.preventDefault();setMode(m);return}
+  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+  var cur=document.activeElement,wrap=cur&&cur.closest?cur.closest("#viewsw"):null;
+  if(!wrap)return;
+  var bs=Array.prototype.slice.call(wrap.querySelectorAll("[data-m]")),i=bs.indexOf(cur);
+  if(i<0)return;
+  e.preventDefault();
+  bs[(i+(e.key==="ArrowRight"?1:bs.length-1))%bs.length].focus();
+});
+var savedMode=null;try{savedMode=localStorage.getItem("netloom.ui.mode")}catch(e){}
+var hm=/[#&]tab=([a-z0-9]+)/.exec(location.hash); /* #tab= deep link (p3d has digits) */
+setMode(hm?hm[1]:(savedMode||"pcb"));
+
+/* G1: #sub= deep link — preselect a pane sub-view (#sub=cu | render) */
+var hm5=/[#&]sub=([a-z0-9]+)/.exec(location.hash);
+if(hm5){
+  var subPane=document.querySelector("#midbody > .pane.on");
+  if(subPane&&subPane.querySelector('.subtabs [data-sub="'+hm5[1]+'"]')){
+    subPane.querySelectorAll(".subtabs [data-sub]").forEach(function(b){b.classList.toggle("on",b.dataset.sub===hm5[1])});
+    subPane.querySelectorAll(".subview").forEach(function(v){v.classList.toggle("on",v.dataset.sub===hm5[1])});
+  }
+}
+
+/* G1: #groups= deep link — collapse listed tab groups (#groups=data), session only */
+var hm6=/[#&]groups=([a-z,]+)/.exec(location.hash);
+if(hm6)hm6[1].split(",").forEach(function(g){setGroupCollapsed(g,true,false)});
+
+/* ---------- v4: activity rail (A2) ---------- */
+function setPanel(p){ /* left panel switch: files tree | parts pane */
+  if(p!=="parts")p="files";
+  $("#filespane").classList.toggle("on",p==="files");
+  $("#partspane").classList.toggle("on",p==="parts");
+  document.querySelectorAll("#actbar .ab").forEach(function(b){
+    if(b.dataset.act==="files"||b.dataset.act==="parts")
+      b.classList.toggle("on",b.dataset.act===p);
+  });
+  if(p==="parts")partsImported();
+  try{localStorage.setItem("netloom.ui.panel",p)}catch(e){}
+}
+document.querySelector("#actbar").addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest(".ab"):null;if(!b)return;
+  if(b.dataset.act==="files"||b.dataset.act==="parts")setPanel(b.dataset.act);
+  else if(b.dataset.tab)setMode(b.dataset.tab); /* reuse the midtabs activator */
+});
+var savedPanel=null;try{savedPanel=localStorage.getItem("netloom.ui.panel")}catch(e){}
+var hm3=/[#&]panel=([a-z]+)/.exec(location.hash); /* #panel= deep link */
+setPanel(hm3?hm3[1]:(savedPanel||"files"));
+
+/* ---------- v3.2: collapsible + resizable sidebars ---------- */
+var side={lw:340,rw:300};
+try{side.lw=CHROME.sideRest(parseFloat(localStorage.getItem("netloom.ui.lw")))||340;
+ side.rw=CHROME.sideRest(parseFloat(localStorage.getItem("netloom.ui.rw")))||300}catch(e){}
+function applyW(){
+  document.body.style.setProperty("--lw",
+    document.body.classList.contains("no-left")?"0px":side.lw+"px");
+  document.body.style.setProperty("--rw",
+    document.body.classList.contains("no-right")?"0px":side.rw+"px");
+}
+function sbInit(btn,key,cls){
+  var b=$(btn);if(!b)return;
+  function apply(){
+    var off=document.body.classList.contains(cls);
+    var lft=cls==="no-left";
+    b.innerHTML=off?(lft?"&#9654;":"&#9664;"):(lft?"&#9664;":"&#9654;");
+    b.title=(off?"Show ":"Collapse ")+(lft?"left panel":"right chat");
+    applyW();
+  }
+  var st=null;try{st=localStorage.getItem(key)}catch(e){}
+  if(st==="1")document.body.classList.add(cls);
+  b.addEventListener("click",function(){document.body.classList.toggle(cls);
+    try{localStorage.setItem(key,document.body.classList.contains(cls)?"1":"0")}catch(e){}
+    apply()});
+  apply();
+}
+var hm2=/[#&]collapse=([lr]+)/.exec(location.hash); /* deep-linkable collapsed view */
+if(hm2){if(hm2[1].indexOf("l")>=0)document.body.classList.add("no-left");
+        if(hm2[1].indexOf("r")>=0)document.body.classList.add("no-right");}
+sbInit("#tglL","netloom.ui.left","no-left");
+sbInit("#tglR","netloom.ui.right","no-right");
+function rsbDrag(el,key,dir,max){
+  if(!el)return;
+  el.addEventListener("pointerdown",function(e){
+    e.preventDefault();
+    var x0=e.clientX,v0=side[key],raw=v0;
+    function mv(ev){raw=v0+(ev.clientX-x0)*dir;
+      side[key]=Math.max(60,Math.min(max,raw));applyW()}
+    function up(){document.removeEventListener("pointermove",mv);
+      document.removeEventListener("pointerup",up);
+      var rest=CHROME.sideRest(raw); /* resting width: min 240px, max 620px */
+      if(!rest){ /* ponytail: drag to the far edge snaps collapse */
+        var cls=key==="lw"?"no-left":"no-right";
+        document.body.classList.add(cls);
+        side[key]=key==="lw"?340:300;
+        try{localStorage.setItem("netloom.ui."+(key==="lw"?"left":"right"),"1")}catch(e){}
+      }else{
+        side[key]=rest;
+        try{localStorage.setItem("netloom.ui."+key,String(Math.round(side[key])))}catch(e){}
+      }
+      applyW()}
+    document.addEventListener("pointermove",mv);
+    document.addEventListener("pointerup",up);
+  });
+}
+rsbDrag($("#rsbL"),"lw",1,620);
+rsbDrag($("#rsbR"),"rw",-1,620);
+
+/* ---------- G1: board side (Top | Bottom) — mirrored render/copper SVGs ---------- */
+var boardSide="top";
+function kcMirror(){ /* bottom = flip the board canvases in #kc-pcb's open shadow trees */
+  var host=$("#kc-pcb"),mir=boardSide==="bottom";
+  if(!host||!host.shadowRoot)return;
+  var stack=[host.shadowRoot],guard=0;
+  while(stack.length&&guard<400){
+    var root=stack.pop(),els=root.querySelectorAll?root.querySelectorAll("*"):[];
+    for(var i=0;i<els.length&&guard<400;i++){guard++;
+      var el=els[i];
+      if(el.tagName==="CANVAS")el.style.transform=mir?"scaleX(-1)":""; /* shadow DOM: inline style, page CSS can't reach */
+      if(el.shadowRoot)stack.push(el.shadowRoot);
+    }
+  }
+}
+function setBoardSide(s){ /* top (default) | bottom = as if looking from underneath */
+  boardSide=(s==="bottom")?"bottom":"top";
+  var mir=CHROME.mirrored(boardSide);
+  document.body.classList.toggle("bside-bottom",mir);
+  var bs=$("#bside");
+  if(bs&&bs.querySelectorAll)bs.querySelectorAll("[data-side]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.side===boardSide)});
+  document.querySelectorAll(".zp .zmw").forEach(function(w){w.classList.toggle("mirrored",mir)});
+  for(var id in PZ)if(Object.prototype.hasOwnProperty.call(PZ,id)){
+    var p=PZ[id];p.mirror=!!(p.port.dataset&&p.port.dataset.board)&&mir;pzApply(p)}
+  kcMirror();
+  try{localStorage.setItem("netloom.ui.boardside",boardSide)}catch(e){}
+}
+$("#bside").addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("[data-side]"):null;if(!b)return;
+  setBoardSide(b.dataset.side);
+});
+var savedSide=null;try{savedSide=localStorage.getItem("netloom.ui.boardside")}catch(e){}
+var hm4=/[#&]side=(top|bottom)/.exec(location.hash); /* #side= deep link */
+setBoardSide(hm4?hm4[1]:(savedSide||"top"));
+
+/* ---------- render ---------- */
+function render(d){
+  $("#proj").textContent=d.project||"—";
+  $("#url").textContent=d.port?("localhost:"+d.port):"";
+  document.body.classList.toggle("empty",!!d.empty);
+
+  /* NOW card */
+  var t=d.running&&d.running[0];
+  if(d.stage){
+    $("#eyebrow").textContent="Stage "+d.stage.n+" / 6";
+    $("#stname").textContent=d.stage.name;
+    $("#stsub").textContent="DESIGN-STATE.md";
+  }else{
+    $("#eyebrow").textContent=d.empty?"—":"No state file";
+    $("#stname").textContent=d.empty?"No project":"Stage unknown";
+    $("#stsub").textContent=d.empty?"start netloom with a project dir":"DESIGN-STATE.md not found";
+  }
+  var tag=$("#na-tag");
+  if(d.empty){
+    $("#nowact").className="now-act idle";
+    $("#nowact").querySelector(".pulse").style.visibility="hidden";
+    tag.style.visibility="hidden";
+    $("#na-main").textContent="Nothing to watch";
+    $("#na-meta").textContent="—";
+  }else if(t){
+    $("#nowact").className="now-act";
+    $("#nowact").querySelector(".pulse").style.visibility="visible";
+    tag.style.visibility="visible";
+    $("#na-main").textContent=t.label;
+    $("#na-meta").textContent=t.fr
+      ?t.tool+" · pass "+t.fr.pass+" · score "+t.fr.score+" · "+fmt(t.elapsed)
+      :t.tool+" · pid "+t.pid+" · "+fmt(t.elapsed);
+  }else{
+    $("#nowact").className="now-act idle";
+    $("#nowact").querySelector(".pulse").style.visibility="hidden";
+    tag.style.visibility="hidden";
+    $("#na-main").textContent="Idle";
+    $("#na-meta").textContent="no tool running";
+  }
+
+  /* verify meta line (workflow G2) */
+  var vf=$("#now-vfy");
+  if(d.verify){
+    vf.hidden=false;
+    if(d.verify.ok){vf.className="now-vfy";vf.textContent="verify · all checks green"}
+    else{vf.className="now-vfy bad";
+      vf.textContent="verify · failing: "+((d.verify.failing&&d.verify.failing.join(", "))||"?")}
+  }else{vf.hidden=true}
+
+  /* convergence strip */
+  var cv=d.conv,ch="";
+  if(cv&&cv.score&&cv.score.length){
+    ch+="<div class='cv'><div class='cl'><span>score</span><b>"+cv.score[cv.score.length-1]+"</b></div>"+spark(cv.score,90,20)+"</div>"+
+        "<div class='cv'><div class='cl'><span>unconn</span><b>"+(cv.unconn.length?cv.unconn[cv.unconn.length-1]:"—")+"</b></div>"+spark(cv.unconn,90,20)+"</div>"+
+        "<div class='cv'><div class='cl'><span>drc</span><b>"+(cv.drc.length?cv.drc[cv.drc.length-1]:"—")+"</b></div>"+spark(cv.drc,90,20)+"</div>";
+  }
+  $("#conv").innerHTML=ch;
+  $("#conv").style.display=ch?"flex":"none";
+
+  /* ladder + stage timeline */
+  var cur=d.stage?d.stage.n:-1, html="";
+  var hist=d.stage_history||[];
+  var durMap={};for(var hh=0;hh<hist.length;hh++)durMap[hist[hh].n]=hist[hh].dur;
+  var selL=(selStage==null?cur:selStage);
+  for(var i=0;i<6;i++){
+    var st=i<cur?"done":(i===cur?"cur":"todo");
+    html+="<div class='st "+st+(i===selL?" sel":"")+"' data-i='"+i+"' role='button' tabindex='0'><span class='mk'>"+(st==="done"?"✓":"")+"</span>"+
+          "<span class='ix'>"+i+"</span><span class='nm'>"+LADDER[i]+"</span>"+
+          "<span class='du'>"+(st==="todo"?"":fmtDur(durMap[i]))+"</span></div>";
+  }
+  $("#ladder").innerHTML=html;
+  renderStageDetail(d,selL);
+  /* timeline: current stage without dur yet shows as a growing placeholder slice */
+  var durs=[],tot=0;
+  for(var j2=0;j2<hist.length;j2++){
+    var du=hist[j2].dur;
+    if(du==null&&hist[j2].n===cur){du=Math.max(20,Math.round(tot*0.08))}
+    durs.push(du);tot+=du;
+  }
+  var SNAME=["Setup","Spec","Place","Route","Valid","Fab"];
+  var tl="",lb="";
+  if(tot>0)for(j2=0;j2<hist.length;j2++){
+    var h2=hist[j2],cls=h2.n===cur?"cur":"done";
+    tl+="<i class='"+cls+"' style='width:"+Math.round(durs[j2]/tot*100)+"%'></i>";
+    lb+=(j2?" · ":"")+(SNAME[h2.n]||h2.name)+" "+fmtDur(h2.dur);
+  }
+  $("#tlbar").innerHTML=tl;
+  var realTot=0;
+  for(var j3=0;j3<hist.length;j3++)realTot+=(hist[j3].dur!=null?hist[j3].dur:(hist[j3].now_dur||0));
+  $("#tllb").textContent=lb+(realTot>0?" — total "+fmtDur(realTot):"");
+
+  /* decisions */
+  $("#dtext").textContent=d.stage?(d.stage.notes||"—"):"—";
+  $("#dupdated").textContent=d.stage?(d.stage.file_mtime?("STATE "+d.stage.file_mtime+(d.stage.age?" · "+d.stage.age:"")):"—"):"—";
+
+  /* views */
+  var v=d.images||{};
+  var force=(Date.now()-lastForce)>IMG_INTERVAL_MS;
+  var wait=d.empty?"netloom PROJECT_DIR":"waiting for first render";
+  syncPane("#img-pcb","#ph-pcb",wait,d.empty?null:v.pcb_mtime,"pcb.png",force);
+  syncPane("#img-sch","#ph-sch",wait,d.empty?null:v.sch_mtime,"sch.png",force);
+  if(force)lastForce=Date.now();
+  $("#rd-pcb").textContent=(!d.empty&&v.pcb_mtime)?("rendered "+v.pcb_mtime):"waiting";
+  $("#rd-sch").textContent=(!d.empty&&v.sch_mtime)?("rendered "+v.sch_mtime):"waiting";
+
+  /* copper pane: layer tabs from the discovered layer list */
+  var layers=d.layers||[];
+  var tabsAll=layers.slice();
+  if(d.edge)tabsAll.push(d.edge);
+  $("#cu-cnt").textContent=layers.length+" Cu layers";
+  $("#cu-cnt").style.display=layers.length?"inline-block":"none";
+  var ctab="";
+  for(var li=0;li<tabsAll.length;li++)
+    ctab+="<button data-l='"+esc(tabsAll[li])+"' class='"+(li===cuState?"on":"")+"'>"+esc(tabsAll[li])+"</button>";
+  $("#cu-tabs").innerHTML=ctab;
+  $("#cu-tabs").style.display=tabsAll.length?"flex":"none";
+  document.querySelectorAll("#cu-tabs button").forEach(function(b,idx){
+    b.onclick=function(){
+      cuState=idx;
+      var im=$("#img-cu");im.dataset.key="";im.hidden=true;
+      render(data);
+    };
+  });
+  var lay=cuState<tabsAll.length?tabsAll[cuState]:(tabsAll.length?tabsAll[tabsAll.length-1]:null);
+  if(d.empty||!tabsAll.length||!lay){
+    syncPane("#img-cu","#ph-cu",d.empty?"netloom PROJECT_DIR":"no layers discovered",null,"",false);
+    $("#rd-cu").textContent="waiting";
+  }else{
+    syncPane("#img-cu","#ph-cu","waiting for first render",
+      v.cu_mtime||"x","copper-"+encodeURIComponent(lay)+".svg",false);
+    $("#rd-cu").textContent=v.cu_mtime?("rendered "+v.cu_mtime):"waiting";
+  }
+
+  renderSimProbes(d);
+  simRender(d);
+
+  /* tools */
+  tickChips(d);
+  boardsRender(d);chanRender(d);
+  kcSources();
+  kcMirror();
+  if(typeof drcLoad==="function")drcLoad();
+  if(typeof topoLoad==="function")topoLoad();
+  if(typeof versLoad==="function")versLoad();
+
+  /* events (+ report peek) */
+  var eh="";
+  if(!d.events||!d.events.length){
+    eh="<li class='emptyline'>no file events yet</li>";
+  }else for(var e=0;e<d.events.length;e++){
+    var ev=d.events[e];
+    var key=ev.ts+"|"+ev.file;
+    var isPeek=!!ev.report,open=!!openPeeks[key];
+    eh+="<li class='"+(isPeek?"peek":"")+(open?" open":"")+"'><div class='erow'><span class='tm'>"+esc(ev.ts)+"</span><span class='kk'>"+esc(ev.kind)+"</span>"+
+        "<span class='ff'>"+esc(ev.file)+"</span>"+(ev.agent?"<span class='tag'>AGENT</span>":"<span></span>")+
+        (isPeek?"<span class='tag'>"+(open?"▾":"▸")+"</span>":"<span></span>")+"</div>";
+    if(isPeek){
+      var pk="",pr=pairs(ev.report);
+      for(var q=0;q<pr.length;q++)pk+="<span class='pk'>"+esc(pr[q][0])+" <b>"+esc(pr[q][1])+"</b></span>";
+      eh+="<div class='peekrow'>"+pk+"</div>";
+    }
+    eh+="</li>";
+  }
+  $("#events").innerHTML=eh;
+
+  /* runs */
+  var rh="";
+  if(!d.runs||!d.runs.length){
+    rh="<li class='emptyline'>no completed runs yet</li>";
+  }else for(var ri=0;ri<d.runs.length;ri++){
+    var rn=d.runs[ri],rkey=rn.ts+"|"+rn.tool+"|"+ri;
+    var xb=rn.running?"<span></span>":(rn.exit==null?"<span class='xb run'>run</span>":(rn.exit===0?"<span class='xb pass'>pass</span>":"<span class='xb fail'>fail</span>"));
+    var mt="",mps=pairs(rn.metrics);
+    for(var m2=0;m2<mps.length;m2++)mt+="<span class='pk'>"+esc(mps[m2][0])+" <b>"+esc(mps[m2][1])+"</b></span>";
+    rh+="<li class='"+(openRuns[rkey]?"open":"")+"'><div class='rrow' data-k='"+esc(rkey)+"'><span class='tm'>"+esc(rn.ts)+"</span>"+
+        "<span class='rl'><b>"+esc(rn.label)+"</b> <span>"+esc(rn.tool)+"</span></span>"+xb+
+        "<span class='du'>"+(rn.duration_s==null?"—":fmt(rn.duration_s))+"</span><span class='cv2'>▸</span></div>"+
+        "<div class='rdet'>"+esc(rn.detail||"")+mt+"</div></li>";
+  }
+  $("#runs").innerHTML=rh;
+
+  /* bom */
+  var bo=d.bom,bh="",bh2="";
+  if(!bo){
+    bh2="<li class='emptyline'>"+(d.empty?"no project":"no schematic — no BOM")+"</li>";
+    bh="<span>no BOM</span>";
+  }else{
+    bh="<span><b>"+bo.lines+"</b> lines</span><span><b>"+bo.groups.length+"</b> groups</span><span>updated "+esc(bo.updated)+"</span>";
+    bh2="<li class='bh'><span class='rf' style='cursor:pointer' onclick='bomSort=-bomSort;render(data)'>REFS "+(bomSort>0?"\u25b2":"\u25bc")+"</span><span class='vl'>VALUE</span><span class='fp'>FOOTPRINT</span><span class='qt'>QTY</span></li>";
+    var grps=bo.groups.slice().sort(function(a,b){return bomSort*a.refs.localeCompare(b.refs,undefined,{numeric:true})});
+    for(var bi=0;bi<grps.length;bi++){
+      var g3=grps[bi];
+      bh2+="<li><span class='rf'>"+esc(g3.refs)+"</span><span class='vl'>"+esc(g3.value)+"</span><span class='fp'>"+esc(g3.footprint)+"</span><span class='qt'>"+esc(g3.qty)+"</span></li>";
+    }
+  }
+  $("#bomhead").innerHTML=bh;
+  $("#bom").innerHTML=bh2;
+
+  chatRender(d);
+  gateRender(d);
+  expRender(d);
+
+  /* v4 rail badges (A3): drc dot while kicad_drc.py runs, bom dot on BOM update */
+  var drcOn=false;
+  for(var rb=0;rb<(d.running||[]).length;rb++)
+    if(d.running[rb].tool==="kicad_drc.py")drcOn=true;
+  var bDrc=$("#actbar .ab[data-act='drc']");
+  if(drcOn)bDrc.setAttribute("data-badge","1");else bDrc.removeAttribute("data-badge");
+  var bomU=(d.bom&&d.bom.updated)||null;
+  if(bomSeen===null)bomSeen=bomU;
+  var bBom=$("#actbar .ab[data-act='bom']");
+  if(bomU&&bomU!==bomSeen)bBom.setAttribute("data-badge","1");
+  else bBom.removeAttribute("data-badge");
+}
+
+/* ---------- v3.1: stage detail (ladder click) + chat tool-usage feed ---------- */
+function renderStageDetail(d,sel){
+  var el=$("#stdetail");if(!el)return;
+  if(sel==null||!d||!d.stage){el.textContent="click a stage for details";return}
+  var hist=(d.stage_history||[]),h=null;
+  for(var i=0;i<hist.length;i++)if(hist[i].n===sel)h=hist[i];
+  if(!h){el.innerHTML="<b>"+sel+" "+LADDER[sel]+"</b> · not started yet";return}
+  el.innerHTML="<b>"+sel+" "+LADDER[sel]+"</b> · started "+esc(h.ts)+
+    " · "+(h.dur!=null?("duration "+fmtDur(h.dur)):((h.now_dur!=null)?("running "+fmtDur(h.now_dur)):"—"));
+}
+/* ponytail: time-of-day join (HH:MM:SS) attaches runs to agent messages;
+   wraps at midnight -> runs fall into the next window. epoch join if it bites. */
+function tod(s){var m=/(\d{1,2}):(\d{2}):(\d{2})/.exec(s||"");return m?(+m[1])*3600+(+m[2])*60+(+m[3]):-1}
+function toolCallsHTML(t0,t1){
+  var runs=((data&&data.runs)||[]).filter(function(r){
+    var t=tod(r.ts);return !r.running&&t>=t0&&t<t1;});
+  if(!runs.length)return "";
+  var seen={},nm=[];
+  runs.forEach(function(r){if(!seen[r.tool]){seen[r.tool]=1;nm.push(r.tool)}});
+  return "<details class='tc' data-k='"+t0+"'><summary>&#128295; "+runs.length+" tool call"+(runs.length>1?"s":"")+" · "+esc(nm.join(", "))+"</summary>"+
+    runs.map(function(r){
+      var xb=r.exit==null?"run":(r.exit===0?"pass":"fail");
+      return "<div class='tcr'><b>"+esc(r.tool)+"</b><span>"+esc(r.label||"")+"</span>"+
+        "<span>"+(r.duration_s==null?"…":fmt(r.duration_s))+"</span><span class='xb "+xb+"'>"+xb+"</span></div>";
+    }).join("")+"</details>";
+}
+function humanBytes(n){
+  if(n==null)return "";
+  if(n<1024)return n+" B";
+  if(n<1048576)return (n/1024).toFixed(1)+" KB";
+  return (n/1048576).toFixed(1)+" MB";
+}
+function newProject(){
+  var name=prompt('New project name');if(!name)return;
+  fetch('/project/new',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name})})
+    .then(function(r){return r.json()})
+    .then(function(d){if(d&&d.ok)location.reload();else alert((d&&d.reason)||'failed')})
+    .catch(function(){alert('failed')});
+}
+function loadFiles(force){
+  var el=$("#filetree");if(!el)return;
+  if(!force&&el.dataset.loaded==="1")return;
+  el.innerHTML="<div class='frow'>loading…</div>";
+  fetch("/files.json?_="+Date.now()).then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.ok){el.innerHTML="<div class='frow'>no project files</div>";return}
+    el.dataset.loaded="1";
+    $("#files-rd").textContent=d.project+" · "+d.files.length+" entries";
+    var fs=d.files.slice().sort(function(a,b){return a.path<b.path?-1:1});
+    el.innerHTML=fs.map(function(f){
+      var parts=f.path.split("/");
+      return "<div class='frow"+(f.dir?" d":"")+"' style='padding-left:"+(6+(parts.length-1)*14)+"px'>"+
+        "<span class='fn'>"+(f.dir?"\uD83D\uDCC1 ":"\uD83D\uDCC4 ")+esc(parts[parts.length-1])+"</span>"+
+        (f.dir?"":"<span class='fsz'>"+humanBytes(f.size)+"</span>")+"</div>";
+    }).join("");
+    dgTreePaint();
+  }).catch(function(){
+    if(!el.dataset.retry){el.dataset.retry="1";setTimeout(function(){loadFiles(true)},1500);return}
+    el.innerHTML="<div class='frow'>files.json unreachable</div>"});
+}
+function kcSources(){
+  var names=[];
+  ((data&&data.export&&data.export.groups)||[]).forEach(function(g){
+    (g.items||[]).forEach(function(it){if(it&&it.file)names.push(it.file)});
+  });
+  var sch=null,pcb=(data&&data.active_board)||null;
+  for(var i=0;i<names.length;i++){
+    if(!sch&&/\.kicad_sch$/.test(names[i]))sch=names[i];
+    if(!pcb&&/\.kicad_pcb$/.test(names[i]))pcb=names[i];
+  }
+  kcSet("#kc-sch",sch);kcSet("#kc-pcb",pcb);
+}
+/* ponytail: kicanvas-embed does not observe src changes after upgrade -> swap in a
+   fresh element per resolved file (recreates only when the file name changes). */
+function kcSet(sel,name){
+  var old=$(sel);if(!old||!name||old.dataset.src===name)return;
+  var el=document.createElement("kicanvas-embed");
+  el.id=old.id;
+  el.setAttribute("controls","full");
+  el.setAttribute("theme","witchhazel");
+  el.setAttribute("zoom","objects");
+  el.setAttribute("src","/doc/"+name);
+  el.dataset.src=name;
+  old.parentNode.replaceChild(el,old);
+  kcMirror();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest(".subtabs [data-sub]"):null;
+  if(!b)return;
+  var pane=b.closest(".pane");if(!pane)return;
+  pane.querySelectorAll(".subtabs [data-sub]").forEach(function(x){x.classList.toggle("on",x===b)});
+  pane.querySelectorAll(".subview").forEach(function(v){v.classList.toggle("on",v.dataset.sub===b.dataset.sub)});
+});
+
+/* ---------- v3.5: agent modes + image attachments ---------- */
+var agentMode="execute",pendImgs=[];
+function applyMode(){
+  var bs=document.querySelectorAll("#modes [data-mode]");
+  for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].dataset.mode===agentMode);
+  var n=$("#modenote");
+  if(n)n.textContent=agentMode==="ask"?"agent answers only":
+    (agentMode==="plan"?"agent plans, no edits":"agent executes changes");
+  try{localStorage.setItem("netloom.ui.agentmode",agentMode)}catch(e){}
+}
+(function(){var m=null;try{m=localStorage.getItem("netloom.ui.agentmode")}catch(e){}
+  if(m)agentMode=m;applyMode();})();
+document.querySelectorAll("#modes [data-mode]").forEach(function(b){
+  b.addEventListener("click",function(){agentMode=b.dataset.mode;applyMode()});});
+function fmtChatPlain(t){ /* [image: path] -> inline thumb */
+  return esc(t).replace(/\[image: ([^\]]+)\]/g,function(all,p){
+    return "<img class='chatimg' src='/doc/"+esc(p.split("/").pop())+"' alt='image'>"});
+}
+function fmtChatText(t,seg){ /* G3b seg -> diagram chips; else plain + thumbs */
+  if(seg&&seg.length)return fmtChatSegs(seg);
+  return fmtChatPlain(t);
+}
+
+/* ---------- G3b: mermaid diagram chips -> diagram tabs (ids outside render()'s write set) ---------- */
+var DG_SRC={},DG_SAVED={},DG_SEQ=0,DG_SAVE_T={};
+if(window.mermaid)mermaid.initialize({startOnLoad:false,theme:"dark",suppressErrorRendering:true});
+function dgLabel(src){
+  var l=String(src||"").split("\n");
+  for(var i=0;i<l.length;i++){var s=l[i].trim();if(s)return s.slice(0,18)}
+  return "diagram";
+}
+function fmtChatSegs(segs){ /* server-parsed segments: text | {id,src} diagram */
+  var h="";
+  for(var i=0;i<segs.length;i++){
+    var s=segs[i];
+    if(s&&s.id){
+      DG_SRC[s.id]=s.src||"";
+      h+="<button class='dgchip' data-dg='"+esc(s.id)+"'><i class='dgi'></i>"+esc(dgLabel(s.src))+"</button>";
+    }else h+=fmtChatPlain((s&&s.text)||"");
+  }
+  return h;
+}
+function dgOpen(id,src){ /* chip/tree click -> diagram tab (saved source wins) */
+  if(!id)return;
+  if($("#dgs-"+id)){setMode(id);return}
+  fetch("/diagrams?id="+encodeURIComponent(id)+"&_="+Date.now())
+    .then(function(r){return r.json()})
+    .then(function(j){dgShow(id,(j&&j.ok&&typeof j.src==="string")?j.src:src)})
+    .catch(function(){dgShow(id,src)});
+}
+function dgGroup(){ /* lazy G1-style tab group in the top bar */
+  var g=document.querySelector('#midtabs .tgroup[data-g="diagrams"]');
+  if(g)return g.querySelector(".tgb");
+  g=document.createElement("div");g.className="tgroup";g.dataset.g="diagrams";
+  g.innerHTML="<button class='tgh' aria-expanded='true' title='Collapse group'><i class='gd'></i>DIAGRAMS</button><span class='tgb'></span>";
+  $("#midtabs").insertBefore(g,$("#tglR"));
+  return g.querySelector(".tgb");
+}
+function dgShow(id,src){ /* one pane + top-bar button per diagram, created once */
+  if($("#dgs-"+id)){setMode(id);return}
+  var b=document.createElement("button");
+  b.dataset.m=id;b.textContent=dgLabel(src).toUpperCase();b.title=id+".mmd";
+  dgGroup().appendChild(b);
+  var p=document.createElement("div");
+  p.className="pane mdata dgpane";p.dataset.m=id;
+  p.innerHTML="<div class='pane-head'><span class='lb'>Diagram<span class='cnt'>"+esc(id)+"</span></span>"+
+    "<div class='phtools'><span class='rd' id='dgrd-"+id+"'>loaded</span>"+
+    "<button class='minbtn' data-dgc='"+esc(id)+"'>close</button></div></div>"+
+    "<div class='dgwrap'><div class='dgview' id='dgv-"+id+"'></div>"+
+    "<textarea class='dgsrc' id='dgs-"+id+"' spellcheck='false'></textarea></div>";
+  $("#midbody").appendChild(p);
+  var ta=$("#dgs-"+id);
+  ta.value=src||"";
+  ta.addEventListener("input",function(){dgEdit(id)});
+  p.querySelector("[data-dgc]").addEventListener("click",function(){dgClose(id)});
+  dgRender(id,ta.value);
+  setMode(id);
+}
+function dgEdit(id){ /* live re-render + debounced save to .netloom/diagrams/<id>.mmd */
+  var ta=$("#dgs-"+id);if(!ta)return;
+  var src=ta.value;
+  dgRender(id,src);
+  var rd=$("#dgrd-"+id);if(rd)rd.textContent="saving…";
+  clearTimeout(DG_SAVE_T[id]);
+  DG_SAVE_T[id]=setTimeout(function(){
+    fetch("/diagrams",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({id:id,src:src})})
+      .then(function(r){return r.json()}).then(function(j){
+        var rd=$("#dgrd-"+id);
+        if(!j||!j.ok){if(rd)rd.textContent=(j&&j.reason)||"save failed";return}
+        DG_SAVED[id]=src;if(rd)rd.textContent="saved";
+        dgTreePaint();
+      }).catch(function(){var rd=$("#dgrd-"+id);if(rd)rd.textContent="save failed"});
+  },600);
+}
+function dgRender(id,src){
+  var box=$("#dgv-"+id);if(!box)return;
+  if(!window.mermaid){box.textContent="mermaid.min.js not loaded";return}
+  if(!String(src||"").trim()){box.innerHTML="";return}
+  mermaid.render("dgsvg"+(++DG_SEQ),src).then(function(r){
+    var b=$("#dgv-"+id);if(b)b.innerHTML=r.svg;
+  }).catch(function(e){
+    var b=$("#dgv-"+id);if(b)b.textContent="diagram error: "+(e&&e.message?e.message:e);
+  });
+}
+function dgClose(id){
+  clearTimeout(DG_SAVE_T[id]);
+  var p=document.querySelector('#midbody > .pane[data-m="'+id+'"]');if(p)p.remove();
+  var b=document.querySelector('#midtabs button[data-m="'+id+'"]');if(b)b.remove();
+  var g=document.querySelector('#midtabs .tgroup[data-g="diagrams"]');
+  if(g&&!g.querySelector("button[data-m]"))g.remove();
+  setMode("pcb");
+}
+function dgLoadList(){ /* .netloom/diagrams listing for the left file tree */
+  fetch("/diagrams?_="+Date.now()).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok)return;
+    DG_SAVED=j.diagrams||{};dgTreePaint();
+  }).catch(function(){});
+}
+function dgTreePaint(){
+  var el=$("#filetree");if(!el)return;
+  el.querySelectorAll("[data-dgh]").forEach(function(x){x.remove()});
+  var ids=Object.keys(DG_SAVED).sort();
+  if(!ids.length)return;
+  var h="<div class='frow d' data-dgh='1'><span class='fn'>📁 Diagrams</span></div>";
+  for(var i=0;i<ids.length;i++)
+    h+="<div class='frow' data-dgh='1' data-dg='"+esc(ids[i])+"' style='padding-left:20px'>"+
+      "<span class='fn'>📄 "+esc(ids[i])+".mmd</span></div>";
+  el.insertAdjacentHTML("beforeend",h);
+}
+document.addEventListener("click",function(e){
+  var c=e.target&&e.target.closest?e.target.closest(".dgchip"):null;
+  if(c&&c.dataset.dg){dgOpen(c.dataset.dg,DG_SRC[c.dataset.dg]||"");return}
+  var t=e.target&&e.target.closest?e.target.closest("#filetree [data-dg]"):null;
+  if(t&&t.dataset.dg)dgOpen(t.dataset.dg,DG_SAVED[t.dataset.dg]||"");
+});
+function thumbRender(){
+  $("#thumbs").innerHTML=pendImgs.map(function(p){
+    return "<div class='thumb'><img src='/doc/"+esc(p.split("/").pop())+"'><button class='minbtn' data-p='"+esc(p)+"'>x</button></div>";
+  }).join("");
+}
+function addImage(file){
+  if(!file||file.type.indexOf("image/")!==0)return;
+  var r=new FileReader();
+  r.onload=function(){
+    fetch("/attach",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({name:file.name,data:String(r.result).split(",")[1]})})
+    .then(function(x){return x.json()}).then(function(d){
+      if(d&&d.ok){pendImgs.push(d.path);thumbRender()}
+    }).catch(function(){});
+  };
+  r.readAsDataURL(file);
+}
+$("#attachbtn").addEventListener("click",function(){$("#imgin").click()});
+$("#imgin").addEventListener("change",function(){
+  for(var i=0;i<this.files.length;i++)addImage(this.files[i]);
+  this.value="";});
+$("#thumbs").addEventListener("click",function(e){
+  var b=e.target.closest("[data-p]");if(!b)return;
+  pendImgs=pendImgs.filter(function(p){return p!==b.dataset.p});thumbRender();});
+document.addEventListener("paste",function(e){
+  var fs=e.clipboardData&&e.clipboardData.files;
+  if(fs)for(var i=0;i<fs.length;i++)addImage(fs[i]);});
+
+/* ---------- v3.5: DRC / topology / versions panes ---------- */
+function drcLoad(force){
+  var el=$("#drc-list");if(!el)return;
+  if(!force&&(el.dataset.loaded==="1"||(el.dataset.wait&&Date.now()-el.dataset.wait<8000)))return;
+  el.dataset.wait=Date.now();
+  var reports=(data&&data.reports)||[],f=null;
+  for(var i=0;i<reports.length;i++){var r=reports[i];
+    if(/drc/i.test(r.file||"")&&/\.json$/i.test(r.file||"")){f=r;break}}
+  if(!f){el.innerHTML="<div class='frow'>no DRC report yet</div>";return}
+  $("#drc-rd").textContent=f.file+(f.ts?" · "+f.ts:"");
+  fetch("/doc/"+encodeURIComponent(f.file.split("/").pop())+"?_="+Date.now()).then(function(r){return r.json()}).then(function(j){
+    el.dataset.loaded="1";
+    var hd=$("#drc-head");
+    if(hd)hd.textContent=f.summary?JSON.stringify(f.summary):"";
+    var vs=j.violations||j.items||j.drc_violations||[];
+    el.innerHTML=vs.length?vs.map(function(v){
+      return "<div class='frow'><span class='fn'>"+esc(v.severity||v.type||"violation")+"</span><span>"+
+        esc(v.description||v.title||JSON.stringify(v).slice(0,140))+"</span></div>";
+    }).join(""):"<div class='frow'>no violations in report</div>";
+  }).catch(function(){el.innerHTML="<div class='frow'>report unreachable</div>"});
+}
+/* ---------- v4.1: datasheet pane (project PDFs served via /doc/) ---------- */
+function dsLoad(force){
+  var pick=$("#ds-pick");if(!pick)return;
+  if(!force&&pick.dataset.loaded==="1")return;
+  pick.innerHTML="<span class='fsz'>loading…</span>";
+  fetch("/files.json?_="+Date.now()).then(function(r){return r.json()}).then(function(d){
+    pick.dataset.loaded="1";
+    var pdfs=(d.files||[]).filter(function(f){return !f.dir&&/\.pdf$/i.test(f.path)});
+    pdfs.sort(function(a,b){return (b.mtime||0)-(a.mtime||0)});  /* newest first */
+    if(!pdfs.length){
+      pick.innerHTML="<span class='fsz'>no datasheets in project</span>";
+      $("#ds-rd").textContent="—";
+      $("#ds-frame").removeAttribute("src");
+      return;
+    }
+    var inDs=pdfs.filter(function(f){return /^datasheets\//.test(f.path)});
+    pick.innerHTML=pdfs.map(function(f){
+      return "<button class='minbtn' data-pdf='"+esc(f.path)+"'>"+esc(f.path)+"</button>";
+    }).join("");
+    dsShow((inDs[0]||pdfs[0]).path); /* newest in datasheets/, else newest pdf */
+  }).catch(function(){pick.innerHTML="<span class='fsz'>files.json unreachable</span>"});
+}
+function dsShow(rel){
+  $("#ds-frame").src="/doc/"+encodeURIComponent(rel.split("/").pop());
+  $("#ds-rd").textContent=rel;
+  document.querySelectorAll("#ds-pick [data-pdf]").forEach(function(b){
+    b.classList.toggle("on",b.dataset.pdf===rel)});
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("#ds-pick [data-pdf]"):null;
+  if(b)dsShow(b.dataset.pdf);
+});
+function topoLoad(force){
+  var el=$("#topo-list");if(!el)return;
+  if(!force&&(el.dataset.loaded==="1"||(el.dataset.wait&&Date.now()-el.dataset.wait<8000)))return;
+  el.dataset.wait=Date.now();
+  el.innerHTML="<div class='frow'>loading…</div>";
+  fetch("/doc/topology.json?_="+Date.now()).then(function(r){return r.json()}).then(function(j){
+    el.dataset.loaded="1";
+    var h="";
+    (j.blocks||[]).forEach(function(b){
+      h+="<div class='frow d'><span class='fn'>"+esc(b.name)+"</span><span>"+esc(b.kind)+"</span><span class='fsz'>"+esc((b.components||[]).join(" "))+"</span></div>";});
+    (j.buses||[]).forEach(function(b){
+      h+="<div class='frow'><span class='fn'>bus "+esc(b.name)+"</span><span>"+esc((b.nets||[]).join(", "))+"</span><span class='fsz'>"+esc((b.components||[]).join(" "))+"</span></div>";});
+    (j.decoupling||[]).forEach(function(dc){
+      h+="<div class='frow'><span class='fn'>decoupling "+esc(dc.ic)+"</span><span>"+esc((dc.caps||[]).join(" "))+"</span></div>";});
+    (j.signal_flow||[]).forEach(function(sf){
+      h+="<div class='frow'><span class='fn'>"+esc(sf.from)+" → "+esc(sf.to)+"</span><span>"+esc((sf.signals||[]).join(", "))+"</span></div>";});
+    el.innerHTML=h||"<div class='frow'>empty topology.json</div>";
+  }).catch(function(){el.innerHTML="<div class='frow'>no topology.json yet — run kicad_topology.py</div>"});
+}
+function versLoad(force){
+  var el=$("#vers-list");if(!el)return;
+  if(!force&&el.dataset.wait&&Date.now()-el.dataset.wait<8000)return;
+  el.dataset.wait=Date.now();
+  fetch("/git.json?_="+Date.now()).then(function(r){return r.json()}).then(function(j){
+    var bs=j.branches||[],cs=j.commits||[],cur=j.branch||null;
+    $("#gitchip").innerHTML=cur?"<span class='chip'><span class='dot"+
+      (j.dirty?" err":"")+"'></span>"+esc(cur)+(j.dirty?" · dirty":"")+"</span>":"";
+    var key=(cur||"")+"|"+cs.length+"|"+(cs[0]?cs[0].sha:""); /* rebuild only on change */
+    if(!force&&el.dataset.key===key)return;
+    el.dataset.key=key;
+    var ch=$("#branch-chips");
+    if(ch)ch.innerHTML=bs.map(function(b){
+      return b.current?"<span class='bchip on'>"+esc(b.name)+"</span>"
+        :"<button class='bchip' data-br='"+esc(b.name)+"'>"+esc(b.name)+"</button>";
+    }).join("")||"<span class='fsz'>no branches</span>";
+    $("#vers-rd").textContent=cs.length+" commits";
+    el.innerHTML=cs.map(function(c){
+      return "<div class='frow'><span class='fn'>"+esc(c.sha)+"</span><span>"+esc(c.subject)+"</span>"+
+        "<span class='fsz'>"+esc(String(c.date).slice(0,16))+"</span>"+
+        "<button class='minbtn' data-sha='"+esc(c.sha)+"'>restore</button></div>";
+    }).join("")||"<div class='frow'>no commits yet</div>";
+  }).catch(function(){el.innerHTML="<div class='frow'>git unavailable</div>"});
+}
+$("#vers-list").addEventListener("click",function(e){
+  var b=e.target.closest("[data-sha]");if(!b)return;
+  if(!confirm("Restore project files to "+b.dataset.sha+"? (current state is auto-committed first)"))return;
+  fetch("/git",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({sha:b.dataset.sha})})
+    .then(function(){versLoad(true);loadFiles(true);poll()}).catch(function(){});
+});
+function gitOp(payload,after){
+  fetch("/git",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)})
+    .then(function(r){return r.json()}).then(function(j){
+      if(j&&j.ok===false)alert(j.reason||"git op failed");
+      after&&after();
+    }).catch(function(e){console.warn(e.stack||e)});
+}
+$("#branch-bar").addEventListener("click",function(e){
+  var b=e.target.closest("[data-br]");
+  if(b)return gitOp({op:"switch",branch:b.dataset.br},function(){versLoad(true);loadFiles(true);poll()});
+  if(e.target.id==="branch-add"){
+    var v=($("#branch-new").value||"").trim();
+    if(v)gitOp({op:"create",branch:v},function(){$("#branch-new").value="";versLoad(true);loadFiles(true);poll()});
+  }
+});
+$("#branch-new").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();$("#branch-add").click()}
+});
+
+/* v3.4: stage click -> chat + decisions jump to that checkpoint */
+function jumpToStage(n){
+  var d=data;if(!d||n<0)return;
+  var hist=(d.stage_history||[]),h=null;
+  for(var i=0;i<hist.length;i++)if(hist[i].n===n)h=hist[i];
+  if(!h||!h.ts)return;
+  var t0=tod(h.ts);
+  var tr=$("#transcript"),kids=tr.querySelectorAll(".msg"),tgt=null;
+  for(var j=0;j<kids.length;j++){if(tod(kids[j].dataset.ts)>=t0){tgt=kids[j];break}}
+  if(!tgt&&kids.length)tgt=kids[kids.length-1];
+  if(tgt){
+    tgt.scrollIntoView({block:"center"});
+    tgt.classList.add("hl");
+    setTimeout(function(){tgt.classList.remove("hl")},1600);
+  }
+  var dt=$("#dtext");
+  if(dt&&dt.scrollHeight>dt.clientHeight){
+    var txt=String(dt.textContent),hm=(/^(\d{1,2}:\d{2})/.exec(h.ts)||[])[1];
+    var idx=(hm&&txt.indexOf(hm)>=0)?txt.indexOf(hm):0;
+    dt.scrollTop=(idx/Math.max(1,txt.length))*(dt.scrollHeight-dt.clientHeight);
+  }
+}
+
+/* light per-second tick: only NOW meta + chips (keeps sim/chat/scroll state untouched) */
+function tickChips(d){
+  var th="";
+  if(!d.running||!d.running.length){
+    th="<span class='chip none'>no tool running</span>";
+  }else for(var j=0;j<d.running.length;j++){
+    var r=d.running[j];
+    th+="<span class='chip'><span class='pulse'></span>"+esc(r.label)+
+        " <span class='el'>"+esc(r.tool)+" · "+fmt(r.elapsed)+"</span></span>";
+  }
+  $("#tools").innerHTML=th;
+  $("#runchip").innerHTML=d.running&&d.running.length
+    ?"<span class='chip'><span class='pulse'></span>"+esc(d.running[0].label)+
+     " <span class='el'>"+esc(d.running[0].tool)+" · "+fmt(d.running[0].elapsed)+"</span></span>"
+    :""; /* A3: footer running-tool chip from running[0] */
+  var t=d.running&&d.running[0];
+  if(t&&t.fr)$("#na-meta").textContent=t.tool+" · pass "+t.fr.pass+" · score "+t.fr.score+" · "+fmt(t.elapsed);
+}
+
+function tick(){
+  if(!data||!data.running||!data.running.length)return;
+  for(var i=0;i<data.running.length;i++)data.running[i].elapsed++;
+  var t=data.running[0];
+  $("#na-meta").textContent=t.fr
+    ?t.tool+" · pass "+t.fr.pass+" · score "+t.fr.score+" · "+fmt(t.elapsed)
+    :t.tool+" · pid "+t.pid+" · "+fmt(t.elapsed);
+  tickChips(data);
+}
+
+function setLive(ok){
+  var dot=$("#livedot");
+  dot.className="dot"+(ok?" on":(fails>=2?" bad":""));
+  $("#livetext").textContent=ok?"live · poll 1 s":
+    (fails>=2?"connection lost · retrying":"poll failed · retrying");
+}
+
+/* ---------- G2: multi-board selector + parallel chat channels ---------- */
+var boardSel="",chatChan="main",chansKey="",chanSeen={},chanExtra=[];
+try{
+  boardSel=localStorage.getItem("netloom.board")||"";
+  chatChan=localStorage.getItem("netloom.chat.chan")||"main";
+  chanSeen=JSON.parse(localStorage.getItem("netloom.chat.seen")||"{}");
+  chanExtra=JSON.parse(localStorage.getItem("netloom.chat.extra")||"[]");
+}catch(e){}
+var hmb=/[#&]board=([^&]+)/.exec(location.hash);
+if(hmb)boardSel=decodeURIComponent(hmb[1]);
+var hmc=/[#&]chat=([a-z0-9]+)/.exec(location.hash);
+if(hmc)chatChan=hmc[1];
+
+function chanSave(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function scopeList(){ /* scope input -> project-relative file list */
+  return String($("#scopein").value||"").split(",").map(function(s){return s.trim()}).filter(Boolean);
+}
+function scopeFor(cid){ /* remembered edit, else the channel's last message scope */
+  var m={};try{m=JSON.parse(localStorage.getItem("netloom.chat.scopes")||"{}")}catch(e){}
+  if(m[cid])return m[cid];
+  var chans=(data&&data.chat&&data.chat.channels)||[];
+  for(var i=0;i<chans.length;i++)
+    if(chans[i].id===cid&&chans[i].scope&&chans[i].scope.length)return chans[i].scope.join(", ");
+  return "";
+}
+function scopeSave(){
+  var m={};try{m=JSON.parse(localStorage.getItem("netloom.chat.scopes")||"{}")}catch(e){}
+  m[chatChan]=String($("#scopein").value||"");
+  chanSave("netloom.chat.scopes",JSON.stringify(m));
+}
+function boardsRender(d){
+  var sel=$("#boardsel");if(!sel||!sel.options)return;
+  var bs=d.boards||[];
+  if(bs.length<2){sel.style.display="none";if(d.active_board)boardSel=d.active_board;return}
+  sel.style.display="";
+  if(boardSel&&!bs.some(function(b){return b.file===boardSel}))
+    boardSel=d.active_board||bs[0].file; /* stale name -> server default */
+  var key=bs.map(function(b){return b.file}).join("|")+"#"+boardSel;
+  if(sel.dataset.key!==key){
+    sel.dataset.key=key;
+    sel.innerHTML=bs.map(function(b){
+      return "<option value='"+esc(b.file)+"'"+(b.file===boardSel?" selected":"")+">"+
+        esc(b.label)+(b.layer_count?" · "+b.layer_count+"L":"")+"</option>";
+    }).join("");
+    sel.value=boardSel;
+  }
+}
+function chanRender(d){
+  var bar=$("#chanbar");if(!bar)return;
+  var chans=((d.chat&&d.chat.channels)||[]).slice(),have={};
+  chans.forEach(function(c){have[c.id]=1});
+  chanExtra.forEach(function(id){if(!have[id])chans.push({id:id,label:id,count:0,scope:[]})});
+  var key=JSON.stringify(chans.map(function(c){return [c.id,c.count,c.updated]}))+
+    "#"+chatChan+"#"+JSON.stringify(chanSeen);
+  if(key===chansKey)return;
+  chansKey=key;
+  bar.innerHTML=chans.map(function(c){
+    var unread=c.id!==chatChan&&!!c.count&&chanSeen[c.id]!==c.count;
+    return "<button class='chb"+(c.id===chatChan?" on":"")+(unread?" unread":"")+
+      "' data-c='"+esc(c.id)+"' title='"+esc(c.id)+"'>"+esc(c.label)+
+      "<i class='udot'></i></button>";
+  }).join("")+"<button class='chb' id='newchat' title='new chat'>+</button>";
+  for(var i=0;i<chans.length;i++)if(chans[i].id===chatChan&&chanSeen[chatChan]!==chans[i].count){
+    chanSeen[chatChan]=chans[i].count;chanSave("netloom.chat.seen",JSON.stringify(chanSeen));
+  }
+  if(!$("#scopein").value)$("#scopein").value=scopeFor(chatChan); /* header shows the scope */
+}
+$("#boardsel").addEventListener("change",function(){
+  boardSel=this.value;chanSave("netloom.board",boardSel);poll();
+});
+$("#chanbar").addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("button"):null;if(!t)return;
+  var cid=t.dataset.c;
+  if(!cid&&t.id==="newchat"){
+    cid=Math.random().toString(16).slice(2,10);
+    while(cid.length<8)cid+="0";
+    chanExtra.push(cid);chanSave("netloom.chat.extra",JSON.stringify(chanExtra));
+  }
+  if(!cid)return;
+  chatChan=cid;chanSave("netloom.chat.chan",chatChan);
+  $("#scopein").value=scopeFor(chatChan);
+  chansKey="";lastChatKey="";
+  if(data){chatRender(data);chanRender(data)}
+  poll();
+});
+$("#scopein").addEventListener("change",scopeSave);
+
+function poll(){
+  fetch("status.json?t="+Date.now()+"&board="+encodeURIComponent(boardSel)+"&channel="+encodeURIComponent(chatChan),{cache:"no-store"}).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(d){
+    fails=0;data=d;render(d);partsTick(d);if(window.NETLOOM&&NETLOOM._notify)NETLOOM._notify(d);setLive(true);
+  }).catch(function(e){
+    if(window.console&&console.warn)console.warn("poll-failed:",(e&&e.stack)||e);
+    fails++;setLive(false);   /* keep the last data on screen */
+  });
+}
+
+/* v3.1: click through the stage ladder */
+$("#ladder").addEventListener("click",function(e){
+  var row=e.target.closest(".st");if(!row)return;
+  selStage=+row.dataset.i;
+  if(data)render(data);
+  jumpToStage(+row.dataset.i);
+});
+
+/* event delegation: report peek + run detail toggles */
+$("#events").addEventListener("click",function(e){
+  var li=e.target.closest("li.peek");if(!li)return;
+  li.classList.toggle("open");
+  var open=li.classList.contains("open");
+  var k=li.querySelector(".erow .tm"),f=li.querySelector(".erow .ff");
+  if(k&&f)openPeeks[k.textContent+"|"+f.textContent]=open;
+  var tg=li.querySelector(".erow .tag:last-child");
+  if(tg)tg.textContent=open?"▾":"▸";
+});
+$("#runs").addEventListener("click",function(e){
+  var row=e.target.closest(".rrow");if(!row)return;
+  var li=row.closest("li");
+  li.classList.toggle("open");
+  if(row.dataset.k)openRuns[row.dataset.k]=li.classList.contains("open");
+});
+
+/* run tools straight from the UI: POST /run -> whitelisted eda CLIs */
+function runFire(tool,force){
+  var msg=document.getElementById("runmsg");
+  if(msg)msg.textContent="starting "+tool+"…";
+  fetch("/run",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({tool:tool,force:!!force})})
+  .then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})})
+  .then(function(res){
+    if(msg)msg.textContent=res.j&&res.j.ok?tool+" started"
+      :((res.j&&res.j.reason)||"failed"); /* 409: already running / drc errors */
+    if(tool==="drc"||tool==="erc"){var dl=document.getElementById("drc-list");
+      if(dl)dl.dataset.loaded="";}          /* re-fetch report on next DRC open */
+  }).catch(function(){if(msg)msg.textContent="server unreachable"});
+}
+function drcErrCount(cb){ /* newest DRC report (same lookup as the DRC pane) */
+  var reports=(data&&data.reports)||[],f=null;
+  for(var i=0;i<reports.length;i++){var r=reports[i];
+    if(/drc/i.test(r.file||"")&&/\.json$/i.test(r.file||"")){f=r;break}}
+  if(!f){cb(0);return}
+  fetch("/doc/"+encodeURIComponent(f.file.split("/").pop())+"?_="+Date.now())
+  .then(function(r){return r.json()}).then(function(j){
+    var n=(j.counts&&j.counts.error)||0;
+    if(!n&&(j.violations||[]).length)for(var k=0;k<j.violations.length;k++)
+      if((j.violations[k].severity||"")==="error")n++;
+    cb(n);
+  }).catch(function(){cb(0)});
+}
+document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("[data-run]"):null;
+  if(!b)return;
+  var tool=b.getAttribute("data-run");
+  if(tool==="fab"||tool==="route"){ /* hard DRC gate: warn, force stays possible */
+    drcErrCount(function(n){
+      if(n>0&&!confirm("DRC has "+n+" errors — run anyway?")){
+        var msg=document.getElementById("runmsg");
+        if(msg)msg.textContent=tool+" cancelled (DRC errors)";
+        return}
+      runFire(tool,n>0)});
+    return}
+  runFire(tool,false);
+});
+
+/* chat send: optimistic bubble + POST /send (server appends jsonl + inbox file) */
+$("#chatin").addEventListener("submit",function(e){
+  e.preventDefault();
+  var inp=$("#chatinput"),txt=inp.value.trim();
+  if(!txt||(data&&data.empty))return;
+  if(agentMode!=="execute")txt="[mode: "+agentMode+"] "+txt;
+  if(pendImgs.length){txt+=pendImgs.map(function(p){return "\n[image: "+p+"]"}).join("");pendImgs=[];thumbRender();}
+  inp.value="";
+  var id=Math.random().toString(16).slice(2,10);
+  while(id.length<8)id+="0";
+  var now=new Date().toTimeString().slice(0,8);
+  pending.push({ts:now,role:"user",text:txt,id:id,own:true,channel:chatChan});
+  if(data)chatRender(data);
+  fetch("/send",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({text:txt,id:id,channel:chatChan,scope:scopeList()})})
+    .then(function(){poll()})
+    .catch(function(){poll()});
+});
+
+/* transcript auto-scroll pause: if user scrolled up, show the new-messages pill */
+$("#transcript").addEventListener("scroll",function(){
+  var tr=$("#transcript");
+  var atBottom=tr.scrollHeight-tr.scrollTop-tr.clientHeight<40;
+  if(!atBottom)$("#newpill").classList.add("on");
+});
+
+/* export menu toggle */
+$("#expbtn").addEventListener("click",function(e){
+  e.stopPropagation();
+  if(this.classList.contains("dis"))return;
+  var m=$("#expmenu");
+  m.classList.toggle("open");
+  if(m.classList.contains("open"))m.innerHTML=expHTML||"";
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".expwrap"))$("#expmenu").classList.remove("open");
+});
+document.addEventListener("click",function(e){
+  var row=e.target.closest(".exprow");
+  if(row&&row.dataset.f)location.href="export?file="+encodeURIComponent(row.dataset.f);
+});
+
+/* pane panzoom init (ports are stable; sim mover is re-attached by simRender)
+   registry seam per v3 core-shell convention: panes register via window.NETLOOM.registerPane */
+var cuState=0;
+window.NETLOOM=window.NETLOOM||{};
+(function(E){
+  E.panes=E.panes||{};E.hooks=E.hooks||[];E.last=E.last||null;
+  /* core-shell contract: registerPane({id, render(status)}) */
+  /* pan/zoom lane legacy shape: registerPane(portEl, moverEl, isSvg) -> pzInit */
+  E.registerPane=function(def,mover,svg){
+    if(def&&typeof def==="object"&&def.id&&typeof def.render==="function"){
+      E.panes[def.id]=def;
+      if(E.last){try{def.render(E.last)}catch(err){console.error("netloom pane "+def.id,err)}}
+      return def;
+    }
+    return pzInit(def,mover,svg);
+  };
+  E.onStatus=function(fn){
+    if(typeof fn!=="function")return;
+    E.hooks.push(fn);
+    if(E.last){try{fn(E.last)}catch(err){console.error("netloom hook",err)}}
+  };
+  E._notify=function(d){
+    E.last=d;
+    for(var id in E.panes){try{E.panes[id].render(d)}catch(err){console.error("netloom pane "+id,err)}}
+    for(var i=0;i<E.hooks.length;i++){try{E.hooks[i](d)}catch(err){console.error("netloom hook",err)}}
+  };
+  E.pzInit=pzInit;E.pzZoomAt=pzZoomAt;E.pzClamp=pzClamp;E.pzReset=pzReset;
+})(window.NETLOOM);
+/* feature-lane scripts: auto-loaded from the view dir, missing files skipped */
+["copper","bom","freerouting","runs","stages","reports","chat","dispatch","sim","export","gate"].forEach(function(k){
+  var s=document.createElement("script");s.src="lane-"+k+".js";s.onerror=function(){};
+  document.body.appendChild(s);
+});
+NETLOOM.registerPane($("#zp-pcb"),$("#img-pcb"));
+NETLOOM.registerPane($("#zp-sch"),$("#img-sch"));
+NETLOOM.registerPane($("#zp-cu"),$("#img-cu"));
+NETLOOM.registerPane($("#zp-sim"),null,true);
+
+/* ---------- v4: parts pane (B2/B3) — ids outside render()'s write set ---------- */
+function partsSearch(){
+  var q=($("#partq").value||"").trim(),el=$("#partresults");
+  if(!q){el.innerHTML="<li class='emptyline'>type a query and press Enter</li>";return}
+  el.innerHTML="<li class='emptyline'>searching…</li>";
+  fetch("/parts?q="+encodeURIComponent(q)).then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){el.innerHTML="<li class='emptyline'>"+esc((j&&j.reason)||"search unavailable")+"</li>";return}
+    var rs=j.results||[];
+    el.innerHTML=rs.length?rs.map(function(r){
+      return "<div class='prow' data-lcsc='"+esc(r.lcsc)+"'><div class='pl1'><span class='fn'>"+esc(r.mpn)+"</span>"+
+        "<span class='pmfr'>"+esc(r.manufacturer)+"</span>"+
+        "<button class='minbtn' data-part='"+esc(r.lcsc)+"'>import</button></div>"+
+        "<div class='pl2'>"+esc(r.desc)+"</div>"+
+        "<div class='pl3'><span>"+esc(r.package)+"</span><span>price "+esc(r.price_1)+
+        "</span><span>stock "+esc(r.stock)+"</span></div></div>";
+    }).join(""):"<li class='emptyline'>no results</li>";
+    $("#parts-rd").textContent=rs.length+" results";
+  }).catch(function(){el.innerHTML="<li class='emptyline'>search unavailable</li>"});
+}
+function partsImported(){ /* <project>/local-parts/parts-index.json via /doc/ */
+  var el=$("#partimported");if(!el)return;
+  fetch("/doc/parts-index.json?_="+Date.now()).then(function(r){return r.ok?r.json():null})
+  .then(function(j){
+    var h="";
+    for(var k in j||{})if(Object.prototype.hasOwnProperty.call(j,k))
+      h+="<div class='prow'><div class='pl1'><span class='fn'>"+esc(k)+"</span>"+
+         "<span class='pmfr'>"+esc(((j[k].symbols||[]).join(", ")))+"</span></div>"+
+         "<div class='pl3'><span>"+((j[k].footprints||[]).length)+" footprints</span></div></div>";
+    el.innerHTML=h||"<li class='emptyline'>no imported parts yet</li>";
+  }).catch(function(){el.innerHTML="<li class='emptyline'>no imported parts yet</li>"});
+}
+function partsTick(d){ /* re-enable the import button when its activity row lands */
+  var n=0,rs=d.runs||[];
+  for(var i=0;i<rs.length;i++)if(rs[i].tool==="part_fetch.py")n++;
+  if(n<=partRuns){if(n<partRuns)partRuns=n;return}
+  partRuns=n;
+  document.querySelectorAll("#partresults button[data-part]").forEach(function(x){
+    x.disabled=false;x.textContent="import";
+  });
+  partsImported();
+}
+/* v4.1: price tiers — clicking a result row (not its buttons) shows the ladder */
+document.addEventListener("click",function(e){
+  var row=e.target.closest?e.target.closest("#partresults .prow"):null;
+  if(!row||!row.dataset.lcsc||e.target.closest("button"))return;
+  var old=row.querySelector(".pdet");
+  if(old){old.parentNode.removeChild(old);return}          /* toggle closed */
+  var det=document.createElement("div");
+  det.className="pdet";
+  det.innerHTML="<span>loading…</span>";
+  row.appendChild(det);
+  fetch("/parts-detail?lcsc="+encodeURIComponent(row.dataset.lcsc)+"&_="+Date.now())
+  .then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.ok){det.innerHTML="<span>"+esc((j&&j.reason)||"detail unavailable")+"</span>";return}
+    var p=j.part||{},h="";
+    if(p.prices&&p.prices.length){
+      h+="<table class='ptier'><tr><th>qty</th><th>unit $</th></tr>";
+      for(var i=0;i<p.prices.length;i++)
+        h+="<tr><td>"+esc(String(p.prices[i].qty))+"+</td><td>$"+
+           esc(String(p.prices[i].usd_price))+"</td></tr>";
+      h+="</table>";
+    }else h+="<div>no price ladder</div>";
+    h+="<div>stock "+esc(String(p.stock))+(p.datasheet
+      ?" · <a href='"+esc(p.datasheet)+"' target='_blank' rel='noopener'>datasheet</a>"
+      :"")+"</div>";
+    det.innerHTML=h;
+  }).catch(function(){det.innerHTML="<span>detail unavailable</span>"});
+});
+$("#partq").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();partsSearch()}
+});
+document.addEventListener("click",function(e){
+  if(e.target&&e.target.id==="partgo")partsSearch();
+  var b=e.target&&e.target.closest?e.target.closest("button[data-part]"):null;
+  if(!b||b.disabled)return;
+  b.disabled=true;b.textContent="importing…"; /* re-enabled by partsTick on the run row */
+  fetch("/part",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({lcsc_id:b.dataset.part})})
+  .then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})})
+  .then(function(res){
+    if(!res.j||!res.j.ok){b.disabled=false;b.textContent="import";
+      $("#parts-rd").textContent=(res.j&&res.j.reason)||"import failed"}
+  }).catch(function(){b.disabled=false;b.textContent="import"});
+});
+
+
+/* ---------- G4b-2: PCB pane edit mode — tracks/vias via pcb_edit.py ------ */
+/* pe-* ids live in static markup only (render() must never rewrite them).
+   Geometry is board mm straight from the pcb_edit items JSON; the overlay
+   svg borrows the copper SVG's viewBox so it sits on the rendered copper. */
+var PE={on:false,busy:false,items:null,sel:null,drag:null,route:null,clickHit:null,
+        vb:null,grid:0.1,toastT:null};
+function peEl(id){return document.getElementById(id)}
+function peToast(msg){
+  var t=peEl("pe-toast");if(!t)return;
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(PE.toastT);
+  PE.toastT=setTimeout(function(){t.classList.remove("show")},2600);
+}
+function peR4(v){return Math.round(v*1e4)/1e4}
+function peSnap(p){return [Math.round(p[0]/PE.grid)*PE.grid,Math.round(p[1]/PE.grid)*PE.grid]}
+function peConstrain(a,t){ /* mirror of pcb_edit.constrain_to_45 */
+  var dx=t[0]-a[0],dy=t[1]-a[1],ax=Math.abs(dx),ay=Math.abs(dy),s;
+  if(ax<1e-6&&ay<1e-6)return [a[0],a[1]];
+  var tan22=Math.sqrt(2)-1;
+  if(ay<=ax*tan22)return [a[0]+dx,a[1]];
+  if(ax<=ay*tan22)return [a[0],a[1]+dy];
+  s=(ax+ay)/2;
+  return [a[0]+(dx<0?-s:s),a[1]+(dy<0?-s:s)];
+}
+function peSegDist(p,a,b){
+  var dx=b[0]-a[0],dy=b[1]-a[1],d=dx*dx+dy*dy,t=d?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/d:0;
+  t=t<0?0:(t>1?1:t);
+  return Math.hypot(p[0]-(a[0]+t*dx),p[1]-(a[1]+t*dy));
+}
+function peCtm(){var svg=peEl("pe-svg");return (svg&&svg.getScreenCTM)?svg.getScreenCTM():null}
+function peScale(){var m=peCtm();return m?(Math.hypot(m.a,m.b)||1):1}
+function pePt(e){ /* client px -> board mm */
+  var svg=peEl("pe-svg"),m=peCtm();
+  if(!m||!svg.createSVGPoint)return null;
+  var pt=svg.createSVGPoint();
+  pt.x=e.clientX;pt.y=e.clientY;
+  var q=pt.matrixTransform(m.inverse());
+  return [q.x,q.y];
+}
+function peBoard(){
+  if(typeof boardSel!=="undefined"&&boardSel)return boardSel;
+  return (typeof data!=="undefined"&&data&&data.active_board)||"";
+}
+function pePost(payload,okMsg){
+  if(PE.busy)return;
+  PE.busy=true;
+  payload.board=peBoard();
+  fetch("/pcb-edit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)})
+  .then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})})
+  .then(function(res){
+    PE.busy=false;
+    var j=res.j||{};
+    if(j.ok){
+      if(okMsg)peToast(okMsg);
+      peRefresh();
+    }else if(j.code==="collision"||j.rc===5){
+      peToast("collision: "+(j.message||"edit refused by the obstacle guard"));
+    }else{
+      peToast("edit failed: "+(j.message||j.reason||("HTTP "+res.s)));
+    }
+  })
+  .catch(function(){PE.busy=false;peToast("edit failed: server unreachable")});
+}
+function peRefresh(){peLoad();if(typeof poll==="function")poll()}
+function peLoad(){
+  if(!PE.on)return;
+  fetch("/pcb-edit",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({op:"items",board:peBoard()})})
+  .then(function(r){return r.json()})
+  .then(function(j){
+    if(!j||!j.ok||!j.data){PE.items=null;peDraw();return}
+    PE.items=j.data;PE.vb=null;peSyncViewBox(j.data);peDraw();
+  })
+  .catch(function(){});
+}
+function peViewBox(it){ /* fallback frame: item extents in board mm */
+  var segs=it.segments||[],vias=it.vias||[],pads=it.pads||[],xs=[],ys=[],i;
+  function add(x,y){xs.push(x);ys.push(y)}
+  for(i=0;i<segs.length;i++){add(segs[i].start[0],segs[i].start[1]);add(segs[i].end[0],segs[i].end[1])}
+  for(i=0;i<vias.length;i++)add(vias[i].at[0],vias[i].at[1]);
+  for(i=0;i<pads.length;i++){
+    var b=pads[i].bbox;
+    if(b){add(b[0],b[1]);add(b[2],b[3])}else add(pads[i].at[0],pads[i].at[1]);
+  }
+  if(!xs.length)return [0,0,100,100];
+  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs);
+  var y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+  return [x0-2,y0-2,Math.max(x1-x0,1)+4,Math.max(y1-y0,1)+4];
+}
+function peSyncViewBox(it){ /* align to the copper SVG when it is board-mm */
+  var img=peEl("img-cu"),src=img?img.getAttribute("src"):null,fb=peViewBox(it);
+  if(!src){PE.vb=fb;return}
+  fetch(src).then(function(r){return r.ok?r.text():null}).then(function(txt){
+    var m=/viewBox="([^"]+)"/.exec(txt||""),v=null;
+    if(m){
+      var q=m[1].trim().split(/[\s,]+/).map(Number);
+      if(q.length===4&&isFinite(q[0])&&isFinite(q[1])&&q[2]>0&&q[3]>0)v=q;
+    }
+    PE.vb=(v&&(v[0]<fb[0]+fb[2])&&(v[0]+v[2]>fb[0])&&(v[1]<fb[1]+fb[3])&&(v[1]+v[3]>fb[1]))?v:fb;
+    peDraw();
+  }).catch(function(){PE.vb=fb;peDraw()});
+}
+function peDraw(){
+  var svg=peEl("pe-svg"),it=PE.items;
+  if(!svg)return;
+  if(!PE.on||!it){svg.innerHTML="";return}
+  if(!PE.vb)PE.vb=peViewBox(it);
+  svg.setAttribute("viewBox",PE.vb.join(" "));
+  svg.setAttribute("preserveAspectRatio","xMidYMid meet");
+  var h=[],i,segs=it.segments||[],vias=it.vias||[],pads=it.pads||[],gr=4/peScale();
+  for(i=0;i<pads.length;i++){
+    var pd=pads[i];
+    h.push("<circle class='pe-pad' cx='"+pd.at[0]+"' cy='"+pd.at[1]+
+      "' r='"+(Math.max(pd.size[0],pd.size[1])/2)+"'/>");
+  }
+  for(i=0;i<segs.length;i++){
+    var s=segs[i];
+    h.push("<line class='pe-seg"+(PE.sel===s.uuid?" sel":"")+"' x1='"+s.start[0]+
+      "' y1='"+s.start[1]+"' x2='"+s.end[0]+"' y2='"+s.end[1]+
+      "' stroke-width='"+Math.max(s.width,0.05)+"'/>");
+  }
+  for(i=0;i<vias.length;i++){
+    var v=vias[i];
+    h.push("<circle class='pe-via"+(PE.sel===v.uuid?" sel":"")+"' cx='"+v.at[0]+
+      "' cy='"+v.at[1]+"' r='"+(v.size/2)+"'/>");
+    h.push("<circle class='pe-grip' cx='"+v.at[0]+"' cy='"+v.at[1]+"' r='"+gr+"' opacity='.35'/>");
+  }
+  for(i=0;i<segs.length;i++){
+    var sg=segs[i];
+    h.push("<circle class='pe-grip' cx='"+sg.start[0]+"' cy='"+sg.start[1]+"' r='"+gr+"' opacity='.45'/>");
+    h.push("<circle class='pe-grip' cx='"+sg.end[0]+"' cy='"+sg.end[1]+"' r='"+gr+"' opacity='.45'/>");
+  }
+  var d=PE.drag;
+  if(d&&d.type==="end"){
+    h.push("<line class='pe-ghost' x1='"+d.anchor[0]+"' y1='"+d.anchor[1]+
+      "' x2='"+d.cur[0]+"' y2='"+d.cur[1]+"'/>");
+    h.push("<circle class='pe-grip' cx='"+d.cur[0]+"' cy='"+d.cur[1]+"' r='"+(gr*1.4)+"'/>");
+  }
+  if(d&&d.type==="seg"){
+    var g=d.cur,s2=d.seg;
+    h.push("<line class='pe-ghost' x1='"+(s2.start[0]+g[0])+"' y1='"+(s2.start[1]+g[1])+
+      "' x2='"+(s2.end[0]+g[0])+"' y2='"+(s2.end[1]+g[1])+
+      "' stroke-width='"+Math.max(s2.width,0.05)+"'/>");
+  }
+  var r2=PE.route;
+  if(r2){
+    var pts=r2.pts.slice(),j;
+    if(r2.cur)pts.push(r2.cur);
+    for(j=1;j<pts.length;j++){
+      h.push("<line class='pe-route' x1='"+pts[j-1][0]+"' y1='"+pts[j-1][1]+
+        "' x2='"+pts[j][0]+"' y2='"+pts[j][1]+"'/>");
+    }
+    h.push("<circle class='pe-grip' cx='"+pts[0][0]+"' cy='"+pts[0][1]+"' r='"+(gr*1.2)+"'/>");
+  }
+  svg.innerHTML=h.join("");
+}
+function peHit(p){ /* nearest interactive target: ends > pads/vias > segments */
+  var it=PE.items;
+  if(!it||!p)return null;
+  var tol=8/peScale(),tolBody=5/peScale(),best=null,bd=1e9,i;
+  var segs=it.segments||[],vias=it.vias||[],pads=it.pads||[];
+  for(i=0;i<segs.length;i++){
+    var s=segs[i];
+    var d0=Math.hypot(p[0]-s.start[0],p[1]-s.start[1]);
+    var d1=Math.hypot(p[0]-s.end[0],p[1]-s.end[1]);
+    if(d0<tol&&d0<bd){bd=d0;best={kind:"end",uuid:s.uuid,which:"start",anchor:s.end,at:s.start,seg:s}}
+    if(d1<tol&&d1<bd){bd=d1;best={kind:"end",uuid:s.uuid,which:"end",anchor:s.start,at:s.end,seg:s}}
+  }
+  if(best)return best;
+  for(i=0;i<pads.length;i++){
+    var pd=pads[i],dp=Math.hypot(p[0]-pd.at[0],p[1]-pd.at[1])-Math.max(pd.size[0],pd.size[1])/2;
+    if(dp<tolBody&&dp<bd){bd=dp;best={kind:"pad",pad:pd}}
+  }
+  for(i=0;i<vias.length;i++){
+    var v=vias[i],dv=Math.hypot(p[0]-v.at[0],p[1]-v.at[1])-v.size/2;
+    if(dv<tolBody&&dv<bd){bd=dv;best={kind:"via",uuid:v.uuid,via:v}}
+  }
+  for(i=0;i<segs.length;i++){
+    var s2=segs[i],ds=peSegDist(p,s2.start,s2.end)-s2.width/2;
+    if(ds<tolBody&&ds<bd){bd=ds;best={kind:"seg",uuid:s2.uuid,seg:s2}}
+  }
+  return best;
+}
+function peNetOf(seg){return seg.net?seg.net:seg.netcode}
+function peRouteBegin(p0,net,layer,width){
+  if(net===0||net==="0"||net===""||net==null){
+    peToast("cannot route: the start point has no net");
+    return;
+  }
+  PE.route={pts:[p0],cur:null,net:net,layer:layer||"F.Cu",width:width||0.25};
+  PE.sel=null;
+  peToast("routing: click corners, Enter or double-click finishes, Esc aborts");
+  peDraw();
+}
+function peRouteFinish(e){
+  var r=PE.route;
+  if(!r)return;
+  var pts=r.pts.slice(),last=pts[pts.length-1],p=r.cur,i;
+  if(e){var q=pePt(e);if(q)p=peSnap(peConstrain(last,q))}
+  if(p&&Math.hypot(p[0]-last[0],p[1]-last[1])>1e-6)pts.push(p);
+  var out=[];
+  for(i=0;i<pts.length;i++){
+    var w=[peR4(pts[i][0]),peR4(pts[i][1])],prev=out[out.length-1];
+    if(!prev||Math.abs(prev[0]-w[0])>1e-6||Math.abs(prev[1]-w[1])>1e-6)out.push(w);
+  }
+  PE.route=null;
+  if(out.length<2){peDraw();peToast("route needs at least two points");return}
+  pePost({op:"add-track",points:out,net:r.net,layer:r.layer,width:r.width},"track added");
+  peDraw();
+}
+function peDown(e){
+  if(!PE.on)return;
+  e.stopPropagation();
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  var svg=peEl("pe-svg");
+  if(svg.setPointerCapture)try{svg.setPointerCapture(e.pointerId)}catch(x){}
+  var p=pePt(e);
+  if(PE.route)return;                 /* routing: peUp places the waypoint */
+  var hit=PE.items?peHit(p):null;
+  PE.clickHit=null;
+  if(hit&&hit.kind==="end"){
+    PE.sel=hit.uuid;
+    PE.drag={type:"end",uuid:hit.uuid,which:hit.which,anchor:hit.anchor,seg:hit.seg,
+             orig:hit.at,cur:peSnap(peConstrain(hit.anchor,p)),moved:false};
+    peDraw();return;
+  }
+  if(hit&&hit.kind==="seg"){
+    PE.sel=hit.uuid;
+    PE.drag={type:"seg",uuid:hit.uuid,seg:hit.seg,start:p,cur:[0,0],moved:false};
+    peDraw();return;
+  }
+  if(hit&&hit.kind==="pad"){PE.clickHit=hit;PE.sel=null;peDraw();return}
+  if(hit&&hit.kind==="via"){PE.sel=hit.uuid;peDraw();return}
+  PE.sel=null;peDraw();
+}
+function peMove(e){
+  if(!PE.on)return;
+  var p=pePt(e);
+  if(!p)return;
+  if(PE.drag&&PE.drag.type==="end"){
+    PE.drag.moved=true;
+    PE.drag.cur=peSnap(peConstrain(PE.drag.anchor,p));
+    peDraw();return;
+  }
+  if(PE.drag&&PE.drag.type==="seg"){
+    var dx=p[0]-PE.drag.start[0],dy=p[1]-PE.drag.start[1];
+    if(dx*dx+dy*dy>4e-4)PE.drag.moved=true;
+    PE.drag.cur=[dx,dy];
+    peDraw();return;
+  }
+  if(PE.route){
+    var last=PE.route.pts[PE.route.pts.length-1];
+    PE.route.cur=peSnap(peConstrain(last,p));
+    peDraw();
+  }
+}
+function peUp(e){
+  if(!PE.on)return;
+  var svg=peEl("pe-svg");
+  if(svg.releasePointerCapture)try{svg.releasePointerCapture(e.pointerId)}catch(x){}
+  var d=PE.drag,p=pePt(e);
+  PE.drag=null;
+  if(d&&d.type==="end"){
+    if(d.moved&&Math.hypot(d.cur[0]-d.orig[0],d.cur[1]-d.orig[1])>0.001){
+      pePost({op:"move-track-end",uuid:d.uuid,which:d.which,
+              to:[peR4(d.cur[0]),peR4(d.cur[1])]},"track end moved");
+    }else{
+      peRouteBegin(d.orig,peNetOf(d.seg),d.seg.layer,d.seg.width); /* click = route */
+    }
+    peDraw();return;
+  }
+  if(d&&d.type==="seg"){
+    if(d.moved&&(Math.abs(d.cur[0])>0.001||Math.abs(d.cur[1])>0.001)){
+      pePost({op:"move-segment",uuid:d.uuid,dx:peR4(d.cur[0]),dy:peR4(d.cur[1])},"segment moved");
+    }
+    peDraw();return;
+  }
+  if(PE.route&&p){
+    var last=PE.route.pts[PE.route.pts.length-1];
+    var w=peSnap(peConstrain(last,p));
+    if(Math.hypot(w[0]-last[0],w[1]-last[1])>1e-6){PE.route.pts.push(w);PE.route.cur=null}
+    peDraw();return;
+  }
+  if(PE.clickHit){
+    var hit=PE.clickHit;
+    PE.clickHit=null;
+    if(hit.kind==="pad"){
+      var pd=hit.pad;
+      peRouteBegin(pd.at,pd.net?pd.net:pd.netcode,(pd.layers&&pd.layers[0])||"F.Cu",0.25);
+    }
+    peDraw();
+  }
+}
+function peTyping(e){
+  var t=e.target;
+  return !!(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.tagName==="SELECT"||t.isContentEditable));
+}
+function peKey(e){
+  if(!PE.on||peTyping(e))return;
+  var k=e.key||"";
+  if(k==="Escape"&&PE.route){PE.route=null;peDraw();e.preventDefault();return}
+  if(k==="Enter"&&PE.route){peRouteFinish(null);e.preventDefault();return}
+  if((k==="Delete"||k==="Backspace")&&PE.sel){
+    e.preventDefault();
+    pePost({op:"delete-items",uuids:[PE.sel]},"item deleted");
+    return;
+  }
+  if((e.ctrlKey||e.metaKey)&&(k==="z"||k==="Z"||k==="y"||k==="Y")){
+    e.preventDefault();
+    var redo=e.shiftKey||k==="Z"||k==="y"||k==="Y";
+    pePost({op:redo?"redo":"undo"},redo?"redone":"undone");
+  }
+}
+function peShowCu(){ /* the overlay lives in the copper subview: show it */
+  var pane=document.querySelector("#midbody .pane[data-m='pcb']");
+  if(!pane)return;
+  if(typeof setMode==="function")setMode("pcb");
+  var btns=pane.querySelectorAll(".subtabs button[data-sub]"),i;
+  for(i=0;i<btns.length;i++)
+    btns[i].classList.toggle("on",btns[i].getAttribute("data-sub")==="cu");
+  var views=pane.querySelectorAll(".subview");
+  for(i=0;i<views.length;i++)
+    views[i].classList.toggle("on",views[i].getAttribute("data-sub")==="cu");
+}
+function peSetMode(on){
+  PE.on=!!on;
+  var b=peEl("pe-edit"),svg=peEl("pe-svg");
+  if(b){b.classList.toggle("on",PE.on);b.textContent=PE.on?"editing":"edit"}
+  if(svg)svg.hidden=!PE.on;
+  try{localStorage.setItem("netloom.ui.pcbedit",PE.on?"1":"0")}catch(x){}
+  if(PE.on){
+    peShowCu();peLoad();
+    peToast("edit mode: drag track ends or segments, click pads/ends to route, Delete removes, Ctrl+Z undoes");
+  }else{
+    PE.route=null;PE.drag=null;PE.sel=null;peDraw();
+  }
+}
+(function(){
+  var b=peEl("pe-edit"),c=peEl("pe-clean"),svg=peEl("pe-svg");
+  if(b)b.addEventListener("click",function(){peSetMode(!PE.on)});
+  if(c)c.addEventListener("click",function(){pePost({op:"cleanup-loops"},"copper loops cleaned")});
+  if(svg){
+    svg.addEventListener("pointerdown",peDown);
+    svg.addEventListener("pointermove",peMove);
+    svg.addEventListener("pointerup",peUp);
+    svg.addEventListener("pointercancel",function(){PE.drag=null;peDraw()});
+    svg.addEventListener("dblclick",function(e){
+      e.stopPropagation();
+      if(PE.on&&PE.route){e.preventDefault();peRouteFinish(e)}
+    });
+  }
+  document.addEventListener("keydown",peKey);
+  var saved=null;
+  try{saved=localStorage.getItem("netloom.ui.pcbedit")}catch(x){}
+  if(saved==="1")peSetMode(true);
+})();
+poll();
+loadFiles();
+dgLoadList();
+setInterval(poll,1000);
+setInterval(tick,1000);
+</script>
+</body>
+</html>

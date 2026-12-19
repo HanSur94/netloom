@@ -1,0 +1,6 @@
+{
+  "rateLimits": {
+    "primary": {"usedPercent": 95, "windowDurationMins": 300, "resetsAt": 4102444800},
+    "secondary": {"usedPercent": 34, "windowDurationMins": 10080, "resetsAt": 4102444800}
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "pdf": "dense-grid.pdf",
+  "wire_count": 20,
+  "symbols": [
+    {
+      "id": "GND#1",
+      "reference": null,
+      "printed_references": [],
+      "library_part": "power:GND",
+      "value": "GND",
+      "units_drawn": 1
+    },
+    {
+      "id": "R1",
+      "reference": "R1",
+      "printed_references": [
+        "R1"
+      ],
+      "library_part": "Device:R",
+      "value": "1k",
+      "units_drawn": 1
+    },
+    {
+      "id": "C1",
+      "reference": "C1",
+      "printed_references": [
+        "C1"
+      ],
+      "library_part": "Device:C",
+      "value": "10nF",
+      "units_drawn": 1
+    },
+    {
+      "id": "R2",
+      "reference": "R2",
+      "printed_references": [
+        "R2"
+      ],
+      "library_part": "Device:R",
+      "value": "2k",
+      "units_drawn": 1
+    },
+    {
+      "id": "C2",
+      "reference": "C2",
+      "printed_references": [
+        "C2"
+      ],
+      "library_part": "Device:C",
+      "value": "20nF",
+      "units_drawn": 1
+    },
+    {
+      "id": "R3",
+      "reference": "R3",
+      "printed_references": [
+        "R3"
+      ],
+      "library_part": "Device:R",
+      "value": "3k",
+      "units_drawn": 1
+    },
+    {
+      "id": "C3",
+      "reference": "C3",
+      "printed_references": [
+        "C3"
+      ],
+      "library_part": "Device:C",
+      "value": "30nF",
+      "units_drawn": 1
+    },
+    {
+      "id": "R4",
+      "reference": "R4",
+      "printed_references": [
+        "R4"
+      ],
+      "library_part": "Device:R",
+      "value": "4k",
+      "units_drawn": 1
+    },
+    {
+      "id": "C4",
+      "reference": "C4",
+      "printed_references": [
+        "C4"
+      ],
+      "library_part": "Device:C",
+      "value": "40nF",
+      "units_drawn": 1
+    },
+    {
+      "id": "J1",
+      "reference": "J1",
+      "printed_references": [
+        "J1"
+      ],
+      "library_part": "Connector:Conn_01x02",
+      "value": "OUT",
+      "units_drawn": 1
+    },
+    {
+      "id": "+12V#1",
+      "reference": null,
+      "printed_references": [],
+      "library_part": "power:+12V",
+      "value": "+12V",
+      "units_drawn": 1
+    }
+  ]
+}

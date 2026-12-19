@@ -1,0 +1,8 @@
+* RC low-pass filter sample for ngspice batch mode: tau = R*C = 100 us
+V1 in 0 pulse(0 1 0 1n 1n 10m 20m)
+R1 in out 1k
+C1 out 0 100n
+.tran 1u 5m
+.meas tran v_final find v(out) at=4.95m
+.meas tran trise trig v(out) val=0.1 rise=1 targ v(out) val=0.9 rise=1
+.end

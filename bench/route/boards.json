@@ -1,0 +1,6 @@
+[
+  {"name": "rc_led", "path": "samples/rc_led/rc_led.kicad_pcb", "layers": 2,
+   "source": "Netloom sample board (samples/rc_led)", "license": "same as the Netloom repository"},
+  {"name": "rc_led_zone", "path": "samples/rc_led_zone/rc_led_zone.kicad_pcb", "layers": 2,
+   "source": "Netloom sample board (samples/rc_led_zone)", "license": "same as the Netloom repository"}
+]

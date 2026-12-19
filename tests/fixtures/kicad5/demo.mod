@@ -1,0 +1,64 @@
+PCBNEW-LibModule-V1  2018-01-01 00:00:00
+# encoding utf-8
+Units mm
+$INDEX
+C_0805
+R_0805
+$EndINDEX
+$MODULE C_0805
+Po 0 0 0 15 00000000 00000000 ~~
+Li C_0805
+Cd Capacitor SMD 0805
+Sc 0
+At SMD
+Op 0 0 0
+T0 0 -1.65 1 1 0 0.15 N V 21 N "REF**"
+T1 0 1.65 1 1 0 0.15 N V 21 N "C_0805"
+DS -1.7 -0.9 1.7 -0.9 0.15 21
+DS 1.7 -0.9 1.7 0.9 0.15 21
+DS 1.7 0.9 -1.7 0.9 0.15 21
+DS -1.7 0.9 -1.7 -0.9 0.15 21
+$PAD
+Sh "1" R 1.2 1.4 0 0 0
+Dr 0 0 0
+At SMD N 00888000
+Ne 0 ""
+Po -0.95 0
+$EndPAD
+$PAD
+Sh "2" R 1.2 1.4 0 0 0
+Dr 0 0 0
+At SMD N 00888000
+Ne 0 ""
+Po 0.95 0
+$EndPAD
+$EndMODULE C_0805
+$MODULE R_0805
+Po 0 0 0 15 00000000 00000000 ~~
+Li R_0805
+Cd Resistor SMD 0805
+Sc 0
+At SMD
+Op 0 0 0
+T0 0 -1.65 1 1 0 0.15 N V 21 N "REF**"
+T1 0 1.65 1 1 0 0.15 N V 21 N "R_0805"
+DS -1.7 -0.9 1.7 -0.9 0.15 21
+DS 1.7 -0.9 1.7 0.9 0.15 21
+DS 1.7 0.9 -1.7 0.9 0.15 21
+DS -1.7 0.9 -1.7 -0.9 0.15 21
+$PAD
+Sh "1" R 1.2 1.4 0 0 0
+Dr 0 0 0
+At SMD N 00888000
+Ne 0 ""
+Po -0.95 0
+$EndPAD
+$PAD
+Sh "2" R 1.2 1.4 0 0 0
+Dr 0 0 0
+At SMD N 00888000
+Ne 0 ""
+Po 0.95 0
+$EndPAD
+$EndMODULE R_0805
+$EndLIBRARY

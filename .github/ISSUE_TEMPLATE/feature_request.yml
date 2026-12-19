@@ -1,0 +1,20 @@
+name: Idea or feature request
+description: Something Netloom should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: The task or design problem, not the solution yet
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How Netloom could help
+  - type: textarea
+    id: else
+    attributes:
+      label: Anything else
+      description: How you do it today, in KiCad or elsewhere

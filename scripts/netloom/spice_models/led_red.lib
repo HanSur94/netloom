@@ -1,0 +1,4 @@
+* Red 5 mm LED, about 1.8 V forward at a few mA.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Nodes: anode cathode (D<name> anode cathode DLED_RED)
+.model DLED_RED D(Is=1e-18 N=1.9 Rs=4 Cjo=30p Bv=20 Ibv=10u)

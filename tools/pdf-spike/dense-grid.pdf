@@ -1,0 +1,89 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 300] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1348 >>
+stream
+0.8 w
+30 40 m 30 30 l S
+24 30 m 36 30 l S
+BT /F1 8 Tf 22 20 Td (GND) Tj ET
+30 40 m 30 250 l S
+70 70 40 16 re S
+BT /F1 8 Tf 70 89 Td (R1) Tj ET
+BT /F1 8 Tf 70 61 Td (1k) Tj ET
+30 78 m 70 78 l S
+190 70 40 16 re S
+BT /F1 8 Tf 190 89 Td (C1) Tj ET
+BT /F1 8 Tf 190 61 Td (10nF) Tj ET
+110 78 m 190 78 l S
+230 78 m 300 78 l S
+300 78 m 300 133 l S
+300 78 m 340 78 l S
+70 125 40 16 re S
+BT /F1 8 Tf 70 144 Td (R2) Tj ET
+BT /F1 8 Tf 70 116 Td (2k) Tj ET
+30 133 m 70 133 l S
+190 125 40 16 re S
+BT /F1 8 Tf 190 144 Td (C2) Tj ET
+BT /F1 8 Tf 190 116 Td (20nF) Tj ET
+110 133 m 190 133 l S
+230 133 m 300 133 l S
+300 133 m 300 188 l S
+300 133 m 340 133 l S
+70 180 40 16 re S
+BT /F1 8 Tf 70 199 Td (R3) Tj ET
+BT /F1 8 Tf 70 171 Td (3k) Tj ET
+30 188 m 70 188 l S
+190 180 40 16 re S
+BT /F1 8 Tf 190 199 Td (C3) Tj ET
+BT /F1 8 Tf 190 171 Td (30nF) Tj ET
+110 188 m 190 188 l S
+230 188 m 300 188 l S
+300 188 m 300 243 l S
+300 188 m 340 188 l S
+70 235 40 16 re S
+BT /F1 8 Tf 70 254 Td (R4) Tj ET
+BT /F1 8 Tf 70 226 Td (4k) Tj ET
+30 243 m 70 243 l S
+190 235 40 16 re S
+BT /F1 8 Tf 190 254 Td (C4) Tj ET
+BT /F1 8 Tf 190 226 Td (40nF) Tj ET
+110 243 m 190 243 l S
+230 243 m 300 243 l S
+300 243 m 340 243 l S
+350 120 30 16 re S
+BT /F1 8 Tf 350 139 Td (J1) Tj ET
+BT /F1 8 Tf 350 111 Td (OUT) Tj ET
+360 160 m 360 170 l S
+354 170 m 366 170 l S
+BT /F1 8 Tf 352 173 Td (+12V) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Producer (gen_corpus.py 1.1) /Creator (gen_corpus.py 1.1) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001641 00000 n 
+0000001711 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1791
+%%EOF

@@ -1,0 +1,19 @@
+{
+  "data": [
+    {"id": "gpt-5.1-codex", "model": "gpt-5.1-codex", "displayName": "GPT-5.1 Codex", "isDefault": true,
+     "defaultReasoningEffort": "medium",
+     "supportedReasoningEfforts": [
+       {"reasoningEffort": "low", "description": "Fast"},
+       {"reasoningEffort": "medium", "description": "Balanced"},
+       {"reasoningEffort": "high", "description": "Thorough"},
+       {"reasoningEffort": "xhigh", "description": "Extra thorough"}]},
+    {"id": "gpt-5-mini", "model": "gpt-5-mini", "displayName": "GPT-5 Mini", "isDefault": false,
+     "defaultReasoningEffort": "minimal",
+     "supportedReasoningEfforts": [
+       {"reasoningEffort": "minimal", "description": "Least"},
+       {"reasoningEffort": "low", "description": "Fast"}]},
+    {"id": "codex-plain", "model": "codex-plain", "displayName": "Codex Plain", "isDefault": false,
+     "defaultReasoningEffort": null, "supportedReasoningEfforts": []}
+  ],
+  "nextCursor": null
+}

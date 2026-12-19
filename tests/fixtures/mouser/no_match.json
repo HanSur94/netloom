@@ -1,0 +1,17 @@
+{
+  "Errors": [],
+  "SearchResults": {
+    "NumberOfResult": 1,
+    "Parts": [
+      {
+        "Availability": "500 In Stock",
+        "ManufacturerPartNumber": "LM358DR2",
+        "MouserPartNumber": "595-LM358DR2",
+        "Manufacturer": "Texas Instruments",
+        "PriceBreaks": [
+          {"Quantity": 1, "Price": "$0.60", "Currency": "USD"}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+ "dims": {
+  "body_h": 0.8,
+  "body_w": 1.6,
+  "pad_count": 2,
+  "pad_h": 0.95,
+  "pad_w": 0.9,
+  "pitch": 1.6,
+  "smd": true
+ },
+ "mpn": "X",
+ "package": "0603",
+ "pins": []
+}

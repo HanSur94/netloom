@@ -1,0 +1,4 @@
+* 2N3904 general-purpose NPN transistor.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Nodes: collector base emitter (Q<name> c b e Q2N3904)
+.model Q2N3904 NPN(Is=6.7f Bf=200 Br=4 Vaf=100 Ikf=0.07 Rb=10 Rc=1 Re=0.5 Cje=4.5p Cjc=3.5p Tf=0.4n Tr=50n)

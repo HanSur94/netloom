@@ -1,0 +1,17 @@
+{
+ "dims": {
+  "body_h": 3.0,
+  "body_w": 3.0,
+  "ep": null,
+  "layout": "dual",
+  "pad_count": 6,
+  "pad_h": 0.6,
+  "pad_w": 1.2,
+  "pitch": 1.0,
+  "smd": true,
+  "span": 5.0
+ },
+ "mpn": "X",
+ "package": "ODD-6",
+ "pins": []
+}

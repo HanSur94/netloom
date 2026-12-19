@@ -1,0 +1,19 @@
+update=Mon 01 Jan 2018 00:00:00
+version=1
+last_client=kicad
+[general]
+version=1
+RootSch=
+BoardNm=
+[pcbnew]
+version=1
+LastNetListRead=
+[pcbnew/libraries]
+LibDir=
+LibName1=demo
+[eeschema]
+version=1
+LibDir=
+NetFmtName=
+[eeschema/libraries]
+LibName1=demo-rescue

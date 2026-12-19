@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 400 300] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 588 >>
+stream
+0.8 w
+150 180 60 50 re S
+BT /F1 8 Tf 150 233 Td (U1A) Tj ET
+BT /F1 8 Tf 150 171 Td (LM358) Tj ET
+150 70 60 50 re S
+BT /F1 8 Tf 150 123 Td (U1B) Tj ET
+BT /F1 8 Tf 150 61 Td (LM358) Tj ET
+40 197 40 16 re S
+BT /F1 8 Tf 40 216 Td (R1) Tj ET
+BT /F1 8 Tf 40 188 Td (1k) Tj ET
+40 87 40 16 re S
+BT /F1 8 Tf 40 106 Td (R2) Tj ET
+BT /F1 8 Tf 40 78 Td (2.2k) Tj ET
+180 240 m 180 250 l S
+174 250 m 186 250 l S
+BT /F1 8 Tf 172 253 Td (+5V) Tj ET
+180 60 m 180 50 l S
+174 50 m 186 50 l S
+BT /F1 8 Tf 172 40 Td (GND) Tj ET
+80 205 m 150 205 l S
+80 95 m 150 95 l S
+180 240 m 180 230 l S
+180 70 m 180 60 l S
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Producer (gen_corpus.py 1.1) /Creator (gen_corpus.py 1.1) >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000880 00000 n 
+0000000950 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R /Info 6 0 R >>
+startxref
+1030
+%%EOF

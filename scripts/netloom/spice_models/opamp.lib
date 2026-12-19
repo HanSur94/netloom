@@ -1,0 +1,10 @@
+* Generic ideal op-amp, gain 1e4, rail-to-rail output, 1 ohm output resistance.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Subcircuit pins: in+ in- vcc vee out (X<name> inp inn vcc vee out OPAMP_IDEAL)
+.subckt OPAMP_IDEAL inp inn vcc vee out
+Rin inp inn 2Meg
+Gg 0 n inp inn 10k
+Rg n 0 1
+Bo int vee V = v(vcc,vee) * (0.5 + 0.5*tanh(2*v(n)/(v(vcc,vee) + 1)))
+Ro int out 10
+.ends OPAMP_IDEAL

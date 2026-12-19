@@ -1,0 +1,19 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "11111111-2222-4333-8444-555555555555")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 50 50)
+		(size 30 20)
+		(uuid "aaaaaaaa-2222-4333-8444-555555555555")
+		(property "Sheetname" "Power"
+			(at 50 49 0)
+		)
+		(property "Sheetfile" "sub.kicad_sch"
+			(at 50 71 0)
+		)
+	)
+)

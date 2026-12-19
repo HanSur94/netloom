@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# The netloom command, linked to ~/.local/bin/netloom by install.sh.
+#
+#   netloom              open Netloom in the browser
+#   netloom open         same
+#   netloom status       is the server running, and which version
+#   netloom logs         follow the server log
+#   netloom restart      restart the server
+#   netloom stop|start   stop or start the server
+#   netloom update       update to the newest release and restart
+#   netloom uninstall    remove Netloom (keeps your projects and settings)
+#   netloom version      print the installed version
+#   netloom mcp --project DIR   the netloom MCP server (stdio) for Claude Code, Codex and others
+#   netloom <tool> ...   run a CLI tool, e.g. `netloom kicad_erc board.kicad_sch --json`
+set -euo pipefail
+
+SELF="${BASH_SOURCE[0]}"
+while [ -L "$SELF" ]; do
+  link="$(readlink "$SELF")"
+  case "$link" in /*) SELF="$link" ;; *) SELF="$(dirname "$SELF")/$link" ;; esac
+done
+DIR="$(cd "$(dirname "$SELF")/.." && pwd)"
+
+NETLOOM_MODE=native
+NETLOOM_PORT=8765
+NETLOOM_PROJECTS="$HOME/Netloom"
+# shellcheck disable=SC1091
+[ -f "$DIR/.netloom-install" ] && . "$DIR/.netloom-install"
+URL="http://127.0.0.1:$NETLOOM_PORT/"
+LABEL="com.netloom.server"
+DOMAIN="gui/$(id -u)"
+INSTALLER_URL="${NETLOOM_INSTALLER:-https://hansur94.github.io/netloom/install.sh}"
+
+compose() {
+  NETLOOM_PROJECTS="$NETLOOM_PROJECTS" NETLOOM_PORT="$NETLOOM_PORT" docker compose -f "$DIR/docker/compose.yml" "$@"
+}
+
+open_url() {
+  if command -v open >/dev/null 2>&1; then open "$1"
+  elif command -v wslview >/dev/null 2>&1; then wslview "$1"
+  elif command -v xdg-open >/dev/null 2>&1; then xdg-open "$1" >/dev/null 2>&1 &
+  else echo "$1"; fi
+}
+
+version() {
+  git -C "$DIR" describe --tags --always 2>/dev/null || echo unknown
+}
+
+reinstall() {
+  # The installer updates the checkout in place; --dir keeps a custom location.
+  local args=(--dir "$DIR")
+  [ -n "${NETLOOM_REF:-}" ] && args+=(--ref "$NETLOOM_REF")
+  [ "$NETLOOM_MODE" = docker ] && [ "$(uname -s)" = Darwin ] && args+=(--docker)
+  export NETLOOM_PROJECTS NETLOOM_PORT
+  # A fresh copy of the installer, so an update can change the installer itself;
+  # the local copy when the download fails (offline, site down).
+  local fresh
+  if fresh="$(curl -fsSL "$INSTALLER_URL" 2>/dev/null)" && [ -n "$fresh" ]; then
+    bash -c "$fresh" netloom-install "${args[@]}" "$@"
+  else
+    bash "$DIR/install.sh" "${args[@]}" "$@"
+  fi
+}
+
+cmd="${1:-open}"
+[ $# -gt 0 ] && shift
+case "$cmd" in
+  open) open_url "$URL" ;;
+  status)
+    echo "Netloom $(version) in $DIR ($NETLOOM_MODE)"
+    if curl -fsS -o /dev/null --max-time 3 "$URL"; then
+      echo "running: $URL"
+    else
+      echo "not answering on $URL (try: netloom restart, netloom logs)"; exit 1
+    fi ;;
+  logs)
+    if [ "$NETLOOM_MODE" = docker ]; then compose logs -f --tail 200
+    else tail -n 200 -f "$HOME/Library/Logs/netloom.log"; fi ;;
+  restart)
+    if [ "$NETLOOM_MODE" = docker ]; then compose restart
+    else launchctl kickstart -k "$DOMAIN/$LABEL"; fi ;;
+  stop)
+    if [ "$NETLOOM_MODE" = docker ]; then compose stop
+    else launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true; fi ;;
+  start)
+    if [ "$NETLOOM_MODE" = docker ]; then compose up -d
+    else launchctl bootstrap "$DOMAIN" "$HOME/Library/LaunchAgents/$LABEL.plist" 2>/dev/null || launchctl kickstart "$DOMAIN/$LABEL"; fi ;;
+  update) reinstall "$@" ;;
+  uninstall) reinstall --uninstall "$@" ;;
+  version|--version|-V) version ;;
+  help|-h|--help) sed -n '2,14p' "$SELF" | sed 's/^# \{0,1\}//' ;;
+  *)
+    [ "$cmd" = mcp ] && cmd=mcp_server
+    tool="$DIR/scripts/netloom/$cmd.py"
+    [ -f "$tool" ] || { echo "netloom: unknown command '$cmd' (netloom help lists them)" >&2; exit 2; }
+    py="$HOME/.venvs/netloom/bin/python"
+    [ -x "$py" ] || py=python3
+    exec "$py" "$tool" "$@" ;;
+esac

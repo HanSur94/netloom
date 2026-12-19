@@ -1,0 +1,6 @@
+Reference,Value,Footprint,Quantity,MPN,Manufacturer
+"C1, C2",100nF,Capacitor_SMD:C_0402_1005Metric,2,CC0402KRX7R9BB104,Yageo
+R1,10k,Resistor_SMD:R_0402_1005Metric,1,,
+U1,STM32G030F6P6,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,1,STM32G030F6P6,STMicro
+C3,1uF,Capacitor_SMD:C_0603_1608Metric,1,GRM188R71C105KA12D,Murata
+J1,Conn_01x02,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,1,,

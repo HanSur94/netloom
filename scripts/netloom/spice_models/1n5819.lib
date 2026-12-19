@@ -1,0 +1,4 @@
+* 1N5819 1 A Schottky rectifier diode (low forward drop).
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Nodes: anode cathode (D<name> anode cathode D1N5819)
+.model D1N5819 D(Is=3u N=1.1 Rs=0.04 Cjo=110p M=0.5 Vj=0.35 Bv=40 Ibv=100u Tt=1n)

@@ -1,0 +1,14 @@
+* rc_led - one indicator branch, pulsed: +3V3 -> R1 1k -> D1 LED -> GND
+* ask e221cf45. V1 sits on the ground side (-3.3 V) so I(V1) reads POSITIVE LED
+* current. LED model = generic red 0805: tune Is/N/Rs if a specific part differs.
+V1 0 in PULSE(0 -3.3 1m 100u 100u 4m 10m)
+R1 in a 1k
+D1 a 0 LED_RED
+.model LED_RED D(Is=1e-20 N=1.9 Rs=5 Cjo=30p)
+.tran 10u 20m
+.meas tran i_on AVG I(V1) FROM=4.5m TO=5m
+.meas tran i_peak MAX I(V1)
+.meas tran vf_on AVG V(a) FROM=4.5m TO=5m
+.meas tran i_off AVG I(V1) FROM=6m TO=9m
+.meas tran i_avg_20ms AVG I(V1)
+.end

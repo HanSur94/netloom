@@ -1,0 +1,308 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-15T23:16:39",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [
+        {
+            "description": "C_0805_2012Metric stimmt nicht mit dem Footprint des Symbols (Capacitor_SMD:C_0805_2012Metric) überein.",
+            "items": [
+                {
+                    "description": "Footprint C1",
+                    "pos": {
+                        "x": 113.0,
+                        "y": 103.5
+                    },
+                    "uuid": "33278f2c-9dce-4dd7-9a51-46e4fb29cfcf"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "LED_0805_2012Metric stimmt nicht mit dem Footprint des Symbols (LED_SMD:LED_0805_2012Metric) überein.",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 111.0,
+                        "y": 113.0
+                    },
+                    "uuid": "541401f3-1794-4fc2-807d-21abc78bd3d3"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Das Pad-Netz (LED_A) stimmt nicht mit dem im Schaltplan (/LED_A) angegebenen Netz überein.",
+            "items": [
+                {
+                    "description": "Pad 2 [LED_A] von D1 auf F.Cu",
+                    "pos": {
+                        "x": 111.9375,
+                        "y": 113.0
+                    },
+                    "uuid": "6ae46ce2-383f-4acf-b72b-0d6d2809f465"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "LED_0805_2012Metric stimmt nicht mit dem Footprint des Symbols (LED_SMD:LED_0805_2012Metric) überein.",
+            "items": [
+                {
+                    "description": "Footprint D2",
+                    "pos": {
+                        "x": 119.975,
+                        "y": 113.0
+                    },
+                    "uuid": "26dea08c-ca36-4d86-8c97-a7c2019aab60"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Das Pad-Netz (LED2_A) stimmt nicht mit dem im Schaltplan (/LED2_A) angegebenen Netz überein.",
+            "items": [
+                {
+                    "description": "Pad 2 [LED2_A] von D2 auf F.Cu",
+                    "pos": {
+                        "x": 120.9125,
+                        "y": 113.0
+                    },
+                    "uuid": "e4aeb3a9-ecd6-46b9-84ef-44cd048617dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "LED_0805_2012Metric stimmt nicht mit dem Footprint des Symbols (LED_SMD:LED_0805_2012Metric) überein.",
+            "items": [
+                {
+                    "description": "Footprint D3",
+                    "pos": {
+                        "x": 124.475,
+                        "y": 113.0
+                    },
+                    "uuid": "d674ec17-5dee-40d3-8c56-66d284641e3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Das Pad-Netz (LED3_A) stimmt nicht mit dem im Schaltplan (/LED3_A) angegebenen Netz überein.",
+            "items": [
+                {
+                    "description": "Pad 2 [LED3_A] von D3 auf F.Cu",
+                    "pos": {
+                        "x": 125.4125,
+                        "y": 113.0
+                    },
+                    "uuid": "ccbef119-5cff-4f42-bbc7-5c7ba531849e"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "PinHeader_1x02_P2.54mm_Vertical stimmt nicht mit dem Footprint des Symbols (Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical) überein.",
+            "items": [
+                {
+                    "description": "Footprint J1",
+                    "pos": {
+                        "x": 105.0,
+                        "y": 106.0
+                    },
+                    "uuid": "68c4a618-fe8f-4585-819f-712b6bd3e501"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "R_0805_2012Metric stimmt nicht mit dem Footprint des Symbols (Resistor_SMD:R_0805_2012Metric) überein.",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 110.9625,
+                        "y": 108.0
+                    },
+                    "uuid": "fa08b5a8-fda2-4bb0-9269-e7f84cf68e5b"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Das Pad-Netz (LED_A) stimmt nicht mit dem im Schaltplan (/LED_A) angegebenen Netz überein.",
+            "items": [
+                {
+                    "description": "Pad 2 [LED_A] von R1 auf F.Cu",
+                    "pos": {
+                        "x": 111.875,
+                        "y": 108.0
+                    },
+                    "uuid": "60d2c728-afdf-47cf-b822-adfca8ae0ce2"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0805_2012Metric stimmt nicht mit dem Footprint des Symbols (Resistor_SMD:R_0805_2012Metric) überein.",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 108.0
+                    },
+                    "uuid": "b9ef89be-4d9b-4e28-ba1e-a2b819db6962"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Das Pad-Netz (LED2_A) stimmt nicht mit dem im Schaltplan (/LED2_A) angegebenen Netz überein.",
+            "items": [
+                {
+                    "description": "Pad 2 [LED2_A] von R2 auf F.Cu",
+                    "pos": {
+                        "x": 120.9125,
+                        "y": 108.0
+                    },
+                    "uuid": "3b671f46-aefd-46be-b05e-d541a2fbe5fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "R_0805_2012Metric stimmt nicht mit dem Footprint des Symbols (Resistor_SMD:R_0805_2012Metric) überein.",
+            "items": [
+                {
+                    "description": "Footprint R3",
+                    "pos": {
+                        "x": 124.5,
+                        "y": 108.0
+                    },
+                    "uuid": "2f123ae3-dbe6-49d7-a677-1f4131d54fb0"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_symbol_mismatch"
+        },
+        {
+            "description": "Das Pad-Netz (LED3_A) stimmt nicht mit dem im Schaltplan (/LED3_A) angegebenen Netz überein.",
+            "items": [
+                {
+                    "description": "Pad 2 [LED3_A] von R3 auf F.Cu",
+                    "pos": {
+                        "x": 125.4125,
+                        "y": 108.0
+                    },
+                    "uuid": "6872398e-a083-4ff5-946e-1b25bd63e794"
+                }
+            ],
+            "severity": "warning",
+            "type": "net_conflict"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Footprint H2",
+                    "pos": {
+                        "x": 127.85,
+                        "y": 102.15
+                    },
+                    "uuid": "520e4305-9c1a-4db0-adb1-5d9a41a2a99c"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Footprint H3",
+                    "pos": {
+                        "x": 102.15,
+                        "y": 115.85
+                    },
+                    "uuid": "581a2b96-12d7-4678-b658-6209b9b350a3"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Footprint H4",
+                    "pos": {
+                        "x": 127.85,
+                        "y": 115.85
+                    },
+                    "uuid": "7079ed66-f816-463c-8b4b-a2bfa1c9c4c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        },
+        {
+            "description": "Extra footprint",
+            "items": [
+                {
+                    "description": "Footprint H1",
+                    "pos": {
+                        "x": 102.15,
+                        "y": 102.15
+                    },
+                    "uuid": "78085855-3686-44f9-968f-a87605987680"
+                }
+            ],
+            "severity": "warning",
+            "type": "extra_footprint"
+        }
+    ],
+    "source": "rc_led.kicad_pcb",
+    "unconnected_items": [],
+    "violations": []
+}

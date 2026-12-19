@@ -1,0 +1,9 @@
+{"ts": "2026-10-11 20:51:41", "tool": "setup", "detail": "copied samples/rc_led -> demos/rc_led-loop; eda-view started"}
+{"ts": "2026-10-11 20:52:08", "tool": "kicad_drc", "detail": "spec probe: DRC on copied board (quotes applied netclass rules)"}
+{"ts": "2026-10-11 20:52:28", "tool": "kicad_drc", "detail": "placement legality: courtyard/outline categories"}
+{"ts": "2026-10-11 20:52:41", "tool": "pcbnew", "detail": "unroute: strip all tracks+vias from demo copy (bare board)"}
+{"ts": "2026-10-11 20:52:53", "tool": "kicad_autoroute", "detail": "DSN export -> Freerouting (edge clearance 500um) -> SES import, in place"}
+{"ts": "2026-10-11 20:53:16", "tool": "kicad_drc", "detail": "validation: DRC on routed board"}
+{"ts": "2026-10-11 20:53:17", "tool": "kicad_erc", "detail": "validation: ERC on schematic"}
+{"ts": "2026-10-11 20:53:26", "tool": "kicad_fab", "detail": "fabrication bundle -> fab/ (gerbers, drill, pos, stats)"}
+{"ts": "2026-10-11T21:38:48+0200", "tool": "viewer-chat", "detail": "a1b2c3d4: DESIGN-STATE.md note added (chat pipeline works)", "exit": 0}

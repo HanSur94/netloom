@@ -1,0 +1,60 @@
+{
+  "pdf": "divider-power.pdf",
+  "wire_count": 5,
+  "symbols": [
+    {
+      "id": "+3V3#1",
+      "reference": null,
+      "printed_references": [],
+      "library_part": "power:+3V3",
+      "value": "+3V3",
+      "units_drawn": 1
+    },
+    {
+      "id": "R1",
+      "reference": "R1",
+      "printed_references": [
+        "R1"
+      ],
+      "library_part": "Device:R",
+      "value": "10k",
+      "units_drawn": 1
+    },
+    {
+      "id": "R2",
+      "reference": "R2",
+      "printed_references": [
+        "R2"
+      ],
+      "library_part": "Device:R",
+      "value": "4.7k",
+      "units_drawn": 1
+    },
+    {
+      "id": "C1",
+      "reference": "C1",
+      "printed_references": [
+        "C1"
+      ],
+      "library_part": "Device:C",
+      "value": "100nF",
+      "units_drawn": 1
+    },
+    {
+      "id": "GND#1",
+      "reference": null,
+      "printed_references": [],
+      "library_part": "power:GND",
+      "value": "GND",
+      "units_drawn": 1
+    },
+    {
+      "id": "GND#2",
+      "reference": null,
+      "printed_references": [],
+      "library_part": "power:GND",
+      "value": "GND",
+      "units_drawn": 1
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "hits": [
+    {"owner": "scottbez1", "board": "smartknob", "title": "SmartKnob View", "description": "Haptic input knob with a round display", "version": "3"},
+    {"owner": "alice", "board": "blinky", "title": "Blinky", "description": "LED blinker", "version": "1.2"}
+  ]
+}

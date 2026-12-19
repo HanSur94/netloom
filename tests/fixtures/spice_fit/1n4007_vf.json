@@ -1,0 +1,10 @@
+{
+  "points": [
+    {"current_a": 0.01, "vf_v": 0.64},
+    {"current_a": 0.1, "vf_v": 0.74},
+    {"current_a": 0.5, "vf_v": 0.84},
+    {"current_a": 1.0, "vf_v": 0.90},
+    {"current_a": 3.0, "vf_v": 1.02},
+    {"current_a": 10.0, "vf_v": 1.22}
+  ]
+}

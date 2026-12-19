@@ -1,0 +1,3 @@
+# DXF board-outline import (scripts/netloom/dxf_outline.py).
+# Only reading a DXF file needs it; pinned for a fresh machine:
+ezdxf>=1.0,<2

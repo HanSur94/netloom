@@ -1,0 +1,37 @@
+{
+  "Errors": [],
+  "SearchResults": {
+    "NumberOfResult": 2,
+    "Parts": [
+      {
+        "Availability": "1,234 In Stock",
+        "DataSheetUrl": "https://www.mouser.com/datasheet/2/ti/lm358.pdf",
+        "Description": "Operational Amplifiers - Op Amps Dual Op Amp",
+        "ImagePath": "https://www.mouser.com/images/ti/lm358.jpg",
+        "Category": "Op Amps",
+        "Manufacturer": "Texas Instruments",
+        "ManufacturerPartNumber": "LM358DR",
+        "MouserPartNumber": "595-LM358DR",
+        "ProductDetailUrl": "https://www.mouser.com/ProductDetail/595-LM358DR",
+        "PriceBreaks": [
+          {"Quantity": 1, "Price": "$0.52", "Currency": "USD"},
+          {"Quantity": 10, "Price": "$0.431", "Currency": "USD"},
+          {"Quantity": 1000, "Price": "$1,234.50", "Currency": "USD"}
+        ]
+      },
+      {
+        "Availability": "None",
+        "DataSheetUrl": "",
+        "Description": "Dual Op Amp",
+        "Manufacturer": "Onsemi",
+        "ManufacturerPartNumber": "LM358ADR2G",
+        "MouserPartNumber": "863-LM358ADR2G",
+        "ProductDetailUrl": "https://www.mouser.com/ProductDetail/863-LM358ADR2G",
+        "PriceBreaks": [
+          {"Quantity": 1, "Price": "0,52 €", "Currency": "EUR"},
+          {"Quantity": 2500, "Price": "1.234,56 €", "Currency": "EUR"}
+        ]
+      }
+    ]
+  }
+}

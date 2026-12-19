@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netloom v5</title>
+<link rel="stylesheet" href="/v5/app.css">
+</head>
+<body>
+
+<div class="old-note" style="background:#fff3cd;color:#533f03;padding:4px 10px;font:13px sans-serif;text-align:center">This is the old interface. <a href="/">Open the current one</a>.</div>
+
+<header class="topbar">
+  <button class="tb-btn" id="toggle-left" aria-expanded="false" aria-controls="drawer-left">FILES</button>
+  <div class="tb-title">
+    <span class="app">netloom <em>v5</em></span>
+    <span class="proj mono" id="project-name">—</span>
+  </div>
+  <nav class="views" id="view-switch" aria-label="View">
+    <button data-view="sch" class="sel">Schematic</button>
+    <button data-view="pcb">Layout</button>
+    <button data-view="bom">BOM</button>
+    <button data-view="p3d">3D</button>
+  </nav>
+  <div class="tb-right">
+    <button class="chip" id="status-chip" type="button" tabindex="-1">
+      <i class="dot" id="chip-dot"></i><span id="chip-text">connecting</span>
+    </button>
+    <button class="tb-btn" id="toggle-palette" title="Command palette">⌘K</button>
+    <button class="tb-btn" id="toggle-sheet" aria-expanded="false" aria-controls="sheet">SHEET</button>
+    <button class="tb-btn" id="toggle-right" aria-expanded="false" aria-controls="drawer-right">CHAT</button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="canvas" id="canvas">
+    <canvas id="board"></canvas>
+    <div class="canvas-note" id="canvas-note">
+      <div class="cn-title mono">DESIGN CANVAS</div>
+      <div class="cn-sub" id="canvas-sub">Schematic</div>
+      <div class="cn-src">canvas-first: fills the window; panels slide over it. Engine M2–M3, panes M5.</div>
+    </div>
+    <div class="ed-bar kind-sch" id="ed-bar">
+      <div class="ed-modes">
+        <button data-mode="select" class="sel">Select</button>
+        <button data-mode="route" id="ed-route">Wire</button>
+        <button data-mode="via" data-only="pcb">Via</button>
+        <button data-mode="label" data-only="sch">Label</button>
+        <button data-mode="power" data-only="sch">Power</button>
+      </div>
+      <input id="ed-text" class="mono" type="text" placeholder="name"
+             autocomplete="off" spellcheck="false" hidden>
+    </div>
+    <div class="ed-hint mono" id="ed-hint"></div>
+  </div>
+
+  <aside class="drawer left" id="drawer-left" aria-hidden="true" aria-label="Project files">
+    <div class="pane-head">
+      <span class="mono">PROJECT FILES</span>
+      <button class="x" data-close="left" title="Collapse">×</button>
+    </div>
+    <div class="pane-body">
+      <div class="filetree" id="file-tree">
+        <div class="empty mono">loading…</div>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="drawer right" id="drawer-right" aria-hidden="true" aria-label="Chat">
+    <div class="pane-head">
+      <span class="mono">CHAT</span>
+      <button class="x" data-close="right" title="Collapse">×</button>
+    </div>
+    <div class="pane-body chat">
+      <div class="chat-ghosts" id="chat-ghosts"></div>
+      <div class="chat-log" id="chat-log"></div>
+      <form class="chat-send" id="chat-send">
+        <input id="chat-text" class="mono" type="text" placeholder="Message the agent…"
+               autocomplete="off" spellcheck="false">
+        <button type="submit">Send</button>
+      </form>
+      <label class="chat-opt mono">
+        edits
+        <select id="chat-apply" title="review: every edit waits for you · small: apply small edits · all: apply every edit without asking (undo reverts them)">
+          <option value="review">review every edit</option>
+          <option value="small">auto-apply small edits</option>
+          <option value="all">apply all (no asking; undo reverts)</option>
+        </select>
+      </label>
+    </div>
+  </aside>
+
+  <section class="sheet" id="sheet" aria-hidden="true" aria-label="Runs, BOM, SIM">
+    <div class="sheet-tabs">
+      <button data-tab="runs" class="sel">RUNS</button>
+      <button data-tab="bom">BOM</button>
+      <button data-tab="sim">SIM</button>
+      <span class="spacer"></span>
+      <button class="x" data-close="sheet" title="Collapse">×</button>
+    </div>
+    <div class="pane-body" data-tab="runs">
+      <div class="runs" id="runs-list"></div>
+    </div>
+    <div class="pane-body" data-tab="bom" hidden>
+      <div class="bom-head mono" id="bom-head"></div>
+      <div class="bom" id="bom-body"></div>
+    </div>
+    <div class="pane-body ph" data-tab="sim" hidden>
+      <div class="ph-title mono">SIM — placeholder</div>
+      <p>LTspice-style plots and saved graphs port into this sheet in M5.</p>
+      <div class="src">data source: <code class="mono">GET /status.json</code> sim · <code class="mono">GET /sim/graphs</code></div>
+    </div>
+  </section>
+</main>
+
+<footer class="statusbar mono">
+  <span class="sb-item">zoom <b id="sb-zoom">1.0×</b></span>
+  <span class="sb-item">stage <b id="sb-stage">—</b></span>
+  <span class="sb-note" id="sb-note"></span>
+  <span class="sb-spacer"></span>
+  <span class="sb-item live"><i class="dot" id="sb-dot"></i><span id="sb-live">connecting</span></span>
+</footer>
+
+<div class="palette" id="palette" hidden>
+  <div class="pal-backdrop" id="pal-backdrop"></div>
+  <div class="pal-box" role="dialog" aria-label="Command palette">
+    <input id="pal-input" class="mono" type="text" placeholder="Type a command…"
+           autocomplete="off" spellcheck="false">
+    <ul id="pal-list"></ul>
+    <div class="pal-hint mono">↑↓ move · ⏎ run · esc close</div>
+  </div>
+</div>
+
+<div class="wizard" id="wizard" hidden>
+  <div class="wz-backdrop" id="wz-backdrop"></div>
+  <div class="wz-box" role="dialog" aria-label="Wizard">
+    <div class="wz-head">
+      <span class="mono" id="wz-title">Wizard</span>
+      <button class="x" id="wz-close" title="Close">×</button>
+    </div>
+    <ol class="wz-steps mono" id="wz-steps"></ol>
+    <div class="wz-body" id="wz-body"></div>
+    <div class="wz-foot">
+      <span class="spacer"></span>
+      <button id="wz-next">Next</button>
+    </div>
+  </div>
+</div>
+<script src="/v5/app.js"></script>
+</body>
+</html>

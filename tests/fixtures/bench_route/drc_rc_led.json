@@ -1,0 +1,1 @@
+{"violations": [{"type": "clearance", "severity": "error", "description": "Clearance violation", "group": "violation", "position": null, "items": []}, {"type": "clearance", "severity": "error", "description": "Clearance violation", "group": "violation", "position": null, "items": []}], "counts": {"error": 2, "warning": 0}, "report_path": "x"}

@@ -1,0 +1,8 @@
+{
+  "net_settings": {
+    "classes": [{"name": "Default"}, {"name": "Clock"}],
+    "netclass_assignments": {"CLK": "Clock"},
+    "netclass_patterns": []
+  },
+  "netloom": {"fast_net_classes": ["Clock"]}
+}

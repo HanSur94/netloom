@@ -1,0 +1,5 @@
+* SI2302 N-channel 20 V logic-level MOSFET, Vth about 0.8 V.
+* This is a behavioural model written in-house for Netloom (no vendor model text);
+* it models DC and first-order AC only.
+* Nodes: drain gate source bulk (M<name> d g s b MSI2302)
+.model MSI2302 NMOS(Level=1 Vto=0.8 Kp=6.76 Lambda=0.01 Rd=5m Rs=5m Cbd=60p Cgso=300p Cgdo=100p)

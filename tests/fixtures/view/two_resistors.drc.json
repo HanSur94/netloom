@@ -1,0 +1,11 @@
+{"severity": "all",
+ "violations": [
+  {"type": "clearance", "severity": "error", "description": "Clearance violation", "group": "violation",
+   "position": {"x": 10.5, "y": 10.25}, "items": [{"description": "Pad 1 of R1", "pos": {"x": 10.5, "y": 10.25}}]},
+  {"type": "silk_overlap", "severity": "warning", "description": "Silkscreen overlap", "group": "violation",
+   "position": {"x": 20, "y": 9}, "items": [{"description": "Line", "pos": {"x": 20, "y": 9}}]},
+  {"type": "unconnected_items", "severity": "error", "description": "Missing connection", "group": "unconnected_items",
+   "position": {"x": 400, "y": 300}, "items": []},
+  {"type": "footprint_parity", "severity": "warning", "description": "No position", "group": "schematic_parity",
+   "position": null, "items": []}],
+ "counts": {"error": 2, "warning": 2}}

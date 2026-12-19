@@ -1,0 +1,17 @@
+{
+ "dims": {
+  "body_h": 6.95,
+  "body_w": 4.4,
+  "ep": null,
+  "layout": "dual",
+  "pad_count": 20,
+  "pad_h": 0.4,
+  "pad_w": 1.475,
+  "pitch": 0.65,
+  "smd": true,
+  "span": 5.725
+ },
+ "mpn": "X",
+ "package": "TSSOP-20",
+ "pins": []
+}

@@ -1,0 +1,6 @@
+Designator,Quantity,MPN,manufacturer,Package/Footprint,Description,Procurement Type,Customer Note
+"C1, C2",2,CC0402KRX7R9BB104,Yageo,Capacitor_SMD:C_0402_1005Metric,100nF,,
+R1,1,,,Resistor_SMD:R_0402_1005Metric,10k,,
+U1,1,STM32G030F6P6,STMicro,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,STM32G030F6P6,,
+C3,1,GRM188R71C105KA12D,Murata,Capacitor_SMD:C_0603_1608Metric,1uF,,
+J1,1,,,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Conn_01x02,,

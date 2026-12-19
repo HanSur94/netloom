@@ -1,0 +1,13 @@
+{"part": "NE555", "description": "Precision timer", "manufacturer": "Texas Instruments",
+ "package": "SOIC-8",
+ "pins": [
+  {"number": 1, "name": "GND", "type": "passive"},
+  {"number": 2, "name": "TRIG", "type": "input"},
+  {"number": 3, "name": "OUT", "type": "output"},
+  {"number": 4, "name": "~{RST}", "type": "input"},
+  {"number": 5, "name": "CONT", "type": "passive"},
+  {"number": 6, "name": "THRES", "type": "input"},
+  {"number": 7, "name": "DISCH", "type": "input"},
+  {"number": 8, "name": "VCC", "type": "input"}],
+ "dims": {"layout": "dual", "pad_count": 8, "pitch_mm": 1.27, "pad_size_mm": [1.95, 0.6],
+          "body_size_mm": [3.9, 4.9], "row_span_mm": 4.95, "smd": true}}

@@ -1,0 +1,3 @@
+# Vector PDF schematic reading (scripts/netloom/pdf_schematic.py).
+# Only reading a PDF needs it; without it the reader returns a missing_dependency error:
+pdfplumber>=0.11,<1

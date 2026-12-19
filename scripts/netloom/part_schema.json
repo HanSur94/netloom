@@ -1,0 +1,84 @@
+{
+  "$comment": "Part data: what a datasheet says about one part. part_data.py checks against this file. dims.override: use these dimensions even when the package name is in the table. pins[].page and dims.sources.<dimension>: where the datasheet shows it (1-based PDF page; standard_table true instead of a page for a value taken from the package table). The generator ignores both. spice.vf_points: 3 to 8 forward-voltage points of a diode (if_a amperes, vf_v volts, page of the datasheet, from_curve true when read off a graph instead of a table); optional.",
+  "type": "object",
+  "required": ["part", "pins"],
+  "properties": {
+    "part": {"type": "string", "minLength": 1, "maxLength": 80},
+    "description": {"type": "string", "maxLength": 300},
+    "manufacturer": {"type": "string", "maxLength": 80},
+    "datasheet": {"type": "string", "maxLength": 300},
+    "package": {"type": "string", "maxLength": 60},
+    "pins": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "required": ["number", "name", "type"],
+        "properties": {
+          "number": {"type": "integer", "minimum": 1},
+          "page": {"type": "integer", "minimum": 1},
+          "guess": {"type": "boolean"},
+          "name": {"type": "string", "minLength": 1, "maxLength": 40},
+          "type": {"enum": ["input", "output", "bidirectional", "tri_state", "passive", "free",
+                            "unspecified", "power_in", "power_out", "open_collector",
+                            "open_emitter", "no_connect"]}
+        }
+      }
+    },
+    "spice": {
+      "type": "object",
+      "properties": {
+        "vf_points": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "required": ["if_a", "vf_v", "page", "from_curve"],
+            "properties": {
+              "if_a": {"type": "number", "exclusiveMinimum": 0},
+              "vf_v": {"type": "number", "exclusiveMinimum": 0},
+              "page": {"type": "integer", "minimum": 1},
+              "from_curve": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    },
+    "dims": {
+      "type": "object",
+      "properties": {
+        "layout": {"enum": ["single", "dual", "quad", "sot"]},
+        "pad_count": {"type": "integer", "minimum": 1},
+        "pitch_mm": {"type": "number", "exclusiveMinimum": 0},
+        "pad_size_mm": {"type": "array", "minItems": 2, "maxItems": 2,
+                        "items": {"type": "number", "exclusiveMinimum": 0}},
+        "body_size_mm": {"type": "array", "minItems": 2, "maxItems": 2,
+                         "items": {"type": "number", "exclusiveMinimum": 0}},
+        "row_span_mm": {"type": "number", "exclusiveMinimum": 0},
+        "exposed_pad_mm": {"type": "array", "minItems": 2, "maxItems": 2,
+                           "items": {"type": "number", "exclusiveMinimum": 0}},
+        "sides": {"type": "array", "minItems": 2, "maxItems": 2,
+                  "items": {"type": "integer", "minimum": 0, "maximum": 3}},
+        "tab_pad_mm": {"type": "array", "minItems": 2, "maxItems": 2,
+                       "items": {"type": "number", "exclusiveMinimum": 0}},
+        "smd": {"type": "boolean"},
+        "override": {"type": "boolean"},
+        "sources": {
+          "type": "object",
+          "properties": {
+            "layout": {"type": "object", "properties": {"page": {"type": "integer", "minimum": 1}, "standard_table": {"type": "boolean"}}},
+            "pad_count": {"type": "object", "properties": {"page": {"type": "integer", "minimum": 1}, "standard_table": {"type": "boolean"}}},
+            "pitch_mm": {"type": "object", "properties": {"page": {"type": "integer", "minimum": 1}, "standard_table": {"type": "boolean"}}},
+            "pad_size_mm": {"type": "object", "properties": {"page": {"type": "integer", "minimum": 1}, "standard_table": {"type": "boolean"}}},
+            "body_size_mm": {"type": "object", "properties": {"page": {"type": "integer", "minimum": 1}, "standard_table": {"type": "boolean"}}},
+            "row_span_mm": {"type": "object", "properties": {"page": {"type": "integer", "minimum": 1}, "standard_table": {"type": "boolean"}}},
+            "exposed_pad_mm": {"type": "object", "properties": {"page": {"type": "integer", "minimum": 1}, "standard_table": {"type": "boolean"}}},
+            "smd": {"type": "object", "properties": {"page": {"type": "integer", "minimum": 1}, "standard_table": {"type": "boolean"}}}
+          }
+        }
+      }
+    }
+  }
+}

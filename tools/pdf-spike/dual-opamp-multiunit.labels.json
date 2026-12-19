@@ -1,0 +1,53 @@
+{
+  "pdf": "dual-opamp-multiunit.pdf",
+  "wire_count": 4,
+  "symbols": [
+    {
+      "id": "U1",
+      "reference": "U1",
+      "printed_references": [
+        "U1A",
+        "U1B"
+      ],
+      "library_part": "Amplifier_Operational:LM358",
+      "value": "LM358",
+      "units_drawn": 2
+    },
+    {
+      "id": "R1",
+      "reference": "R1",
+      "printed_references": [
+        "R1"
+      ],
+      "library_part": "Device:R",
+      "value": "1k",
+      "units_drawn": 1
+    },
+    {
+      "id": "R2",
+      "reference": "R2",
+      "printed_references": [
+        "R2"
+      ],
+      "library_part": "Device:R",
+      "value": "2.2k",
+      "units_drawn": 1
+    },
+    {
+      "id": "+5V#1",
+      "reference": null,
+      "printed_references": [],
+      "library_part": "power:+5V",
+      "value": "+5V",
+      "units_drawn": 1
+    },
+    {
+      "id": "GND#1",
+      "reference": null,
+      "printed_references": [],
+      "library_part": "power:GND",
+      "value": "GND",
+      "units_drawn": 1
+    }
+  ]
+}

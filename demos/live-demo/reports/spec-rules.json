@@ -1,0 +1,13 @@
+{
+ "netclass": "Default",
+ "track_width_mm": 0.2,
+ "clearance_mm": 0.2,
+ "via_mm": [
+  0.6,
+  0.3
+ ],
+ "min_track_width_mm": 0.2,
+ "min_copper_edge_clearance_mm": 0.5,
+ "min_hole_clearance_mm": 0.25,
+ "min_hole_to_hole_mm": 0.25
+}

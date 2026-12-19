@@ -1,0 +1,8 @@
+{
+  "_comment": "Recorded operating point of ldo/: 5 V in, 3.3 V out, 0.3 A load. 'parts' maps a reference to a regulator (vin, vout, iout, iq) or to per-pin voltage (V) and current (A, positive into the part).",
+  "op": {"v(vin)": 5.0, "v(3v3)": 3.3, "v(gnd)": 0.0, "i(r1)": 0.3},
+  "parts": {
+    "U1": {"regulator": {"vin": 5.0, "vout": 3.3, "iout": 0.3, "iq": 0.001}},
+    "R1": {"pins": {"1": {"v": 3.3, "i": 0.3}, "2": {"v": 0.0, "i": -0.3}}}
+  }
+}

@@ -1,0 +1,47 @@
+__pycache__/
+*.pyc
+*.kicad_prl
+/.worktrees
+
+# scratch + tool backups never belong in git
+.scratch-autoroute/
+*.bak-*
+
+# phase-4 runtime junk
+.gjc/
+.netloom-inbox/
+*.lck
+demos/live-demo/.netloom/
+demos/live-demo/sim/derived/
+.scratch-play/
+.venv-deepagents/
+samples/**/.netloom*
+samples/**/*.bak
+
+# agent-generated artifacts (render/netlist/fab outputs)
+renders/
+netlists/
+fab/
+
+# per-project write lock (execute_tool flock)
+.netloom.lock
+
+bom/
+
+# Scratch project with its own git repo, not part of netloom
+demos/sandbox-newproj/
+
+# test-runner caches
+node_modules/
+# per-project caches the viewer fills (datasheets, chat attachments)
+.netloom/datasheets/
+.netloom/attachments/
+**/.netloom/sim-results/
+
+# Playwright run artifacts
+test-results/
+
+# The container setup: the projects folder
+docker/projects/
+skidl_REPL.*
+site/.preview/

@@ -1,0 +1,99 @@
+(session "rc_led"
+  (base_design "rc_led")
+  (placement
+    (resolution um 10)
+    (component "C_0805_2012Metric"
+      (place C1 1130000 -1035000 front 0)
+    )
+    (component "LED_0805_2012Metric"
+      (place D1 1110000 -1130000 front 0)
+    )
+    (component "PinHeader_1x02_P2.54mm_Vertical"
+      (place J1 1050000 -1060000 front 0)
+    )
+    (component "R_0805_2012Metric"
+      (place R1 1109625 -1080000 front 0)
+    )
+  )
+  (was_is
+  )
+  (routes 
+    (resolution um 10)
+    (parser
+      (host_cad "KiCad's Pcbnew")
+      (host_version "10.0.7")
+    )
+    (library_out 
+      (padstack "Via[0-1]_600:300_um"
+        (shape
+          (circle F.Cu 6000 0 0)
+        )
+        (shape
+          (circle B.Cu 6000 0 0)
+        )
+        (attach off)
+      )
+    )
+    (network_out 
+      (net +3V3
+        (wire
+          (path F.Cu 2000
+            1100500 -1060000
+            1100500 -1080000
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            1120500 -1035000
+            1100500 -1055000
+            1100500 -1060000
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            1061517 -1060000
+            1100500 -1060000
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            1050000 -1060000
+            1061517 -1060000
+          )
+        )
+      )
+      (net GND
+        (wire
+          (path F.Cu 2000
+            1083167 -1112542
+            1100625 -1130000
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            1050000 -1085400
+            1056025 -1085400
+            1083167 -1112542
+          )
+        )
+        (wire
+          (path F.Cu 2000
+            1139500 -1035000
+            1109625 -1064875
+            1109625 -1086084
+            1083167 -1112542
+          )
+        )
+      )
+      (net "LED_A"
+        (wire
+          (path F.Cu 2000
+            1119375 -1130000
+            1118750 -1129375
+            1118750 -1080000
+          )
+        )
+      )
+    )
+  )
+)

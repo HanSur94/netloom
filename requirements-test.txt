@@ -1,0 +1,24 @@
+# Everything `pytest -q` imports, for a fresh Python 3.12 environment (CI's `python` job):
+#
+#   pip install -r requirements-test.txt
+#   pytest -q
+#
+# Tests that need kicad-cli, ngspice, KiCad libraries, KiCad's pcbnew python or the
+# DeepAgents/langchain stack (requirements-deepagents.txt, isolated venv) are skipped
+# with a reason when those are missing; they are not installable from here.
+pytest>=8
+# parallel runs (`pytest -n 8`); tests/conftest.py shares one temp run folder, removed by the controller
+pytest-xdist>=3
+# MCP server tests (tests/test_mcp_server.py, test_board_run.py); same pin as requirements-mcp.txt
+fastmcp>=3.2,<4
+# DXF outline import (tests/test_dxf_outline*.py); same pin as requirements-dxf.txt
+ezdxf>=1.0,<2
+# PDF text for doc.search / doc.read; same pin as requirements-mcp.txt
+pypdf>=4
+# kicad_file_summary (write-back validation hooks)
+kiutils>=1.4
+# share links (QR code) and TLS roots for outgoing requests
+segno>=1.6
+certifi
+# tailnet TLS share tests (tests/test_share.py builds a throwaway certificate); must not be skipped
+cryptography>=42

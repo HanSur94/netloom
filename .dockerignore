@@ -1,0 +1,12 @@
+.git
+.claude
+.github
+**/node_modules
+web/dist
+web/e2e-results
+web/test-results
+**/__pycache__
+**/.pytest_cache
+docker/projects
+*.bak-*
+skidl_REPL.*

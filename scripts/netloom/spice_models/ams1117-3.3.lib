@@ -1,0 +1,10 @@
+* AMS1117-3.3 fixed 3.3 V low-dropout linear regulator, about 1.1 V dropout.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Subcircuit pins: vin vout gnd (X<name> vin vout gnd AMS1117_3V3)
+.subckt AMS1117_3V3 vin vout gnd
+* smooth min(3.3, vin - 1.1), then smooth max(., 0)
+Bm m gnd V = 0.5*((3.3 + v(vin,gnd) - 1.1) - sqrt((3.3 - v(vin,gnd) + 1.1)*(3.3 - v(vin,gnd) + 1.1) + 1e-4))
+Bo int gnd V = 0.5*(v(m,gnd) + sqrt(v(m,gnd)*v(m,gnd) + 1e-4))
+Ro int vout 50m
+Rq vin gnd 100k
+.ends AMS1117_3V3

@@ -1,0 +1,10 @@
+* LM358 single-supply op-amp (one channel), gain 10k; output swings from about vee+20 mV to vcc-1.5 V.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Subcircuit pins: in+ in- vcc vee out (X<name> inp inn vcc vee out LM358)
+.subckt LM358 inp inn vcc vee out
+Rin inp inn 2Meg
+Gg 0 n inp inn 10k
+Rg n 0 1
+Bo int vee V = 20m + (v(vcc,vee) - 1.52) * (0.5 + 0.5*tanh(2*v(n)/(v(vcc,vee) - 1.52)))
+Ro int out 100
+.ends LM358

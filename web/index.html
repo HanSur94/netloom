@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Netloom</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+  </head>
+  <body>
+    <header class="topbar">
+      <button id="nav-btn" class="ibtn" type="button" title="Project pane: schematics, boards, simulations and other projects" aria-label="Project pane"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14"></path></svg></button>
+      <button id="brand" class="brand" type="button" title="Home: your projects, and where a new project starts" aria-label="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5"></path></svg><span>Netloom</span></button>
+      <span class="crumb-rule" aria-hidden="true"></span>
+      <span class="project" id="project">—</span>
+      <a id="project-origin" class="origin" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9M12 12v3"></path></svg><span class="origin-pre">Cloned from</span><span class="origin-board mono"></span><svg class="ico origin-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14L21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
+      <svg class="ico crumb-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      <select id="file" class="mono" title="Design file"></select>
+      <button id="menu-btn" class="btn ghost" type="button" title="All commands with their shortcuts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><span>Menu</span></button>
+      <div class="spacer"></div>
+      <form id="find" class="find" autocomplete="off">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4"></path></svg>
+        <input id="find-input" placeholder="Find a part, net or command…" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="find-results" />
+        <kbd class="kbd" aria-hidden="true">/</kbd>
+        <div id="find-results" class="find-results" role="listbox" hidden></div>
+      </form>
+      <div class="spacer"></div>
+      <div id="agent-strip" class="agent-strip" role="status" aria-live="polite" hidden title="The in-app agent is working"><i></i><span class="mono"></span></div>
+      <span id="live" class="chip mono"><span class="dot"></span><span>connecting</span></span>
+      <div id="share-strip" class="share-strip" hidden></div>
+      <button id="share-btn" class="btn" type="button" title="Share this session on your local network: PIN, link or QR code; guests can view, comment or edit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6a2 2 0 1 0 4 0a2 2 0 0 0-4 0zM4 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0zM16 18a2 2 0 1 0 4 0a2 2 0 0 0-4 0zM7.8 11.1l8.4-4.2M7.8 12.9l8.4 4.2"></path></svg><span>Share</span></button>
+      <button id="theme" class="ibtn theme-btn" type="button" title="Theme: auto / light / dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9a7 7 0 0 1-9-9z"></path></svg><span class="theme-mode">Auto</span></button>
+      <button id="settings-btn" class="ibtn" type="button" title="Settings: agent, model, API key" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"></path></svg></button>
+    </header>
+
+    <div id="boardrepo-preview" class="preview-banner" role="status" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7s10 7 10 7s-3.5 7-10 7s-10-7-10-7zM12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"></path></svg>
+      <span class="pb-main"></span>
+      <span class="pb-note">Read-only. Nothing is saved until you clone it.</span>
+      <span class="spacer"></span>
+      <button type="button" class="btn primary" data-pb="clone">Clone to edit</button>
+      <button type="button" class="btn" data-pb="close">Close</button>
+    </div>
+
+    <div class="app-body">
+    <nav class="views" id="views" aria-label="Views">
+        <button type="button" data-view="sch" title="Schematic (1)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l1.5-4 3 8 3-8 1.5 4h5"></path></svg><span>Schematic</span></button>
+        <button type="button" data-view="pcb" title="PCB (2)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9.5h3.5v5H16M7.5 14.5h.01M16 9.5h.01"></path></svg><span>PCB</span></button>
+        <button type="button" data-view="3d" title="3D (3)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg><span>3D</span></button>
+        <button type="button" data-view="asm" title="Assembly: several boards in 3D, joined by cables"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14l6-3 6 3-6 3zM9 8l6-3 6 3-6 3zM15 14v3M9 11v3"></path></svg><span>Assembly</span></button>
+        <button type="button" data-view="sim" title="Simulation (4)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg><span>Simulation</span></button>
+        <button type="button" data-view="lib" title="Library: part generator, symbol and footprint editor (5)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M9.5 4v16M14 5.5l4.5 14"></path></svg><span>Library</span></button>
+        <button type="button" data-view="diagram" title="Mermaid diagrams saved in docs/diagrams/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v5H4zM13 15h7v5h-7zM7.5 9v6a2.5 2.5 0 0 0 2.5 2.5h3"></path></svg><span>Diagrams</span></button>
+    </nav>
+    <aside id="nav" class="nav"></aside>
+    <div id="nav-resize" class="pane-resize" title="Drag to resize the left pane (double-click resets)"></div>
+    <main id="stage">
+      <section class="ws" data-ws="sch" hidden>
+        <div class="canvas-box"><canvas></canvas></div>
+        <div class="toolbar">
+          <button data-tool="select" class="sel" title="Select / move (Esc)">Select</button>
+          <button data-tool="wire" title="Draw wire (W)">Wire</button>
+          <button data-tool="label" title="Local net label (L)">Label</button>
+          <button data-tool="parts" title="Add part (A)">Part</button>
+          <span class="sep"></span>
+          <button data-tool="global" title="Global label (G)">Global</button>
+          <button data-tool="hier" title="Hierarchical label (H)">Hier</button>
+          <button data-tool="no-connect" title="No-connect flag (Q)">NC</button>
+          <button data-tool="text" title="Place text (T; Shift+T = text box)">Text</button>
+          <button data-tool="bus" title="Draw bus (B)">Bus</button>
+          <button data-tool="bus_entry" title="Place bus entry (E; R rotates)">Entry</button>
+          <button data-act="image" title="Place a PNG image (I)">Image</button>
+          <input data-image-file type="file" accept="image/png" hidden />
+          <select data-draw title="Drawing tools" aria-label="Drawing tools">
+            <option value="">Draw</option><option value="polyline">Line</option><option value="rectangle">Rectangle</option><option value="circle">Circle</option><option value="arc">Arc</option><option value="text_box">Text box</option>
+          </select>
+          <select data-power title="Place a power or ground port (P = GND)" aria-label="Place power port">
+            <option value="">Power</option><option value="GND">GND</option><option value="+5V">+5V</option><option value="+3V3">+3V3</option><option value="VCC">VCC</option>
+          </select>
+          <span class="sep"></span>
+          <button data-act="undo" title="Undo (⌘Z)">↶</button>
+          <button data-act="redo" title="Redo (⇧⌘Z)">↷</button>
+          <span class="sep tb-break"></span>
+          <button data-act="annotate" title="Annotate unnumbered parts; Shift-click re-annotates all">Annotate</button>
+          <button data-act="review" title="Design review part by part: findings with Fix, Discuss and Dismiss. Changes nothing by itself">Review</button>
+          <button data-act="update-pcb" title="Update PCB from schematic (F8)">Update PCB</button>
+          <span class="sep"></span>
+          <button data-act="connect" title="Auto-connect the selected parts: pins with matching names (VCC, GND, SDA, SCL, TX↔RX) get a wire, a label or a power symbol. You review the list first">Connect</button>
+          <button data-act="cleanup" title="Cleanup: list dangling wires, labels used once, stray no-connects and unconnected power symbols, and join collinear wires. You review the list first">Cleanup</button>
+          <button data-act="section" title="Group the selected parts in a named box (Power, MCU, Connectors). Moving the box moves its parts">Section</button>
+          <button data-act="comments" title="Comments: threads anchored to the selected items, stored in the schematic file">Comments</button>
+          <button data-act="erc" class="primary" title="Electrical rule check (kicad-cli)">Run ERC</button>
+        </div>
+        <aside class="tick-panel" hidden></aside>
+        <aside class="comments" hidden></aside>
+        <div class="dock-col"><aside class="inspector" hidden></aside></div>
+      </section>
+
+      <section class="ws" data-ws="pcb" hidden>
+        <div class="canvas-box"><canvas></canvas></div>
+        <div class="toolbar">
+          <button data-tool="select" class="sel" title="Select / move (Esc)">Select</button>
+          <button data-tool="route" title="Route track (X)">Route</button>
+          <button data-act="pair" aria-pressed="false" title="Differential pair routing (P while routing): route both nets of a confirmed pair side by side">Pair</button>
+          <button data-tool="via" title="Place via (V)">Via</button>
+          <span class="sep"></span>
+          <button data-shape="line" title="Draw line (G)">Line</button>
+          <button data-shape="rect" title="Draw rectangle (B)">Rect</button>
+          <button data-shape="circle" title="Draw circle (O)">Circle</button>
+          <button data-shape="arc" title="Draw arc — 3 clicks (A)">Arc</button>
+          <button data-shape="poly" title="Draw polygon — Enter ends (P)">Poly</button>
+          <button data-shape="text" title="Place board text (T)">Text</button>
+          <span class="sep"></span>
+          <button data-shape="zone" title="Draw copper zone — Enter ends (Z; select a net first)">Zone</button>
+          <button data-shape="keepout" title="Draw keep-out — Enter ends (K)">Keep-out</button>
+          <span class="sep"></span>
+          <button data-tool="measure" title="Measure (M): drag a ruler; it snaps to pads, vias, track ends and the board outline. Shift measures freely">Measure</button>
+          <select data-origin title="Grid origin (view only) and drill / place origin (saved in the board, used by the fab outputs)" aria-label="Origins">
+            <option value="">Origin</option><option value="grid">Set grid origin…</option><option value="grid-reset">Reset grid origin</option><option value="aux">Set drill / place origin…</option><option value="aux-reset">Reset drill / place origin</option>
+          </select>
+          <span class="sep"></span>
+          <label class="tbnum mono" title="Track width in mm — empty follows the net class">W<input id="pcb-width" type="number" step="0.05" min="0.05" max="10" placeholder="auto" spellcheck="false"></label>
+          <label class="tbnum mono" title="Via diameter in mm — empty follows the net class">Ø<input id="pcb-via" type="number" step="0.05" min="0.1" max="10" placeholder="auto" spellcheck="false"></label>
+          <label class="tbnum mono" title="Via drill in mm — empty follows the net class">⌀<input id="pcb-via-drill" type="number" step="0.05" min="0.05" max="10" placeholder="auto" spellcheck="false"></label>
+          <span class="sep"></span>
+          <button data-act="undo" title="Undo (⌘Z)">↶</button>
+          <button data-act="redo" title="Redo (⇧⌘Z)">↷</button>
+          <span class="sep tb-break"></span>
+          <button data-act="autoroute" title="Autorouter panel: preset, layers, live progress (Freerouting)">Autoroute</button>
+          <button data-act="refill" title="Refill all zones (kicad-cli) — no undo across it">Refill</button>
+          <button data-act="board-setup" title="Board setup: design rules, net classes, layers and stackup">Setup</button>
+          <button data-act="outline" title="Board outline: preset shape or DXF import">Outline</button>
+          <span class="tbpair"><button data-act="autoplace" title="Autoplace: move the parts outside the outline into it, next to what they connect to (one undo step)">Autoplace</button><button data-act="autoplace-opts" title="Autoplace options" aria-label="Autoplace options" aria-haspopup="dialog">▾</button></span>
+          <button data-act="mounting-holes" title="Mounting holes: one in each corner, as one undo step" aria-haspopup="dialog">Holes</button>
+          <button data-act="update-pcb" title="Update PCB from schematic (F8)">Update PCB</button>
+          <button data-act="stitch" title="Stitch vias: tie the net's pours together with vias, DRC-checked" aria-haspopup="dialog">Stitch vias</button>
+          <button data-act="thermal" title="Thermal estimate: Tj = Ta + P × θJA per part (screening)" aria-haspopup="dialog">Thermal estimate</button>
+          <button data-act="return-path" title="Return-path check: fast nets running over a gap in their reference plane">Return path</button>
+          <button data-act="drc" class="primary" title="Design rule check (kicad-cli), including schematic parity">Run DRC</button>
+        </div>
+        <aside class="autoplace-pop" hidden></aside>
+        <aside class="holes-pop" hidden></aside>
+        <aside class="route-panel" hidden></aside>
+        <div class="dock-col"><aside class="inspector" hidden></aside><div class="layers"></div></div>
+      </section>
+
+      <section class="ws" data-ws="3d" hidden>
+        <div class="view3d"></div>
+        <aside class="missing3d" hidden></aside>
+        <aside class="export3d" aria-live="polite" hidden></aside>
+        <aside class="model3d tick-panel" hidden></aside>
+        <div class="toolbar">
+          <button data-act="fit" title="Fit (F)">Fit</button>
+          <button data-act="top" title="Top view (T)">Top</button>
+          <button data-act="bottom" title="Bottom view (B)">Bottom</button>
+          <button data-act="highlight-copper" aria-pressed="false" title="Highlight copper: all tracks in one strong colour over a muted board (routing check)">Highlight copper</button>
+          <button data-act="reload" title="Re-export from the board file">Reload</button>
+          <button data-act="model" title="3D model of a part: offset, rotation and scale with live preview, and auto-align">Model…</button>
+          <span class="sep"></span>
+          <button data-export="step" title="Export the board as a STEP file (kicad-cli)">Export STEP</button>
+          <button data-export="vrml" title="Export the board as a VRML file (kicad-cli)">Export VRML</button>
+        </div>
+      </section>
+
+      <section class="ws asm" data-ws="asm" hidden></section>
+
+      <section class="ws lib" data-ws="lib" hidden>
+        <div class="lib-head" role="tablist" aria-label="Library tools">
+          <button type="button" role="tab" data-mode="gen">Part generator</button>
+          <button type="button" role="tab" data-mode="sym">Symbol editor</button>
+          <button type="button" role="tab" data-mode="fp">Footprint editor</button>
+          <span class="hint">Project library: local-parts/ (KiCad library “parts”)</span>
+        </div>
+        <div class="lib-body">
+          <div class="lib-pane pg" data-pane="gen"></div>
+          <div class="lib-pane le" data-pane="sym" hidden></div>
+          <div class="lib-pane le" data-pane="fp" hidden></div>
+        </div>
+      </section>
+
+      <section class="ws dg" data-ws="diagram" hidden>
+        <div class="dg-head">
+          <select class="dg-file mono" title="Saved diagram (docs/diagrams/*.mmd)" aria-label="Diagram file"></select>
+          <button type="button" class="btn dg-save" title="Write the source back into this file">Save</button>
+          <span class="dg-empty hint" hidden>No diagrams yet — open one from a chat answer with “Als Tab öffnen”.</span>
+        </div>
+        <div class="dg-body">
+          <textarea class="dg-src mono" spellcheck="false" aria-label="Mermaid source"></textarea>
+          <div class="dg-split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize source and preview" title="Drag to resize; double-click to reset" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+          <div class="dg-preview" aria-label="Preview" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="ws sim" data-ws="sim" hidden>
+        <div class="sim-head">
+          <select class="sim-file mono" title="Circuit (.kicad_sch) or SPICE deck"></select>
+          <button class="btn sim-new" title="New simulation circuit (sim/&lt;name&gt;.kicad_sch)">New</button>
+          <div class="seg circuit-only">
+            <button data-tool="select" class="sel" title="Select / move (Esc)">Select</button>
+            <button data-tool="wire" title="Wire (W)">Wire</button>
+            <button data-tool="label" title="Name a net (L)">Label</button>
+            <button data-tool="probe" title="Probe: click a wire for its voltage, a part for its current (P)">Probe</button>
+          </div>
+          <div class="seg circuit-only">
+            <button data-act="undo" title="Undo (⌘Z)">↶</button>
+            <button data-act="redo" title="Redo (⇧⌘Z)">↷</button>
+          </div>
+          <button class="btn deck-save deck-only" title="Save deck (⌘S)">Save</button>
+          <span class="spacer"></span>
+          <div class="seg">
+            <button data-an="tran" title="Transient: signals over time">Transient</button>
+            <button data-an="ac" title="AC: small-signal frequency response">AC</button>
+            <button data-an="dc" title="DC sweep of a source">DC sweep</button>
+            <button data-an="op" title="Operating point: DC voltages and currents">OP</button>
+            <button data-an="deck" title="Use the .tran/.ac/.dc/.op written in the circuit or deck">File</button>
+          </div>
+          <div class="params" data-params="tran" hidden>
+            <label>step <input name="step" value="10u" /></label><label>stop <input name="stop" value="5m" /></label><label>start <input name="start" value="0" /></label>
+          </div>
+          <div class="params" data-params="ac" hidden>
+            <label>from <input name="fstart" value="10" /></label><label>to <input name="fstop" value="10Meg" /></label><label>pts/dec <input name="ppd" value="40" /></label>
+          </div>
+          <div class="params" data-params="dc" hidden>
+            <label>source <select name="source"></select></label><label>from <input name="start" value="0" /></label><label>to <input name="stop" value="5" /></label><label>step <input name="step" value="0.05" /></label>
+          </div>
+          <div class="params" data-params="op" hidden><span class="sub">values land on the circuit</span></div>
+          <div class="params" data-params="deck" hidden><span class="sub">directives from the file</span></div>
+          <label class="sub circuit-only" title="Re-run after every edit"><input type="checkbox" class="auto-run" checked /> live</label>
+          <button class="btn primary run" title="Run (⌘⏎), press . to repeat the last analysis">Run ▶</button>
+        </div>
+        <div class="sim-stage">
+          <canvas class="sim-canvas"></canvas>
+          <div class="sim-palette circuit-only"></div>
+          <div class="sim-empty" hidden>
+            <div>
+              <h2>Simulate a circuit</h2>
+              <p class="sub">Draw it from the palette, probe wires and parts, run ngspice.<br />Circuits are KiCad schematics under <span class="mono">sim/</span>.</p>
+              <button class="btn primary sim-example">Open an RC low-pass example</button>
+            </div>
+          </div>
+          <div class="sim-deck" hidden>
+            <div class="sub deck-meta"></div>
+            <div class="editor-wrap"><pre class="gutter mono"></pre><textarea class="deck-text mono" spellcheck="false" placeholder="* SPICE deck&#10;V1 in 0 AC 1&#10;R1 in out 1k&#10;C1 out 0 100n&#10;.end"></textarea></div>
+          </div>
+        </div>
+        <div class="dock-col"><aside class="inspector sim-insp" hidden></aside></div>
+        <div class="sim-split" title="Drag to resize"></div>
+        <div class="sim-dock">
+          <div class="plot"><canvas></canvas><div class="readout mono"></div></div>
+          <div class="sim-side">
+            <div class="seg side-tabs">
+              <button data-side="traces" class="sel">Traces</button>
+              <button data-side="results">Results</button>
+              <button data-side="netlist">Netlist</button>
+              <button data-side="firmware">Firmware</button>
+            </div>
+            <div class="side-pane" data-pane="traces">
+              <div class="traces"></div>
+              <label class="sub"><input type="checkbox" class="show-phase" checked /> AC phase</label>
+            </div>
+            <div class="side-pane results" data-pane="results" hidden></div>
+            <div class="side-pane" data-pane="netlist" hidden><pre class="netlist mono"></pre></div>
+            <div class="side-pane fw" data-pane="firmware" hidden>
+              <div class="fw-unavail sub" hidden></div>
+              <div class="fw-body">
+                <label class="fw-row">ELF file <input class="mono" name="elf" placeholder="firmware/build/app.elf" /></label>
+                <label class="fw-row">Chip <select name="chip"></select></label>
+                <label class="fw-row">Microcontroller <input class="mono" name="reference" placeholder="U1" title="Schematic reference of the microcontroller" /></label>
+                <label class="fw-row">Coupling step (µs) <input name="couplingStepUs" inputmode="decimal" value="10" title="1 µs to 1 ms" /></label>
+                <div class="sub">Allowed range: 1 µs to 1 ms (1–1000 µs). Pin changes reach the circuit once per coupling step.</div>
+                <label class="fw-row">Run length (ms) <input name="runLengthMs" inputmode="decimal" /></label>
+                <h3>Pin map</h3>
+                <div class="fw-pins"></div>
+                <div class="fw-actions">
+                  <button class="btn" data-fw="add-drives" title="A pad of the chip drives a circuit net">+ Pin drives net</button>
+                  <button class="btn" data-fw="add-reads" title="A circuit net is read by an ADC channel">+ Pin reads net</button>
+                </div>
+                <div class="fw-msg err" role="alert" hidden></div>
+                <div class="fw-actions">
+                  <button class="btn" data-fw="save">Save</button>
+                  <button class="btn primary" data-fw="run" title="Save, then run the setup on the open circuit">Run ▶</button>
+                  <button class="btn" data-fw="repeat" title="Run the saved setup again">Repeat ↻</button>
+                </div>
+                <div class="fw-result" hidden></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="dock-tabs" id="dock-tabs" role="group" aria-label="Side panel">
+        <button id="dock-props" type="button" title="Properties of the selection; click again to fold the panel away"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7M15 6h5M4 12h3M11 12h9M4 18h10M18 18h2M13 4v4M9 10v4M16 16v4"></path></svg><span>Properties</span></button>
+        <button id="parts-btn" type="button" title="Search and add parts (A)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path></svg><span>Parts</span></button>
+        <button id="chat-btn" type="button" title="Agent chat (C)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4l1.9 5.1L18 11l-5.1 1.9L11 18l-1.9-5.1L4 11l5.1-1.9zM19 15v4M17 17h4"></path></svg><span>Agent</span><span id="chat-badge" class="badge-dot" hidden></span></button>
+      </div>
+      <div id="preview-bar" class="preview-bar" role="status" hidden></div>
+      <aside id="parts" class="drawer" hidden></aside>
+      <aside id="chat" class="drawer chat-panel" hidden></aside>
+      <div id="zoomctl" class="zoomctl mono" role="group" aria-label="Zoom" hidden>
+        <button id="zoom-out" class="ibtn sm" type="button" title="Zoom out" aria-label="Zoom out"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+        <span id="st-zoom" title="Zoom">—</span>
+        <button id="zoom-in" class="ibtn sm" type="button" title="Zoom in" aria-label="Zoom in"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
+        <span class="zc-rule" aria-hidden="true"></span>
+        <button id="fit" class="ibtn sm" type="button" title="Fit (F)" aria-label="Fit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"></path></svg></button>
+      </div>
+      <section id="bottom" class="bottom" aria-label="Checks, log and agent activity" hidden>
+        <div class="bt-resize" title="Drag to resize"></div>
+        <div class="bt-head">
+          <div class="bt-tabs" role="tablist" aria-label="Bottom panel">
+            <button type="button" role="tab" data-bottom="checks" aria-controls="bt-checks">Checks<span class="bt-count" hidden></span></button>
+            <button type="button" role="tab" data-bottom="log" aria-controls="log">Log<span class="bt-count" hidden></span></button>
+            <button type="button" role="tab" data-bottom="activity" aria-controls="activity">Agent activity<span class="bt-count" hidden></span></button>
+          </div>
+          <span class="spacer"></span>
+          <span class="bt-summary sub mono" aria-live="off"></span>
+          <button class="ibtn sm" type="button" data-bottom-close title="Hide the panel" aria-label="Hide the panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        </div>
+        <div id="bt-checks" class="bt-pane" data-pane="checks" role="tabpanel">
+          <div class="bt-group" data-for="sch">
+            <aside class="checks" data-for="sch" hidden></aside>
+            <aside class="review" hidden></aside>
+          </div>
+          <div class="bt-group" data-for="pcb">
+            <aside class="checks" data-for="pcb" hidden></aside>
+          </div>
+          <div class="bt-empty sub"></div>
+        </div>
+        <section id="log" class="bt-pane log" data-pane="log" role="tabpanel" aria-label="Log" hidden></section>
+        <div class="bt-pane" data-pane="activity" role="tabpanel" hidden>
+          <div class="bt-empty sub">Nothing yet. Edits by the agent and by other people are listed here, newest first.</div>
+          <div id="activity" class="activity"></div>
+        </div>
+      </section>
+      <div id="dock-resize" class="pane-resize" title="Drag to resize the side panel (double-click resets)" hidden></div>
+      <section id="datasheet" class="datasheet" aria-label="Datasheet" hidden></section>
+      <section id="fileviewer" class="fileviewer" aria-label="File viewer" hidden></section>
+      <div id="ask" class="ask" hidden><input class="mono" /></div>
+      <div id="empty" class="empty mono" hidden></div>
+      <div id="welcome" class="welcome" hidden></div>
+      <div id="boardrepo" class="boardrepo" hidden></div>
+      <div id="build-banner" class="build-banner" role="alert" hidden></div>
+      <div id="toast" class="toast mono" hidden></div>
+      <div id="menu" class="menu-pop" role="menu" aria-label="Commands" hidden></div>
+    </main>
+    </div>
+
+    <footer class="status mono">
+      <span id="st-cursor">x — y —</span>
+      <span id="st-info">—</span>
+      <span class="spacer"></span>
+      <span id="st-hint" class="hint"></span>
+      <span id="st-rev"></span>
+      <span class="st-panel" role="group" aria-label="Bottom panel">
+        <button id="checks-btn" class="btn sm" type="button" data-bottom-open="checks" title="Results of ERC, DRC and the review" aria-expanded="false">Checks</button>
+        <button id="log-btn" class="btn sm" type="button" data-bottom-open="log" title="Messages of this session: notices, errors, agent edits" aria-expanded="false">Log</button>
+        <button id="activity-btn" class="btn sm" type="button" data-bottom-open="activity" title="What the agent and other people changed" aria-expanded="false">Activity</button>
+      </span>
+    </footer>
+    <div id="presence" aria-hidden="true"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "schema": "design_example/1",
+  "ok": true,
+  "source": "https://example.com/lm317-adjustable-regulator.pdf",
+  "untrusted": true,
+  "kind": "pdf",
+  "data": {
+    "schema": "pdf_schematic/1",
+    "page": 0,
+    "parts": [
+      {"reference": "U1", "value": "LM317", "library_part": "Regulator_Linear:LM317_TO-220", "pin_count": 3, "confidence": "high"},
+      {"reference": "R1", "value": "240", "library_part": "Device:R", "pin_count": 2, "confidence": "high"},
+      {"reference": "R2", "value": "720", "library_part": "Device:R", "pin_count": 2, "confidence": "high"},
+      {"reference": "C1", "value": "0.1uF", "library_part": "Device:C", "pin_count": 2, "confidence": "high"},
+      {"reference": "C2", "value": "1uF", "library_part": "Device:C", "pin_count": 2, "confidence": "high"}
+    ],
+    "power_symbols": [
+      {"net": "GND", "library_part": "power:GND", "x": 0, "y": 0, "confidence": "high"},
+      {"net": "+12V", "library_part": "power:+12V", "x": 0, "y": 0, "confidence": "high"}
+    ],
+    "nets": [
+      {"name": "+12V", "connections": [{"reference": "U1", "pin": "3"}, {"reference": "C1", "pin": "1"}], "confidence": "high"},
+      {"name": "VOUT", "connections": [{"reference": "U1", "pin": "2"}, {"reference": "R1", "pin": "1"}, {"reference": "C2", "pin": "1"}], "confidence": "high"},
+      {"name": "ADJ", "connections": [{"reference": "U1", "pin": "1"}, {"reference": "R1", "pin": "2"}, {"reference": "R2", "pin": "1"}], "confidence": "high"},
+      {"name": "GND", "connections": [{"reference": "R2", "pin": "2"}, {"reference": "C1", "pin": "2"}, {"reference": "C2", "pin": "2"}], "confidence": "high"}
+    ],
+    "notes": [],
+    "unread": []
+  }
+}

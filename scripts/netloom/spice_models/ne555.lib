@@ -1,0 +1,23 @@
+* NE555 timer, behavioural model for ngspice (shipped with Netloom).
+* Not a transistor-level model: thresholds at 1/3 and 2/3 of the supply (or
+* what CTRL is driven to), trigger wins over threshold, RESET low forces the
+* output low. Output swings from 0.1 V to VCC - 1.5 V through 10 ohm; the
+* discharge pin is a 10 ohm switch to ground while the output is low.
+* Pins in package order:  1 GND  2 TRIG  3 OUT  4 RESET  5 CTRL  6 THRES  7 DISCH  8 VCC
+.subckt NE555 gnd trig out reset ctrl thres disch vcc
+Rdiv1 vcc ctrl 5k
+Rdiv2 ctrl half 5k
+Rdiv3 half gnd 5k
+Bset nset 0 V = u(V(half,gnd) - V(trig,gnd))
+Brst nrst 0 V = u(V(thres,gnd) - V(ctrl,gnd))
+Ben  nen  0 V = u(V(reset,gnd) - 0.7)
+* the latch: its state is the charge on Cq (1 = output high)
+Bq nqi 0 V = V(nen) * (V(nset) + (1 - V(nset)) * (1 - V(nrst)) * u(V(nq) - 0.5))
+Rq nqi nq 1k
+Cq nq 0 100p ic=1
+Bout nout gnd V = 0.1 + u(V(nq) - 0.5) * (V(vcc,gnd) - 1.6)
+Rout nout out 10
+Bnq nnq 0 V = 1 - u(V(nq) - 0.5)
+Sdis disch gnd nnq 0 NE555_SW
+.model NE555_SW SW(Vt=0.5 Vh=0.1 Ron=10 Roff=1G)
+.ends NE555

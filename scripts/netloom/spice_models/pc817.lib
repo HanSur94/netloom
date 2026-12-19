@@ -1,0 +1,9 @@
+* PC817 optocoupler (LED to phototransistor), current transfer ratio about 100 %.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Subcircuit pins: anode cathode collector emitter (X<name> a k c e PC817)
+.model DPC817_LED D(Is=1e-13 N=1.8 Rs=10 Cjo=30p)
+.subckt PC817 a k c e
+Dled a mid DPC817_LED
+Vs mid k DC 0
+Bc c e I = i(Vs) * tanh(v(c,e) / 0.2)
+.ends PC817

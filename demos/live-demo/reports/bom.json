@@ -1,0 +1,11 @@
+{
+ "csv_path": "~/netloom/demos/live-demo/fab/bom.csv",
+ "rows": 4,
+ "columns": [
+  "Reference",
+  "Value",
+  "Footprint",
+  "QUANTITY",
+  "DNP"
+ ]
+}

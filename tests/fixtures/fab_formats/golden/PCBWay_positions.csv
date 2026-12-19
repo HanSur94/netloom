@@ -1,0 +1,7 @@
+﻿pos_x,pos_y,rotation,side,designator,mpn,pack,footprint,value,mount_type
+10.5,-20.25,90,top,C1,CC0402KRX7R9BB104,C_0402_1005Metric,Capacitor_SMD:C_0402_1005Metric,100nF,smt
+12,-20.25,270,top,C2,CC0402KRX7R9BB104,C_0402_1005Metric,Capacitor_SMD:C_0402_1005Metric,100nF,smt
+15,-22,0,top,R1,,R_0402_1005Metric,Resistor_SMD:R_0402_1005Metric,10k,smt
+30,-30,180,top,U1,STM32G030F6P6,TSSOP-20_4.4x6.5mm_P0.65mm,Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm,STM32G030F6P6,smt
+40.125,-35,30,bottom,C3,GRM188R71C105KA12D,C_0603_1608Metric,Capacitor_SMD:C_0603_1608Metric,1uF,smt
+50,-10,0,top,J1,,PinHeader_1x02_P2.54mm_Vertical,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Conn_01x02,tht

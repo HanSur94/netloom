@@ -1,0 +1,4 @@
+* AO3400 N-channel logic-level MOSFET, Vth about 1.0 V, low on-resistance.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Nodes: drain gate source bulk (M<name> d g s b MAO3400)
+.model MAO3400 NMOS(Level=1 Vto=1.0 Kp=15 Lambda=0.01 Rd=5m Rs=5m Cbd=60p Cgso=300p Cgdo=100p)

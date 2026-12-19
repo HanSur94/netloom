@@ -1,0 +1,11 @@
+{
+ "deck": "led_pulse.cir",
+ "note": "single LED branch, 3.3V pulsed 4ms/10ms, R=1k, generic red LED",
+ "measures": {
+  "i_on": 0.00135465,
+  "i_peak": 0.00135465,
+  "vf_on": 1.94535,
+  "i_off": -2.9485e-18,
+  "i_avg_20ms": 0.0005479
+ }
+}

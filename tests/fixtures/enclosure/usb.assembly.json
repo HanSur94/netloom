@@ -1,0 +1,9 @@
+{
+  "schema": "netloom-assembly/1",
+  "name": "usb",
+  "boards": [
+    {"id": "main", "name": "USB board", "pcb": "usb.kicad_pcb",
+     "place": {"x": 10, "y": 20, "z": 0, "rot": 0}}
+  ],
+  "cables": []
+}

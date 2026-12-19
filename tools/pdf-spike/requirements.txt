@@ -1,0 +1,4 @@
+# Spike-only dependency (#54). Not a product dependency: do not add to root requirements.
+# Pinned: snapshot.json was produced with this version, and older ones (0.10.3) find
+# fewer line segments in the corpus PDFs. Change the pin and the snapshot together.
+pdfplumber==0.11.11

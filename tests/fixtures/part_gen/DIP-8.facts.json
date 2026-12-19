@@ -1,0 +1,18 @@
+{
+ "dims": {
+  "body_h": 9.27,
+  "body_w": 6.35,
+  "drill": 0.8,
+  "ep": null,
+  "layout": "dual",
+  "pad_count": 8,
+  "pad_h": 1.6,
+  "pad_w": 1.6,
+  "pitch": 2.54,
+  "smd": false,
+  "span": 7.62
+ },
+ "mpn": "X",
+ "package": "DIP-8",
+ "pins": []
+}

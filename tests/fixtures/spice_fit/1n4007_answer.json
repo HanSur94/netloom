@@ -1,0 +1,12 @@
+{"part": "1N4007", "description": "1 A general purpose rectifier diode", "manufacturer": "Diodes Incorporated",
+ "package": "DO-41",
+ "pins": [
+  {"number": 1, "name": "K", "type": "passive", "page": 1},
+  {"number": 2, "name": "A", "type": "passive", "page": 1}],
+ "dims": {"layout": "single", "pad_count": 2, "pitch_mm": 7.62, "pad_size_mm": [1.8, 1.8],
+          "body_size_mm": [5.2, 2.7], "smd": false},
+ "spice": {"vf_points": [
+  {"if_a": 0.01, "vf_v": 0.62, "page": 3, "from_curve": true},
+  {"if_a": 0.1, "vf_v": 0.74, "page": 3, "from_curve": true},
+  {"if_a": 0.5, "vf_v": 0.86, "page": 3, "from_curve": true},
+  {"if_a": 1.0, "vf_v": 1.0, "page": 2, "from_curve": false}]}}

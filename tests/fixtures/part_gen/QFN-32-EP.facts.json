@@ -1,0 +1,20 @@
+{
+ "dims": {
+  "body_h": 5.0,
+  "body_w": 5.0,
+  "ep": [
+   3.45,
+   3.45
+  ],
+  "layout": "quad",
+  "pad_count": 32,
+  "pad_h": 0.25,
+  "pad_w": 0.875,
+  "pitch": 0.5,
+  "smd": true,
+  "span": 4.875
+ },
+ "mpn": "X",
+ "package": "QFN-32-EP",
+ "pins": []
+}

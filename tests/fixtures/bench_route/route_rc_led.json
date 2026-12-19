@@ -1,0 +1,1 @@
+{"board": "rc_led.kicad_pcb", "before": {"tracks": 0, "vias": 0, "unconnected": 5, "unconnected_nets": ["GND"]}, "after": {"tracks": 14, "vias": 1, "unconnected": 0, "unconnected_nets": []}, "routing_seconds": 3.2, "preset": null, "layers": ["F.Cu", "B.Cu"]}

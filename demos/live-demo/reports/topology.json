@@ -1,0 +1,132 @@
+{
+  "blocks": [
+    {
+      "name": "C1",
+      "kind": "passive",
+      "components": [
+        "C1"
+      ]
+    },
+    {
+      "name": "LED",
+      "kind": "led_indicator",
+      "components": [
+        "D1",
+        "R1"
+      ]
+    },
+    {
+      "name": "LED2",
+      "kind": "led_indicator",
+      "components": [
+        "D2",
+        "R2"
+      ]
+    },
+    {
+      "name": "LED3",
+      "kind": "led_indicator",
+      "components": [
+        "D3",
+        "R3"
+      ]
+    },
+    {
+      "name": "J1",
+      "kind": "connector",
+      "components": [
+        "J1"
+      ]
+    }
+  ],
+  "decoupling": [],
+  "buses": [],
+  "signal_flow": [
+    {
+      "from": "J1",
+      "to": "C1",
+      "signals": [
+        "+3V3"
+      ]
+    },
+    {
+      "from": "J1",
+      "to": "LED",
+      "signals": [
+        "+3V3"
+      ]
+    },
+    {
+      "from": "J1",
+      "to": "LED2",
+      "signals": [
+        "+3V3"
+      ]
+    },
+    {
+      "from": "J1",
+      "to": "LED3",
+      "signals": [
+        "+3V3"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "ref": "C1",
+      "value": "100n",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "x": 71.12,
+      "y": 55.88
+    },
+    {
+      "ref": "D1",
+      "value": "LED",
+      "footprint": "LED_SMD:LED_0805_2012Metric",
+      "x": 73.66,
+      "y": 59.69
+    },
+    {
+      "ref": "D2",
+      "value": "LED",
+      "footprint": "LED_SMD:LED_0805_2012Metric",
+      "x": 91.44,
+      "y": 59.69
+    },
+    {
+      "ref": "D3",
+      "value": "LED",
+      "footprint": "LED_SMD:LED_0805_2012Metric",
+      "x": 109.22,
+      "y": 59.69
+    },
+    {
+      "ref": "J1",
+      "value": "PWR",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      "x": 50.8,
+      "y": 63.5
+    },
+    {
+      "ref": "R1",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "x": 63.5,
+      "y": 55.88
+    },
+    {
+      "ref": "R2",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "x": 81.28,
+      "y": 55.88
+    },
+    {
+      "ref": "R3",
+      "value": "1k",
+      "footprint": "Resistor_SMD:R_0805_2012Metric",
+      "x": 99.06,
+      "y": 55.88
+    }
+  ]
+}

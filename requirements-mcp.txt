@@ -1,0 +1,5 @@
+# MCP server for external harnesses (scripts/netloom/mcp_server.py).
+# System python already has these; pinned for a fresh machine:
+fastmcp>=3.2,<4
+# PDF text for doc.search / doc.read (attachments, datasheets); pdftotext works too:
+pypdf>=4

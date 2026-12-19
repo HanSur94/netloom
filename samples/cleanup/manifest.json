@@ -1,0 +1,312 @@
+{
+ "junk": {
+  "dangling_wires": [
+   {
+    "uuid": "82b9945a-7824-5d1b-b757-eb0bd33958d8",
+    "type": "wire",
+    "note": "both ends free"
+   },
+   {
+    "uuid": "17a355da-4cbe-5f43-9d82-eca547a280bc",
+    "type": "wire",
+    "note": "one end on a pin, one end free"
+   }
+  ],
+  "single_use_labels": [
+   {
+    "uuid": "f92e288a-db43-56db-9918-b2b6328aec17",
+    "type": "label",
+    "name": "JUNK_LOCAL"
+   },
+   {
+    "uuid": "c413e794-ecff-5732-9c26-d242629967e4",
+    "type": "global_label",
+    "name": "PLANTED_GLOBAL_ONLY"
+   }
+  ],
+  "stray_no_connects": [
+   {
+    "uuid": "9edefc59-c0bc-569f-b856-1c43ed2a752d",
+    "type": "no_connect"
+   },
+   {
+    "uuid": "cd6a6e0b-baaa-5e80-a834-51a4c919b6c9",
+    "type": "no_connect"
+   },
+   {
+    "uuid": "3e96dbc1-ac4d-5e51-9872-5274badd1a91",
+    "type": "no_connect",
+    "note": "on a wire end, no pin"
+   },
+   {
+    "uuid": "cafbbf81-61e3-5e8d-aee0-8b6260786eec",
+    "type": "no_connect",
+    "note": "on a wire end, no pin"
+   },
+   {
+    "uuid": "f7a6f8e7-2962-5990-8283-29f758cb82ea",
+    "type": "no_connect"
+   }
+  ],
+  "unconnected_power_symbols": [
+   {
+    "uuid": "2ac7564f-3e61-51ed-ab0b-9ccf8ed0754d",
+    "type": "symbol",
+    "name": "+5V"
+   },
+   {
+    "uuid": "354184fd-4668-5452-9493-d149964cdfbe",
+    "type": "symbol",
+    "name": "+5V"
+   },
+   {
+    "uuid": "dfe9c793-05c0-5b5c-b9f9-4c3cc94b3d26",
+    "type": "symbol",
+    "name": "GND"
+   }
+  ]
+ },
+ "look_alikes": [
+  {
+   "uuid": "00e39f18-6d48-58c8-87cd-f96e3a5e5379",
+   "type": "wire",
+   "case": "wire_ends_pin",
+   "note": ""
+  },
+  {
+   "uuid": "4542a961-12c2-5eaa-826b-a54445e9be31",
+   "type": "wire",
+   "case": "wire_ends_label",
+   "note": ""
+  },
+  {
+   "uuid": "b8f71a9f-6dd7-5f3e-b075-18bdc20b1532",
+   "type": "label",
+   "case": "label_shared_with_label",
+   "note": ""
+  },
+  {
+   "uuid": "6369871e-b50b-55de-a95f-cbcf670c42b3",
+   "type": "label",
+   "case": "label_shared_with_label",
+   "note": ""
+  },
+  {
+   "uuid": "3db319b5-ba5d-53d1-b07a-3e4d077c2302",
+   "type": "wire",
+   "case": "wire_ends_junction",
+   "note": ""
+  },
+  {
+   "uuid": "8a373b3f-2a59-528e-937e-fe8b54532615",
+   "type": "wire",
+   "case": "wire_ends_no_connect",
+   "note": "its two no-connects are junk; the wire is only held by them"
+  },
+  {
+   "uuid": "1458c713-9ba9-525f-a706-de5f52596e16",
+   "type": "no_connect",
+   "case": "no_connect_on_pin",
+   "note": ""
+  },
+  {
+   "uuid": "1b13f720-083d-5493-aeb2-0a52e283ad30",
+   "type": "wire",
+   "case": "wire_ends_wire",
+   "note": ""
+  },
+  {
+   "uuid": "8e00a288-92f9-50eb-ae4d-6bd4a0011f16",
+   "type": "wire",
+   "case": "wire_ends_wire",
+   "note": ""
+  },
+  {
+   "uuid": "c86731ef-d01c-59e2-99e0-f452b7de2cd7",
+   "type": "wire",
+   "case": "wire_ends_wire",
+   "note": ""
+  },
+  {
+   "uuid": "e227f815-5477-5fc4-a745-fd5ea7dc5261",
+   "type": "wire",
+   "case": "wire_ends_wire",
+   "note": ""
+  },
+  {
+   "uuid": "1a23c144-e0a2-5852-afc6-75359f47c098",
+   "type": "wire",
+   "case": "wire_ends_power_port",
+   "note": ""
+  },
+  {
+   "uuid": "8cfb02f1-3188-5606-95f9-5a44cb965913",
+   "type": "symbol",
+   "case": "power_touches_wire",
+   "note": ""
+  },
+  {
+   "uuid": "44604ca8-48d9-54b8-b896-b29286e73bbe",
+   "type": "symbol",
+   "case": "power_touches_wire",
+   "note": ""
+  },
+  {
+   "uuid": "a7cde3cc-d4e9-50c9-9fe2-de4ffdf17363",
+   "type": "wire",
+   "case": "wire_t_joined_both_sides",
+   "note": "removing it separates the pins of its three resistors"
+  },
+  {
+   "uuid": "53e875d6-8cef-5703-98df-445e4d9c960a",
+   "type": "label",
+   "case": "label_shared_with_label",
+   "note": ""
+  },
+  {
+   "uuid": "e13d99d9-9648-5ed6-8a00-dfbc5907091f",
+   "type": "label",
+   "case": "label_shared_with_label",
+   "note": ""
+  },
+  {
+   "uuid": "4df1ea00-f913-5634-abfc-da0d52bd6516",
+   "type": "label",
+   "case": "label_shared_with_power",
+   "note": ""
+  },
+  {
+   "uuid": "ce91d10c-0215-52b2-a9fc-30b702045515",
+   "type": "symbol",
+   "case": "power_touches_label",
+   "note": ""
+  },
+  {
+   "uuid": "f297310b-16ab-524f-9565-fcc60e812041",
+   "type": "label",
+   "case": "label_shared_with_hidden_power_pin",
+   "note": ""
+  },
+  {
+   "uuid": "01c92c51-d53c-5b75-a573-b2f72e4fa9e7",
+   "type": "label",
+   "case": "label_on_net_with_pins",
+   "note": ""
+  },
+  {
+   "uuid": "927c5ecf-4d1d-5144-8866-1ea0d9b5cbd6",
+   "type": "hierarchical_label",
+   "case": "hier_label_used_once",
+   "note": ""
+  },
+  {
+   "uuid": "e3429c72-4cc4-577e-8747-63d8815e3c38",
+   "type": "symbol",
+   "case": "power_touches_pin",
+   "note": ""
+  },
+  {
+   "uuid": "b4b05a7c-5c07-5c8c-834f-8e35c0b908de",
+   "type": "label",
+   "case": "label_on_net_with_pins",
+   "note": ""
+  },
+  {
+   "uuid": "7c4d37c3-5576-5145-95b2-c9ba3b280b84",
+   "type": "wire",
+   "case": "wire_ends_wire",
+   "note": ""
+  },
+  {
+   "uuid": "874533d7-6990-5eea-a89d-92f66e6a13f1",
+   "type": "wire",
+   "case": "wire_ends_wire",
+   "note": ""
+  },
+  {
+   "uuid": "022dffb6-5572-5fd9-85d7-fe94c823ec69",
+   "type": "wire",
+   "case": "wire_ends_wire",
+   "note": ""
+  }
+ ],
+ "merge": {
+  "mergeable": [
+   {
+    "case": "collinear_pair",
+    "type": "wire",
+    "uuids": [
+     "4771831e-4df4-5dc8-a64b-9146195ae9c2",
+     "b23ed6c1-62d3-5511-9cc4-0e2a0c334a91"
+    ]
+   },
+   {
+    "case": "collinear_chain",
+    "type": "wire",
+    "uuids": [
+     "1242c390-e642-5f03-ba6f-74785c46375f",
+     "a33b46b9-d667-52ef-b052-3930a8807bd0",
+     "cabebccc-889d-5ecd-9397-6be39ba4d76a"
+    ]
+   }
+  ],
+  "keep_apart": [
+   {
+    "case": "corner",
+    "type": "wire",
+    "uuids": [
+     "1b13f720-083d-5493-aeb2-0a52e283ad30",
+     "8e00a288-92f9-50eb-ae4d-6bd4a0011f16"
+    ]
+   },
+   {
+    "case": "junction_third_wire",
+    "type": "wire",
+    "uuids": [
+     "a006e08d-3c74-520f-bd65-11dd674774fd",
+     "335ab1b2-1b72-5f26-8d55-755c434d8cfc"
+    ]
+   },
+   {
+    "case": "pin",
+    "type": "wire",
+    "uuids": [
+     "7f407afb-d71d-5c8b-b0f4-5efd710e78e7",
+     "54aa1f77-31ac-50bb-99e4-454d298d88de"
+    ]
+   },
+   {
+    "case": "label",
+    "type": "wire",
+    "uuids": [
+     "0f6e2479-9ce7-5a67-bd39-5f22fb07f344",
+     "ac85f941-b14e-56ab-b981-b8010bbe7bc0"
+    ]
+   },
+   {
+    "case": "no_connect",
+    "type": "wire",
+    "uuids": [
+     "36a50354-0eaf-585c-b65c-4d978411fc6f",
+     "b78b4400-f953-5139-81f5-072b632ea5b9"
+    ]
+   },
+   {
+    "case": "bus_pair",
+    "type": "bus",
+    "uuids": [
+     "7d3bbb8e-19a0-573e-bbeb-076166bc9167",
+     "a92cc266-8252-5490-8a58-1667511c4131"
+    ]
+   },
+   {
+    "case": "no_shared_endpoint",
+    "type": "wire",
+    "uuids": [
+     "bdb8d95b-9734-55f0-a054-406d5ed7c04f",
+     "eef460ed-3a2a-5b8a-916a-dadc5b1f0f74"
+    ]
+   }
+  ]
+ }
+}

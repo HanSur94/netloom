@@ -1,0 +1,4 @@
+* Green 5 mm LED, about 2.1 V forward at a few mA.
+* Behavioural model written in-house for Netloom (no vendor model text; typical values).
+* Nodes: anode cathode (D<name> anode cathode DLED_GREEN)
+.model DLED_GREEN D(Is=1e-20 N=2 Rs=4 Cjo=30p Bv=20 Ibv=10u)
