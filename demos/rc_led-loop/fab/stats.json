@@ -1,0 +1,73 @@
+{
+  "metadata": {
+    "date": "2026-10-11T20:53:29",
+    "generator": "KiCad 10.0.6",
+    "project": "rc_led",
+    "board_name": "rc_led"
+  },
+  "board": {
+    "has_outline": true,
+    "width": "30.0000 mm",
+    "height": "18.0000 mm",
+    "area": "540.00 mm²",
+    "front_component_density": "7.54",
+    "back_component_density": "1.43",
+    "front_copper_area": "20.111 mm²",
+    "back_copper_area": "5.102 mm²",
+    "min_track_clearance": "0.7125 mm",
+    "min_track_width": "0.2000 mm",
+    "min_drill_diameter": "1.0000 mm",
+    "board_thickness": "1.6000 mm",
+    "front_footprint_area": "40.736 mm²",
+    "back_footprint_area": "7.748 mm²",
+    "front_footprint_density": "7.54",
+    "back_footprint_density": "1.43"
+  },
+  "pads": {
+    "durchgehende_bohrung": 2,
+    "smd": 6,
+    "anschluss": 0,
+    "npth": 0,
+    "castellated_(halbloch)": 0,
+    "einpress": 0
+  },
+  "vias": {
+    "": 0,
+    "blinde": 0,
+    "vergrabene": 0
+  },
+  "components": {
+    "durchsteck": {
+      "front": 1,
+      "back": 0,
+      "total": 1
+    },
+    "smd": {
+      "front": 3,
+      "back": 0,
+      "total": 3
+    },
+    "unbestimmt": {
+      "front": 0,
+      "back": 0,
+      "total": 0
+    },
+    "total": {
+      "front": 4,
+      "back": 0,
+      "total": 4
+    }
+  },
+  "drill_holes": [
+    {
+      "count": 2,
+      "shape": "Rundung",
+      "x_size": "1.0000 mm",
+      "y_size": "1.0000 mm",
+      "plated": true,
+      "source": "Pad",
+      "start_layer": "F.Cu",
+      "stop_layer": "B.Cu"
+    }
+  ]
+}

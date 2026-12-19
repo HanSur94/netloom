@@ -1,0 +1,9 @@
+Comment,Designator,Footprint,LCSC Part #,MPN,Manufacturer,Quantity,Notes
+100n,C1,Capacitor_SMD:C_0805_2012Metric,,,,1,
+LED,D1,LED_SMD:LED_0805_2012Metric,,,,1,
+LED,D2,LED_SMD:LED_0805_2012Metric,,,,1,
+LED,D3,LED_SMD:LED_0805_2012Metric,,,,1,
+PWR,J1,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,,,1,
+1k,R1,Resistor_SMD:R_0805_2012Metric,,,,1,
+1k,R2,Resistor_SMD:R_0805_2012Metric,,,,1,
+1k,R3,Resistor_SMD:R_0805_2012Metric,,,,1,

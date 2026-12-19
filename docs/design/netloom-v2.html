@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>netloom v2 — design mock</title>
+<style>
+/* ===== tokens ===== */
+:root{
+  color-scheme:dark;
+  --bg:#0b0d11;
+  --panel:rgba(255,255,255,.05);
+  --panel2:rgba(255,255,255,.03);
+  --line:rgba(255,255,255,.085);
+  --line-soft:rgba(255,255,255,.05);
+  --t1:#e9ebee; --t2:#9aa0a8; --t3:#5f646c;
+  --accent:#7ab0f5; --accent-dim:rgba(122,176,245,.15);
+  --ok:#57b87f; --ok-dim:rgba(87,184,127,.16);
+  --run:#4cc36a; --run-dim:rgba(76,195,106,.08);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--t1);
+  font:14px/1.45 var(--sys);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.mono{font-family:var(--mono)}
+
+/* ===== glass panel ===== */
+.panel,.pane{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028));
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 8px 24px rgba(0,0,0,.25);
+  backdrop-filter:blur(24px) saturate(140%);
+}
+.panel h2{
+  margin:0;font:600 11px/1 var(--sys);letter-spacing:.09em;
+  text-transform:uppercase;color:var(--t3);
+}
+
+/* ===== topbar ===== */
+.topbar{
+  flex:none;height:46px;display:flex;align-items:center;gap:14px;
+  padding:0 18px;border-bottom:1px solid var(--line-soft);
+  background:rgba(255,255,255,.02);
+}
+.brand{font:600 12px/1 var(--sys);letter-spacing:.14em;color:var(--t1)}
+.brand em{font-style:normal;color:var(--t3);font-weight:500}
+.proj{font:600 12px var(--mono);color:var(--t2);padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel2)}
+.topbar .sp{flex:1}
+.live{display:flex;align-items:center;gap:7px;font:11px var(--mono);color:var(--t3)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--run)}
+.dot.on{animation:pulse 2s ease-in-out infinite}
+.url{font:11px var(--mono);color:var(--t3)}
+
+/* ===== layout: shared 2-row grid so both column seams align ===== */
+main{flex:1;min-height:0;display:grid;grid-template-columns:340px 1fr;gap:14px;padding:14px}
+.colL,.colR{display:grid;grid-template-rows:minmax(0,1fr) 296px;gap:14px;min-height:0}
+.lstack{display:flex;flex-direction:column;gap:14px;min-height:0}
+
+/* ===== NOW card (most prominent element) ===== */
+.now{padding:18px 18px 16px}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.09em;color:var(--t3);text-transform:uppercase}
+.now h1{margin:6px 0 0;font:600 30px/1.15 var(--sys);letter-spacing:-.02em;color:var(--t1)}
+.now-sub{margin-top:4px;font:12px var(--mono);color:var(--t3)}
+.now-act{
+  margin-top:14px;display:flex;align-items:center;gap:11px;
+  padding:11px 13px;border-radius:11px;
+  border:1px solid rgba(76,195,106,.28);background:var(--run-dim);
+}
+.now-act.idle{border-color:var(--line);background:var(--panel2)}
+.pulse{flex:none;width:9px;height:9px;border-radius:50%;background:var(--run);animation:pulse 1.6s ease-in-out infinite}
+.na-tag{flex:none;font:600 10px var(--mono);letter-spacing:.12em;color:var(--t3);
+  padding:2px 6px;border:1px solid var(--line);border-radius:4px}
+.na-main{display:block;font:600 15px/1.2 var(--sys);color:var(--t1);white-space:nowrap}
+.na-meta{display:block;margin-top:2px;font:12px var(--mono);color:var(--t2);white-space:nowrap}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+
+/* ===== stage ladder (bottom-left, aligned with activity panel) ===== */
+.ladder{padding:14px 16px;display:flex;flex-direction:column}
+.ladder h2{margin-bottom:10px}
+.ladder .rows{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.st{display:grid;grid-template-columns:22px 26px 1fr;align-items:center;gap:8px;padding:5px 0}
+.st .mk{
+  width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+  font:600 11px var(--mono);border:1.5px solid var(--t3);color:transparent;
+}
+.st .ix{font:11px var(--mono);color:var(--t3)}
+.st .nm{font:14px var(--sys);color:var(--t3)}
+.st.done .mk{border-color:transparent;background:var(--ok-dim);color:var(--ok)}
+.st.done .nm{color:var(--t2)}
+.st.cur .mk{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);animation:pulse 2.4s ease-in-out infinite}
+.st.cur .nm{color:var(--t1);font-weight:600}
+.st.cur .ix{color:var(--accent)}
+
+/* ===== decisions (sits under NOW card, scrolls) ===== */
+.decisions{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 16px}
+.d-text{flex:1;min-height:0;overflow-y:auto;margin-top:10px;
+  font:13px/1.55 var(--sys);color:var(--t2);white-space:pre-line}
+.d-updated{flex:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);
+  font:11px var(--mono);color:var(--t3)}
+
+/* ===== live views ===== */
+.views{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.pane-head{flex:none;display:flex;justify-content:space-between;align-items:center;
+  padding:9px 13px;border-bottom:1px solid var(--line-soft)}
+.pane-head .lb{font:600 11px var(--sys);letter-spacing:.09em;text-transform:uppercase;color:var(--t2)}
+.pane-head .rd{font:11px var(--mono);color:var(--t3)}
+.pane img{flex:1;min-height:0;width:100%;object-fit:contain;background:#0d1015}
+
+/* ===== activity ===== */
+.activity{display:flex;flex-direction:column;min-height:0;padding:13px 16px 8px}
+.act-tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.chip{display:flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel2);
+  font:12px var(--mono);color:var(--t1)}
+.chip .pulse{width:7px;height:7px}
+.chip .el{color:var(--t3)}
+.chip.none{color:var(--t3);border-style:dashed}
+.events{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0 0 6px;list-style:none;
+  font:12.5px var(--mono);
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 16px),transparent 100%);
+  mask-image:linear-gradient(180deg,#000 calc(100% - 16px),transparent 100%)}
+.events li{display:grid;grid-template-columns:62px 250px 1fr auto;gap:12px;align-items:baseline;
+  padding:6px 0;border-bottom:1px solid var(--line-soft)}
+.events .tm{color:var(--t3)}
+.events .kk{color:var(--t2)}
+.events .ff{color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font:10px var(--mono);color:var(--t2);border:1px solid var(--line);
+  border-radius:4px;padding:1px 6px;letter-spacing:.05em}
+.events .emptyline{display:block;color:var(--t3);padding:8px 0;border:none}
+
+/* ===== empty-project dimming ===== */
+body.empty .panel, body.empty .pane{opacity:.45}
+body.empty .now h1{color:var(--t3)}
+
+/* ===== mock state switcher (delete in implementation; lives in topbar) ===== */
+.mockbar{display:flex;gap:3px;align-items:center;padding:4px 6px;border-radius:8px;
+  border:1px solid var(--line);background:var(--panel2);font:11px var(--mono)}
+.mockbar span{color:var(--t3);letter-spacing:.08em;margin-right:2px}
+.mockbar button{border:0;background:transparent;color:var(--t2);font:11px var(--mono);
+  padding:3px 8px;border-radius:5px;cursor:pointer}
+.mockbar button:hover{color:var(--t1)}
+.mockbar button.on{background:var(--accent-dim);color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">EDA<em>-VIEW</em></div>
+  <div class="proj" id="proj">rc_led</div>
+  <div class="sp"></div>
+  <div class="mockbar" id="mockbar">
+    <span>MOCK</span>
+    <button data-v="running" class="on">running</button>
+    <button data-v="idle">idle</button>
+    <button data-v="noproject">no project</button>
+    <button data-v="unknown">stage unknown</button>
+  </div>
+  <div class="live"><i class="dot on" id="livedot"></i><span id="livetext">live · poll 2 s</span></div>
+  <div class="url" id="url">localhost:8766</div>
+</header>
+
+<main>
+  <aside class="colL">
+
+    <div class="lstack">
+      <section class="panel now">
+        <div class="eyebrow" id="eyebrow">Stage 3 / 6</div>
+        <h1 id="stname">Routing</h1>
+        <div class="now-sub" id="stsub">DESIGN-STATE.md</div>
+        <div class="now-act" id="nowact">
+          <span class="pulse"></span>
+          <span class="na-tag" id="na-tag">NOW</span>
+          <div><span class="na-main" id="na-main">Autorouting</span>
+               <span class="na-meta" id="na-meta">freerouting · pid 48211 · 2m 14s</span></div>
+        </div>
+      </section>
+
+      <section class="panel decisions">
+        <h2>Decisions & open items</h2>
+        <div class="d-text" id="dtext"></div>
+        <div class="d-updated" id="dupdated"></div>
+      </section>
+    </div>
+
+    <section class="panel ladder">
+      <h2>Stage ladder</h2>
+      <div class="rows" id="ladder"></div>
+    </section>
+
+  </aside>
+
+  <section class="colR">
+
+    <div class="views">
+      <div class="pane">
+        <div class="pane-head"><span class="lb">PCB · 3D</span><span class="rd" id="rd-pcb">—</span></div>
+        <img id="img-pcb" alt="PCB 3D view">
+      </div>
+      <div class="pane">
+        <div class="pane-head"><span class="lb">Schematic</span><span class="rd" id="rd-sch">—</span></div>
+        <img id="img-sch" alt="Schematic">
+      </div>
+    </div>
+
+    <section class="panel activity">
+      <h2>Activity</h2>
+      <div class="act-tools" id="tools"></div>
+      <ul class="events" id="events"></ul>
+    </section>
+
+  </section>
+</main>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var LADDER=["Setup","Spec","Placement","Routing","Validation","Fab"];
+var frame=0;
+
+/* ---------- fake data (mock only — implementation reads status.json) ---------- */
+var DATA={
+  running:{
+    proj:"rc_led", url:"localhost:8766", empty:false,
+    stage:{n:3,name:"Routing",updated:"16:56:40",ago:"updated 2 min ago",
+      notes:"Placed U1, R1–R4, C1–C2, D1 — LED loop kept short\nOpen: verify RC time constant vs spec (t ≈ 0.33 s)\nCopper clearance 0.2 mm for the power path"},
+    running:[
+      {label:"Autorouting",tool:"freerouting",pid:48211,elapsed:134},
+      {label:"Rendering",tool:"kicad_render.py",pid:48302,elapsed:7}],
+    events:[
+      {t:"16:58:12",k:"DSN export — autoroute started",f:"rc_led.dsn"},
+      {t:"16:56:40",k:"Stage/state update",f:"DESIGN-STATE.md",agent:true},
+      {t:"16:55:03",k:"Board saved",f:"rc_led.kicad_pcb"},
+      {t:"16:54:58",k:"Schematic saved",f:"rc_led.kicad_sch"},
+      {t:"16:41:22",k:"Report written",f:"rc_led-drc.json"},
+      {t:"16:40:05",k:"Report written",f:"rc_led-erc.json"},
+      {t:"16:32:10",k:"Route result imported",f:"rc_led.ses"},
+      {t:"16:30:44",k:"Board saved",f:"rc_led.kicad_pcb"}],
+    views:{pcb:"rendered 16:58:13",sch:"rendered 16:55:04"}
+  },
+  idle:{
+    proj:"rc_led", url:"localhost:8766", empty:false,
+    stage:{n:3,name:"Routing",updated:"16:56:40",ago:"updated 26 min ago",
+      notes:"Placed U1, R1–R4, C1–C2, D1 — LED loop kept short\nOpen: verify RC time constant vs spec (t ≈ 0.33 s)"},
+    running:[],
+    events:[
+      {t:"16:32:10",k:"Route result imported",f:"rc_led.ses"},
+      {t:"16:30:44",k:"Board saved",f:"rc_led.kicad_pcb"},
+      {t:"16:29:51",k:"Stage/state update",f:"DESIGN-STATE.md",agent:true}],
+    views:{pcb:"rendered 16:32:11",sch:"rendered 16:30:45"}
+  },
+  noproject:{
+    proj:"no project", url:"localhost:8766", empty:true,
+    stage:null, running:[],
+    events:[],
+    views:{pcb:null,sch:null}
+  },
+  unknown:{
+    proj:"rc_led", url:"localhost:8766", empty:false,
+    stage:null,
+    running:[{label:"Rendering",tool:"kicad_render.py",pid:48302,elapsed:7}],
+    events:[
+      {t:"16:55:03",k:"Board saved",f:"rc_led.kicad_pcb"},
+      {t:"16:54:58",k:"Schematic saved",f:"rc_led.kicad_sch"}],
+    views:{pcb:"rendered 16:55:04",sch:"rendered 16:54:59"}
+  }
+};
+
+/* ---------- placeholder image (mock only; real page uses pcb.png / sch.png) ---------- */
+function ph(label,sub){
+  var g="";
+  for(var x=40;x<784;x+=52)g+="<line x1='"+x+"' y1='0' x2='"+x+"' y2='436' stroke='#141922' stroke-width='1'/>";
+  for(var y=40;y<436;y+=52)g+="<line x1='0' y1='"+y+"' x2='784' y2='"+y+"' stroke='#141922' stroke-width='1'/>";
+  var s="<svg xmlns='http://www.w3.org/2000/svg' width='784' height='436'>"+
+    "<rect width='784' height='436' fill='#0e1116'/>"+g+
+    "<text x='50%' y='47%' text-anchor='middle' font-family='Menlo,monospace' font-size='15' fill='#4a5560'>"+label+"</text>"+
+    "<text x='50%' y='55%' text-anchor='middle' font-family='Menlo,monospace' font-size='11' fill='#47505a'>"+sub+"</text></svg>";
+  return "data:image/svg+xml;utf8,"+encodeURIComponent(s);
+}
+
+/* keep old image until new one decoded (same technique as production refresh) */
+function refreshImage(img,src){var pre=new Image();pre.onload=function(){img.src=src};pre.src=src}
+
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m+"m "+String(r).padStart(2,"0")+"s"}
+
+/* ---------- render ---------- */
+function render(d){
+  $("#proj").textContent=d.proj;
+  $("#url").textContent=d.url;
+  document.body.classList.toggle("empty",!!d.empty);
+
+  /* NOW card */
+  var t=d.running&&d.running[0];
+  if(d.stage){
+    $("#eyebrow").textContent="Stage "+d.stage.n+" / 6";
+    $("#stname").textContent=d.stage.name;
+    $("#stsub").textContent="DESIGN-STATE.md";
+  }else{
+    $("#eyebrow").textContent=d.empty?"—":"No state file";
+    $("#stname").textContent=d.empty?"No project":"Stage unknown";
+    $("#stsub").textContent=d.empty?"start netloom with a project dir":"DESIGN-STATE.md not found";
+  }
+  var tag=$("#na-tag");
+  if(d.empty){
+    $("#nowact").className="now-act idle";
+    $("#nowact").querySelector(".pulse").style.visibility="hidden";
+    tag.style.visibility="hidden";
+    $("#na-main").textContent="Nothing to watch";
+    $("#na-meta").textContent="—";
+  }else if(t){
+    $("#nowact").className="now-act";
+    $("#nowact").querySelector(".pulse").style.visibility="visible";
+    tag.style.visibility="visible";
+    $("#na-main").textContent=t.label;
+    $("#na-meta").textContent=t.tool+" · "+fmt(t.elapsed);
+  }else{
+    $("#nowact").className="now-act idle";
+    $("#nowact").querySelector(".pulse").style.visibility="hidden";
+    tag.style.visibility="hidden";
+    $("#na-main").textContent="Idle";
+    $("#na-meta").textContent="no tool running";
+  }
+
+  /* ladder */
+  var cur=d.stage?d.stage.n:-1, html="";
+  for(var i=0;i<6;i++){
+    var st=i<cur?"done":(i===cur?"cur":"todo");
+    html+="<div class='st "+st+"'><span class='mk'>"+(st==="done"?"✓":"")+"</span>"+
+          "<span class='ix'>"+i+"</span><span class='nm'>"+LADDER[i]+"</span></div>";
+  }
+  $("#ladder").innerHTML=html;
+
+  /* decisions */
+  $("#dtext").textContent=d.stage?(d.stage.notes||"—"):"—";
+  $("#dupdated").textContent=d.stage?("STATE "+d.stage.updated+" · "+d.stage.ago):"—";
+
+  /* views */
+  function vsub(x){return d.empty?"netloom PROJECT_DIR":((d.views&&d.views[x])?d.views[x]:"waiting for first render")}
+  refreshImage($("#img-pcb"),ph(d.empty?"No project":"PCB (3D)",vsub("pcb")));
+  refreshImage($("#img-sch"),ph(d.empty?"No project":"Schematic",vsub("sch")));
+  $("#rd-pcb").textContent=(d.views&&d.views.pcb)||"waiting";
+  $("#rd-sch").textContent=(d.views&&d.views.sch)||"waiting";
+
+  /* tools */
+  var th="";
+  if(!d.running.length){
+    th="<span class='chip none'>no tool running</span>";
+  }else for(var j=0;j<d.running.length;j++){
+    var r=d.running[j];
+    th+="<span class='chip'><span class='pulse'></span>"+r.label+
+        " <span class='el'>"+r.tool+" · "+fmt(r.elapsed)+"</span></span>";
+  }
+  $("#tools").innerHTML=th;
+
+  /* events */
+  var eh="";
+  if(!d.events.length){
+    eh="<li class='emptyline'>no file events yet</li>";
+  }else for(var e=0;e<d.events.length;e++){
+    var v=d.events[e];
+    eh+="<li><span class='tm'>"+v.t+"</span><span class='kk'>"+v.k+"</span>"+
+        "<span class='ff'>"+v.f+"</span>"+(v.agent?"<span class='tag'>AGENT</span>":"<span></span>")+"</li>";
+  }
+  $("#events").innerHTML=eh;
+}
+
+/* ---------- mock controls (delete in implementation) ---------- */
+function setVariant(v){
+  document.querySelectorAll(".mockbar button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  window.__v=v;
+  render(DATA[v]);
+}
+document.querySelectorAll(".mockbar button").forEach(function(b){
+  b.addEventListener("click",function(){setVariant(b.dataset.v)});
+});
+
+/* mock heartbeat: elapsed ticks tick up */
+setInterval(function(){
+  var d=DATA[window.__v];
+  for(var i=0;i<d.running.length;i++)d.running[i].elapsed++;
+  render(d);
+},1000);
+
+setVariant(new URLSearchParams(location.search).get("state")||"running");
+</script>
+</body>
+</html>

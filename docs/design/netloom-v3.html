@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>netloom v3 — design mock</title>
+<style>
+/* ===== tokens (v2 + trace/data colors) ===== */
+:root{
+  color-scheme:dark;
+  --bg:#0b0d11;
+  --panel:rgba(255,255,255,.05);
+  --panel2:rgba(255,255,255,.03);
+  --line:rgba(255,255,255,.085);
+  --line-soft:rgba(255,255,255,.05);
+  --t1:#e9ebee; --t2:#9aa0a8; --t3:#5f646c;
+  --accent:#7ab0f5; --accent-dim:rgba(122,176,245,.15);
+  --ok:#57b87f; --ok-dim:rgba(87,184,127,.16);
+  --run:#4cc36a; --run-dim:rgba(76,195,106,.08);
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--t1);
+  font:14px/1.45 var(--sys);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.mono{font-family:var(--mono)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ===== glass panel ===== */
+.panel,.pane{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028));
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 8px 24px rgba(0,0,0,.25);
+  backdrop-filter:blur(24px) saturate(140%);
+}
+.panel h2{
+  margin:0;font:600 11px/1 var(--sys);letter-spacing:.09em;
+  text-transform:uppercase;color:var(--t3);
+}
+
+/* ===== topbar ===== */
+.topbar{
+  flex:none;height:46px;display:flex;align-items:center;gap:14px;
+  padding:0 18px;border-bottom:1px solid var(--line-soft);
+  background:rgba(255,255,255,.02);
+}
+.brand{font:600 12px/1 var(--sys);letter-spacing:.14em;color:var(--t1)}
+.brand em{font-style:normal;color:var(--t3);font-weight:500}
+.proj{font:600 12px var(--mono);color:var(--t2);padding:4px 10px;border:1px solid var(--line);border-radius:7px;background:var(--panel2)}
+.topbar .sp{flex:1}
+.live{display:flex;align-items:center;gap:7px;font:11px var(--mono);color:var(--t3)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--run)}
+.dot.on{animation:pulse 2s ease-in-out infinite}
+.dot.err{background:#c25b5b}
+.url{font:11px var(--mono);color:var(--t3)}
+.expwrap{position:relative}
+.expbtn{
+  display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:8px;
+  border:1px solid var(--line);background:var(--panel2);cursor:pointer;
+  font:600 11px var(--mono);letter-spacing:.08em;color:var(--t2);
+}
+.expbtn:hover{color:var(--t1)}
+.expbtn.dis{opacity:.4;cursor:default}
+.expmenu{
+  position:absolute;top:34px;right:0;width:300px;padding:12px 14px;z-index:50;
+  display:none;max-height:70vh;overflow-y:auto;
+}
+.expmenu.open{display:block}
+.expgrp{margin-bottom:10px}
+.expgrp:last-child{margin-bottom:0}
+.expgrp h3{margin:0 0 5px;font:600 10px var(--mono);letter-spacing:.1em;color:var(--t3);text-transform:uppercase}
+.exprow{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:7px;cursor:pointer;color:var(--t1)}
+.exprow:hover{background:var(--accent-dim)}
+.exprow .fn{flex:1;font:12px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exprow .fs{font:11px var(--mono);color:var(--t3)}
+.exprow .dl{color:var(--t2);font:12px var(--mono)}
+.expnote{margin-top:8px;padding-top:8px;border-top:1px solid var(--line-soft);font:11px/1.5 var(--mono);color:var(--t3)}
+
+/* ===== layout: 3 columns — left NOW/decisions/ladder · middle views+tabs · right chat ===== */
+main{flex:1;min-height:0;display:grid;grid-template-columns:340px minmax(0,1fr) minmax(0,300px);gap:14px;padding:14px}
+.colL{display:grid;grid-template-rows:minmax(0,1fr) 296px;gap:14px;min-height:0;min-width:0}
+.lstack{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
+.colM{display:grid;grid-template-rows:minmax(0,1fr) 218px;gap:14px;min-height:0;min-width:0}
+
+/* ===== NOW card (most prominent element) ===== */
+.now{padding:18px 18px 14px;overflow:hidden}
+.eyebrow{font:600 11px var(--mono);letter-spacing:.09em;color:var(--t3);text-transform:uppercase}
+.now h1{margin:6px 0 0;font:600 30px/1.15 var(--sys);letter-spacing:-.02em;color:var(--t1)}
+.now-sub{margin-top:4px;font:12px var(--mono);color:var(--t3)}
+.now-act{
+  margin-top:14px;display:flex;align-items:center;gap:11px;
+  padding:11px 13px;border-radius:11px;
+  border:1px solid rgba(76,195,106,.28);background:var(--run-dim);
+}
+.now-act.idle{border-color:var(--line);background:var(--panel2)}
+.pulse{flex:none;width:9px;height:9px;border-radius:50%;background:var(--run);animation:pulse 1.6s ease-in-out infinite}
+.na-tag{flex:none;font:600 10px var(--mono);letter-spacing:.12em;color:var(--t3);
+  padding:2px 6px;border:1px solid var(--line);border-radius:4px}
+.now-act>div{flex:1;min-width:0;overflow:hidden}
+.na-main{display:block;font:600 15px/1.2 var(--sys);color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.na-meta{display:block;margin-top:2px;font:11.5px var(--mono);color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+
+/* convergence strip (inside NOW card) */
+.conv{display:flex;gap:8px;margin-top:13px;padding-top:11px;border-top:1px solid var(--line-soft);overflow:hidden}
+.cv{flex:1;min-width:0}
+.cv .cl{display:flex;justify-content:space-between;font:9px var(--mono);letter-spacing:.06em;color:var(--t3);text-transform:uppercase;white-space:nowrap}
+.cv .cl b{font-weight:600;color:var(--t1);letter-spacing:0}
+.cv svg{display:block;width:100%;height:20px;margin-top:4px}
+
+/* ===== decisions ===== */
+.decisions{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 16px}
+.d-text{flex:1;min-height:0;overflow-y:auto;margin-top:10px;
+  font:13px/1.55 var(--sys);color:var(--t2);white-space:pre-line}
+.d-updated{flex:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line-soft);
+  font:11px var(--mono);color:var(--t3)}
+
+/* ===== stage ladder + per-stage timeline ===== */
+.ladder{padding:14px 16px 12px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.ladder h2{margin-bottom:8px}
+.ladder .rows{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-around}
+.st{display:grid;grid-template-columns:22px 26px 1fr auto;align-items:center;gap:8px;padding:3px 0}
+.st .mk{
+  width:21px;height:21px;border-radius:50%;display:grid;place-items:center;
+  font:600 11px var(--mono);border:1.5px solid var(--t3);color:transparent;
+}
+.st .ix{font:11px var(--mono);color:var(--t3)}
+.st .nm{font:13.5px var(--sys);color:var(--t3)}
+.st .du{font:10.5px var(--mono);color:var(--t3)}
+.st.done .mk{border-color:transparent;background:var(--ok-dim);color:var(--ok)}
+.st.done .nm{color:var(--t2)}
+.st.cur .mk{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);animation:pulse 2.4s ease-in-out infinite}
+.st.cur .nm{color:var(--t1);font-weight:600}
+.st.cur .ix{color:var(--accent)}
+.tl{flex:none;margin-top:8px}
+.tl-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--panel2);border:1px solid var(--line-soft)}
+.tl-bar i{display:block;height:100%}
+.tl-bar .done{background:var(--ok-dim)}
+.tl-bar .cur{background:var(--accent-dim);animation:pulse 2.4s ease-in-out infinite}
+.tl-lb{margin-top:6px;font:10px var(--mono);color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== views 2×2 ===== */
+.views{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.pane-head{flex:none;display:flex;justify-content:space-between;align-items:center;
+  padding:8px 13px;border-bottom:1px solid var(--line-soft)}
+.pane-head .lb{font:600 11px var(--sys);letter-spacing:.09em;text-transform:uppercase;color:var(--t2);white-space:nowrap}
+.pane-head .lb .cnt{margin-left:7px;font:600 9.5px var(--mono);color:var(--t3);
+  border:1px solid var(--line);border-radius:4px;padding:1px 5px;letter-spacing:.04em}
+.pane-head .rd{font:11px var(--mono);color:var(--t3);white-space:nowrap;margin-left:10px}
+/* sub-tab strip (copper layers / sim analyses) */
+.subtabs{flex:none;display:flex;align-items:center;gap:3px;padding:4px 8px;border-bottom:1px solid var(--line-soft)}
+.subtabs button{
+  border:0;background:transparent;color:var(--t3);font:11px var(--mono);
+  padding:3px 9px;border-radius:6px;cursor:pointer;
+}
+.subtabs button:hover{color:var(--t1)}
+.subtabs button.on{background:var(--accent-dim);color:var(--accent)}
+
+/* ===== pan & zoom viewport ===== */
+.zp{position:relative;flex:1;min-height:0;overflow:hidden;background:#0d1015;cursor:grab;touch-action:none}
+.zp.drag{cursor:grabbing}
+.zp>img,.zp>svg.plot{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.zp>img{object-fit:contain;transform-origin:0 0}
+.zp .zbadge{
+  position:absolute;left:9px;bottom:9px;z-index:3;pointer-events:none;
+  font:10.5px var(--mono);color:var(--t2);padding:3px 8px;border-radius:6px;
+  border:1px solid var(--line);background:rgba(11,13,17,.72);backdrop-filter:blur(8px);
+}
+.zp .zctl{position:absolute;right:9px;bottom:9px;z-index:3;display:flex;gap:3px;
+  padding:3px;border-radius:8px;border:1px solid var(--line);
+  background:rgba(11,13,17,.72);backdrop-filter:blur(8px)}
+.zp .zctl button{
+  width:24px;height:22px;border:0;border-radius:5px;background:transparent;cursor:pointer;
+  color:var(--t2);font:600 12px var(--mono);display:grid;place-items:center;
+}
+.zp .zctl button:hover{color:var(--t1);background:var(--accent-dim)}
+.zp .zph{position:absolute;inset:0;display:grid;place-items:center;font:11.5px var(--mono);color:var(--t3);text-align:center;line-height:1.7}
+
+/* ===== sim plot ===== */
+.plot{display:block}
+.plot .grid-l{stroke:rgba(255,255,255,.07);stroke-width:1}
+.plot .ax{stroke:rgba(255,255,255,.35);stroke-width:1}
+.plot .tick{font:9px var(--mono);fill:var(--t3)}
+.plot .tr{fill:none;stroke-width:1.4}
+.plot .xh line{stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:3 3}
+.plot .xh text{font:10px var(--mono);fill:var(--t1)}
+.simfoot{flex:none;padding:6px 13px;border-top:1px solid var(--line-soft);
+  font:10px var(--mono);color:var(--t2);display:flex;flex-wrap:wrap;gap:3px 12px;overflow:hidden;white-space:nowrap}
+.simfoot b{color:var(--t1);font-weight:600}
+.lgd{display:flex;gap:4px;align-items:center}
+#simmeas{display:contents}
+.lgd button{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:6px;
+  background:var(--panel2);color:var(--t1);font:10.5px var(--mono);padding:2px 8px;cursor:pointer}
+.lgd button i{width:8px;height:8px;border-radius:2px;display:block}
+.lgd button.off{opacity:.35}
+.lgd button.off i{background:var(--t3)!important}
+
+/* ===== bottom tabs: ACTIVITY | RUNS | BOM ===== */
+.tabs{display:flex;flex-direction:column;min-height:0;padding:11px 16px 8px}
+.tabbar{display:flex;gap:2px;margin-bottom:10px}
+.tabbar button{
+  border:0;background:transparent;color:var(--t3);cursor:pointer;
+  font:600 10.5px var(--mono);letter-spacing:.1em;padding:4px 10px;border-radius:6px;
+}
+.tabbar button.on{background:var(--accent-dim);color:var(--accent)}
+.tabbody{flex:1;min-height:0;display:flex;flex-direction:column}
+
+/* activity tab */
+.act-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chip{display:flex;align-items:center;gap:7px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel2);
+  font:11.5px var(--mono);color:var(--t1)}
+.chip .pulse{width:7px;height:7px}
+.chip .el{color:var(--t3)}
+.chip.none{color:var(--t3);border-style:dashed}
+.events{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0 0 6px;list-style:none;
+  font:12px var(--mono);
+  -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 16px),transparent 100%);
+  mask-image:linear-gradient(180deg,#000 calc(100% - 16px),transparent 100%)}
+.events li{border-bottom:1px solid var(--line-soft)}
+.events .erow{display:grid;grid-template-columns:60px 236px 1fr auto auto;gap:10px;align-items:baseline;
+  padding:5px 0}
+.events .tm{color:var(--t3)}
+.events .kk{color:var(--t2)}
+.events .ff{color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font:10px var(--mono);color:var(--t2);border:1px solid var(--line);
+  border-radius:4px;padding:1px 6px;letter-spacing:.05em}
+.events li.peek .erow{cursor:pointer}
+.events li.peek .erow:hover .kk{color:var(--t1)}
+.peekrow{display:none;padding:2px 0 8px 70px}
+.events li.open .peekrow{display:flex;flex-wrap:wrap;gap:6px}
+.pk{font:10.5px var(--mono);color:var(--t2);border:1px solid var(--line);border-radius:6px;
+  padding:3px 8px;background:var(--panel2)}
+.pk b{color:var(--t1);font-weight:600}
+.events .emptyline{display:block;color:var(--t3);padding:8px 0;border:none}
+
+/* runs tab */
+.runs{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0 0 6px;list-style:none;font:12px var(--mono)}
+.runs li{border-bottom:1px solid var(--line-soft)}
+.runs .rrow{display:grid;grid-template-columns:60px 1fr 44px 62px 14px;gap:10px;align-items:baseline;padding:6px 0;cursor:pointer}
+.runs .rrow:hover .rl{color:var(--t1)}
+.runs .tm{color:var(--t3)}
+.runs .rl{color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.runs .rl b{color:var(--t1);font-weight:600}
+.runs .rl span{color:var(--t3)}
+.xb{font:600 10px var(--mono);border-radius:4px;padding:1px 7px;text-align:center}
+.xb.pass{color:var(--ok);background:var(--ok-dim)}
+.xb.fail{color:#d07b7b;background:rgba(208,123,123,.14)}
+.xb.run{color:var(--run);background:var(--run-dim)}
+.runs .du{color:var(--t3);text-align:right}
+.runs .cv2{color:var(--t3);text-align:center}
+.runs .rdet{display:none;padding:0 0 8px 70px;color:var(--t3);font-size:11px}
+.runs li.open .rdet{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.runs .emptyline{display:block;color:var(--t3);padding:8px 0;border:none;cursor:default}
+
+/* bom tab */
+.bomhead{flex:none;display:flex;gap:12px;font:10.5px var(--mono);color:var(--t3);margin-bottom:6px}
+.bomhead b{color:var(--t2);font-weight:600}
+.bom{flex:1;min-height:0;overflow-y:auto;margin:0;padding:0 0 6px;list-style:none;font:12px var(--mono)}
+.bom li{display:grid;grid-template-columns:1.2fr .9fr 1.3fr 34px;gap:10px;padding:5px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.bom .rf{color:var(--t1)}
+.bom .vl{color:var(--t2)}
+.bom .fp{color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bom .qt{color:var(--t3);text-align:right}
+.bom .bh{color:var(--t3);font-size:10px;letter-spacing:.08em;border-bottom-color:var(--line)}
+.bom .emptyline{display:block;color:var(--t3);padding:8px 0;border:none}
+
+/* ===== chat column ===== */
+.chat{display:flex;flex-direction:column;min-height:0}
+.chat-head{flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-bottom:1px solid var(--line-soft)}
+.chat-head h2{margin:0;font:600 11px var(--sys);letter-spacing:.09em;text-transform:uppercase;color:var(--t3)}
+.workind{display:none;align-items:center;gap:6px;font:10.5px var(--mono);color:var(--run)}
+.workind.on{display:flex}
+.workind .pulse{width:6px;height:6px}
+.transcript{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:86%;display:flex;flex-direction:column}
+.msg.agent{align-self:flex-start}
+.msg.user{align-self:flex-end;align-items:flex-end}
+.bub{padding:8px 11px;border-radius:13px;font:13px/1.45 var(--sys);color:var(--t1);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.04));
+  border:1px solid var(--line);word-break:break-word}
+.msg.agent .bub{border-top-left-radius:4px}
+.msg.user .bub{background:linear-gradient(180deg,rgba(122,176,245,.20),rgba(122,176,245,.12));
+  border-color:rgba(122,176,245,.30);border-top-right-radius:4px}
+.mmeta{display:flex;align-items:center;gap:6px;margin-top:3px;font:10px var(--mono);color:var(--t3)}
+.mdot{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--t3);flex:none}
+.mdot.dispatched{border-color:transparent;background:var(--accent)}
+.mdot.answered{border-color:transparent;background:var(--ok)}
+.newpill{align-self:center;margin:2px 0;padding:3px 12px;border-radius:999px;
+  border:1px solid var(--line);background:var(--panel2);cursor:pointer;
+  font:10.5px var(--mono);color:var(--t2);display:none}
+.newpill.on{display:block}
+.chat-in{flex:none;display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line-soft)}
+.chat-in input{
+  flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel2);color:var(--t1);font:13px var(--sys);outline:none;
+}
+.chat-in input:focus{border-color:rgba(122,176,245,.45)}
+.chat-in input::placeholder{color:var(--t3)}
+.chat-in button{
+  flex:none;padding:0 14px;border-radius:10px;border:1px solid rgba(122,176,245,.35);
+  background:var(--accent-dim);color:var(--accent);font:600 12px var(--sys);cursor:pointer;
+}
+.chat-in button:hover{color:var(--t1)}
+
+/* ===== empty-project dimming ===== */
+body.empty .panel,body.empty .pane{opacity:.45}
+body.empty .now h1{color:var(--t3)}
+
+/* ===== mock state switcher (delete in implementation; lives in topbar) ===== */
+.mockbar{display:flex;gap:3px;align-items:center;padding:4px 6px;border-radius:8px;
+  border:1px solid var(--line);background:var(--panel2);font:11px var(--mono)}
+.mockbar span{color:var(--t3);letter-spacing:.08em;margin-right:2px}
+.mockbar button{border:0;background:transparent;color:var(--t2);font:11px var(--mono);
+  padding:3px 8px;border-radius:5px;cursor:pointer}
+.mockbar button:hover{color:var(--t1)}
+.mockbar button.on{background:var(--accent-dim);color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">EDA<em>-VIEW</em></div>
+  <div class="proj" id="proj">rc_led</div>
+  <div class="sp"></div>
+  <div class="mockbar" id="mockbar">
+    <span>MOCK</span>
+    <button data-v="running" class="on">running</button>
+    <button data-v="idle">idle</button>
+    <button data-v="noproject">no project</button>
+    <button data-v="unknown">stage unknown</button>
+    <button data-v="chat">chat</button>
+    <button data-v="zoomed">zoomed</button>
+  </div>
+  <div class="expwrap">
+    <button class="expbtn" id="expbtn">EXPORT <span style="color:var(--t3)">&#9662;</span></button>
+    <div class="expmenu panel" id="expmenu"></div>
+  </div>
+  <div class="live"><i class="dot on" id="livedot"></i><span id="livetext">live · poll 2 s</span></div>
+  <div class="url" id="url">localhost:8766</div>
+</header>
+
+<main>
+  <aside class="colL">
+
+    <div class="lstack">
+      <section class="panel now">
+        <div class="eyebrow" id="eyebrow">Stage 3 / 6</div>
+        <h1 id="stname">Routing</h1>
+        <div class="now-sub" id="stsub">DESIGN-STATE.md</div>
+        <div class="now-act" id="nowact">
+          <span class="pulse"></span>
+          <span class="na-tag" id="na-tag">NOW</span>
+          <div><span class="na-main" id="na-main">Autorouting</span>
+               <span class="na-meta" id="na-meta">freerouting · pid 48211 · 2m 14s</span></div>
+        </div>
+        <div class="conv" id="conv"></div>
+      </section>
+
+      <section class="panel decisions">
+        <h2>Decisions &amp; open items</h2>
+        <div class="d-text" id="dtext"></div>
+        <div class="d-updated" id="dupdated"></div>
+      </section>
+    </div>
+
+    <section class="panel ladder">
+      <h2>Stage ladder</h2>
+      <div class="rows" id="ladder"></div>
+      <div class="tl">
+        <div class="tl-bar" id="tlbar"></div>
+        <div class="tl-lb" id="tllb"></div>
+      </div>
+    </section>
+
+  </aside>
+
+  <section class="colM">
+
+    <div class="views">
+
+      <div class="pane">
+        <div class="pane-head"><span class="lb">PCB · 3D</span><span class="rd" id="rd-pcb">—</span></div>
+        <div class="zp" id="zp-pcb">
+          <img id="img-pcb" alt="PCB 3D view" draggable="false">
+          <div class="zbadge" hidden></div>
+          <div class="zctl"><button data-z="in">+</button><button data-z="out">&#8722;</button><button data-z="fit">fit</button></div>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head"><span class="lb">Schematic</span><span class="rd" id="rd-sch">—</span></div>
+        <div class="zp" id="zp-sch">
+          <img id="img-sch" alt="Schematic" draggable="false">
+          <div class="zbadge" hidden></div>
+          <div class="zctl"><button data-z="in">+</button><button data-z="out">&#8722;</button><button data-z="fit">fit</button></div>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head"><span class="lb">Copper<span class="cnt" id="cu-cnt">2 Cu layers</span></span><span class="rd" id="rd-cu">—</span></div>
+        <div class="subtabs" id="cu-tabs"></div>
+        <div class="zp" id="zp-cu">
+          <img id="img-cu" alt="Copper layer" draggable="false">
+          <div class="zbadge" hidden></div>
+          <div class="zctl"><button data-z="in">+</button><button data-z="out">&#8722;</button><button data-z="fit">fit</button></div>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head"><span class="lb">SIM</span><span class="rd" id="rd-sim">—</span></div>
+        <div class="subtabs" id="sim-tabs"></div>
+        <div class="zp" id="zp-sim">
+          <div id="simhost" style="position:absolute;inset:0"></div>
+          <div class="zbadge" hidden></div>
+          <div class="zctl"><button data-z="in">+</button><button data-z="out">&#8722;</button><button data-z="fit">fit</button></div>
+        </div>
+        <div class="simfoot" id="simfoot">
+          <span class="lgd" id="simlgd"></span>
+          <span id="simmeas"></span>
+        </div>
+      </div>
+
+    </div>
+
+    <section class="panel tabs">
+      <div class="tabbar">
+        <button data-tab="act" class="on">ACTIVITY</button>
+        <button data-tab="runs">RUNS</button>
+        <button data-tab="bom">BOM</button>
+      </div>
+      <div class="tabbody">
+        <div id="tab-act" style="flex:1;min-height:0;display:flex;flex-direction:column">
+          <div class="act-tools" id="tools"></div>
+          <ul class="events" id="events"></ul>
+        </div>
+        <ul class="runs" id="runs" style="display:none"></ul>
+        <div id="tab-bom" style="flex:1;min-height:0;display:none;flex-direction:column">
+          <div class="bomhead" id="bomhead"></div>
+          <ul class="bom" id="bom"></ul>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <section class="panel chat">
+    <div class="chat-head">
+      <h2>Chat</h2>
+      <span class="workind" id="workind"><i class="pulse"></i>agent working&#8230;</span>
+    </div>
+    <div class="transcript" id="transcript">
+      <button class="newpill" id="newpill">&#8595; new messages</button>
+    </div>
+    <form class="chat-in" id="chatin">
+      <input id="chatinput" placeholder="Message the agent&#8230;" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+</main>
+
+<script>
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var LADDER=["Setup","Spec","Placement","Routing","Validation","Fab"];
+
+/* ---------- fake data (mock only — implementation reads status.json) ---------- */
+var DATA={
+  running:{
+    proj:"rc_led", url:"localhost:8766", empty:false,
+    stage:{n:3,name:"Routing",updated:"16:56:40",ago:"updated 2 min ago",
+      notes:"Placed U1, R1–R4, C1–C2, D1 — LED loop kept short\nOpen: verify RC time constant vs spec (t ≈ 0.33 s)\nCopper clearance 0.2 mm for the power path"},
+    running:[
+      {label:"Autorouting",tool:"freerouting",pid:48211,elapsed:134,fr:{pass:7,score:"94.2",unconn:0,viol:0}},
+      {label:"Rendering",tool:"kicad_render.py",pid:48302,elapsed:7}],
+    events:[
+      {t:"16:58:12",k:"DSN export — autoroute started",f:"rc_led.dsn"},
+      {t:"16:56:40",k:"Stage/state update",f:"DESIGN-STATE.md",agent:true},
+      {t:"16:55:03",k:"Board saved",f:"rc_led.kicad_pcb"},
+      {t:"16:54:58",k:"Schematic saved",f:"rc_led.kicad_sch"},
+      {t:"16:41:22",k:"Report written",f:"rc_led-drc.json",peek:true,
+       rep:[["violations","0"],["nets checked","42"],["clearance","0.20 mm"]]},
+      {t:"16:40:05",k:"Report written",f:"rc_led-erc.json",peek:true,
+       rep:[["errors","0"],["warnings","1"],["pin map","18/18"]]},
+      {t:"16:32:10",k:"Route result imported",f:"rc_led.ses"},
+      {t:"16:30:44",k:"Board saved",f:"rc_led.kicad_pcb"}],
+    views:{pcb:"rendered 16:58:13",sch:"rendered 16:55:04",cu:"rendered 16:58:14"},
+    layers:["F.Cu","B.Cu"],
+    bom:{updated:"16:55:10",lines:12,groups:[
+      {refs:"R1, R2",value:"10k",fp:"R_0603",qty:2},
+      {refs:"R3",value:"1k",fp:"R_0603",qty:1},
+      {refs:"R4",value:"470",fp:"R_0603",qty:1},
+      {refs:"C1, C2",value:"100n",fp:"C_0402",qty:2},
+      {refs:"C3",value:"10µ",fp:"C_0805",qty:1},
+      {refs:"D1",value:"LED green",fp:"LED_0603",qty:1},
+      {refs:"U1",value:"NE555",fp:"SOIC-8",qty:1},
+      {refs:"J1, J2",value:"Conn 1×3",fp:"PinHeader_2.54mm",qty:2}]},
+    runs:[
+      {t:"16:58:12",tool:"freerouting",label:"Autorouting",exit:null,dur:134,detail:"Job 'rc_led' running — Optimizer pass #7",met:[]},
+      {t:"16:41:22",tool:"kicad_drc.py",label:"DRC",exit:0,dur:11,detail:"rc_led.kicad_pcb → reports/rc_led-drc.json",met:[["violations","0"],["nets","42"]]},
+      {t:"16:40:05",tool:"kicad_erc.py",label:"ERC",exit:0,dur:8,detail:"rc_led.kicad_sch → reports/rc_led-erc.json",met:[["errors","0"],["warnings","1"]]},
+      {t:"16:32:11",tool:"kicad_render.py",label:"Render PCB",exit:0,dur:6,detail:"--view top --png",met:[["size","784×436"]]},
+      {t:"16:30:44",tool:"hdl_netlist_svg.py",label:"Schematic SVG",exit:0,dur:3,detail:"rc_led.kicad_sch → sch.svg",met:[]},
+      {t:"16:12:09",tool:"spice_run.py",label:"Sim tran",exit:0,dur:3,detail:"sim/rc_led-tran.cir --want-raw",met:[["points","2 000"],["series","2"]]},
+      {t:"15:58:41",tool:"kicad_autoroute.py",label:"Autoroute (retry)",exit:1,dur:41,detail:"freerouting jar timeout after 40 s",met:[]}],
+    stage_history:[
+      {n:0,name:"Setup",dur:62},{n:1,name:"Spec",dur:88},{n:2,name:"Placement",dur:213},
+      {n:3,name:"Routing",dur:null}],
+    conv:{score:[55,63,71,80,86,90,94],unconn:[7,5,4,2,1,0,0],drc:[3,2,2,1,0,0,0]},
+    chat:{tail:[
+      {ts:"16:52:01",role:"agent",text:"Stage 3 started — autorouting the LED loop with freerouting, 6 nets to solve."},
+      {ts:"16:56:40",role:"agent",text:"Placement locked: U1 center, R1–R4 on the right rail, C1–C2 decoupling at pin 8."},
+      {ts:"16:57:30",role:"user",text:"Keep the RC loop traces under 20 mm.",id:"9f2a1c"},
+      {ts:"16:57:31",role:"agent",text:"Will do — I'll check the loop length after the first route pass."},
+      {ts:"16:58:20",role:"user",text:"Wie steht's um den DRC?",id:"b7e40d"}],
+      dispatch:{"9f2a1c":"answered","b7e40d":"dispatched"}},
+    sim:{running:false,analyses:[
+      {kind:"tran",points:2000,x:{name:"time",unit:"s"},
+       series:[{name:"V(in)",unit:"V",color:"#57b87f"},{name:"V(out)",unit:"V",color:"#7ab0f5"}],
+       measures:[["V(out) p-p","2.04 V"],["V(out) avg","1.61 V"],["t rise","1.8 ms"]]},
+      {kind:"ac",points:160,x:{name:"freq",unit:"Hz",log:true},
+       series:[{name:"V(out)",unit:"dB",color:"#7ab0f5"}],
+       measures:[["-3 dB @","1.02 kHz"],["gain DC","0.0 dB"]]},
+      {kind:"op",points:0,x:null,series:[],
+       measures:[["V(in)","5.00 V"],["V(out)","3.33 V"],["I(R1)","167 µA"]]}]},
+    export:{groups:[
+      {label:"KiCad",items:[["rc_led.kicad_sch","12.4 kB"],["rc_led.kicad_pcb","38.1 kB"],["rc_led.kicad_pro","0.9 kB"],["Project ZIP","51.2 kB"]]},
+      {label:"EasyEDA",items:[["EasyEDA ZIP","412.8 kB"]]},
+      {label:"LTspice",items:[["rc_led-tran.cir","1.8 kB"],["rc_led-tran.raw","1.2 MB"]]}],
+      note:"EasyEDA Pro: File → Import → KiCad (project or gerbers). LTspice: open .cir / .raw directly."}
+  },
+
+  idle:{
+    proj:"rc_led", url:"localhost:8766", empty:false,
+    stage:{n:3,name:"Routing",updated:"16:56:40",ago:"updated 26 min ago",
+      notes:"Placed U1, R1–R4, C1–C2, D1 — LED loop kept short\nOpen: verify RC time constant vs spec (t ≈ 0.33 s)"},
+    running:[],
+    events:[
+      {t:"16:32:10",k:"Route result imported",f:"rc_led.ses"},
+      {t:"16:30:44",k:"Board saved",f:"rc_led.kicad_pcb"},
+      {t:"16:29:51",k:"Stage/state update",f:"DESIGN-STATE.md",agent:true}],
+    views:{pcb:"rendered 16:32:11",sch:"rendered 16:30:45",cu:"rendered 16:32:11"},
+    layers:["F.Cu","B.Cu"],
+    bom:{updated:"16:55:10",lines:12,groups:[
+      {refs:"R1, R2",value:"10k",fp:"R_0603",qty:2},
+      {refs:"R3",value:"1k",fp:"R_0603",qty:1},
+      {refs:"R4",value:"470",fp:"R_0603",qty:1},
+      {refs:"C1, C2",value:"100n",fp:"C_0402",qty:2},
+      {refs:"C3",value:"10µ",fp:"C_0805",qty:1},
+      {refs:"D1",value:"LED green",fp:"LED_0603",qty:1},
+      {refs:"U1",value:"NE555",fp:"SOIC-8",qty:1},
+      {refs:"J1, J2",value:"Conn 1×3",fp:"PinHeader_2.54mm",qty:2}]},
+    runs:[
+      {t:"16:41:22",tool:"kicad_drc.py",label:"DRC",exit:0,dur:11,detail:"rc_led.kicad_pcb → reports/rc_led-drc.json",met:[["violations","0"]]},
+      {t:"16:32:11",tool:"kicad_render.py",label:"Render PCB",exit:0,dur:6,detail:"--view top --png",met:[]},
+      {t:"16:30:44",tool:"hdl_netlist_svg.py",label:"Schematic SVG",exit:0,dur:3,detail:"rc_led.kicad_sch → sch.svg",met:[]}],
+    stage_history:[
+      {n:0,name:"Setup",dur:62},{n:1,name:"Spec",dur:88},{n:2,name:"Placement",dur:213},{n:3,name:"Routing",dur:214}],
+    conv:{score:[55,63,71,80,86,90,94],unconn:[7,5,4,2,1,0,0],drc:[3,2,2,1,0,0,0]},
+    chat:{tail:[
+      {ts:"16:32:11",role:"agent",text:"Route imported and rendered. Board saved — stage stays at Routing until DRC passes."},
+      {ts:"16:33:02",role:"user",text:"Sieht gut aus, weiter mit Validation.",id:"4c8d21"}],
+      dispatch:{"4c8d21":"answered"}},
+    sim:{running:false,analyses:[
+      {kind:"tran",points:2000,x:{name:"time",unit:"s"},
+       series:[{name:"V(in)",unit:"V",color:"#57b87f"},{name:"V(out)",unit:"V",color:"#7ab0f5"}],
+       measures:[["V(out) p-p","2.04 V"],["V(out) avg","1.61 V"],["t rise","1.8 ms"]]},
+      {kind:"ac",points:160,x:{name:"freq",unit:"Hz",log:true},
+       series:[{name:"V(out)",unit:"dB",color:"#7ab0f5"}],
+       measures:[["-3 dB @","1.02 kHz"],["gain DC","0.0 dB"]]},
+      {kind:"op",points:0,x:null,series:[],
+       measures:[["V(in)","5.00 V"],["V(out)","3.33 V"],["I(R1)","167 µA"]]}]},
+    export:{groups:[
+      {label:"KiCad",items:[["rc_led.kicad_sch","12.4 kB"],["rc_led.kicad_pcb","38.1 kB"],["rc_led.kicad_pro","0.9 kB"],["Project ZIP","51.2 kB"]]},
+      {label:"EasyEDA",items:[["EasyEDA ZIP","412.8 kB"]]},
+      {label:"LTspice",items:[["rc_led-tran.cir","1.8 kB"],["rc_led-tran.raw","1.2 MB"]]}],
+      note:"EasyEDA Pro: File → Import → KiCad (project or gerbers). LTspice: open .cir / .raw directly."}
+  },
+
+  noproject:{
+    proj:"no project", url:"localhost:8766", empty:true,
+    stage:null, running:[], events:[],
+    views:{pcb:null,sch:null,cu:null}, layers:[],
+    bom:null, runs:[], stage_history:[], conv:null,
+    chat:{tail:[],dispatch:{}},
+    sim:{running:false,analyses:[]},
+    export:null
+  },
+
+  unknown:{
+    proj:"rc_led", url:"localhost:8766", empty:false,
+    stage:null,
+    running:[{label:"Rendering",tool:"kicad_render.py",pid:48302,elapsed:7}],
+    events:[
+      {t:"16:55:03",k:"Board saved",f:"rc_led.kicad_pcb"},
+      {t:"16:54:58",k:"Schematic saved",f:"rc_led.kicad_sch"}],
+    views:{pcb:"rendered 16:55:04",sch:"rendered 16:54:59",cu:"rendered 16:55:05"},
+    layers:["F.Cu","B.Cu"],
+    bom:{updated:"16:55:10",lines:12,groups:[
+      {refs:"R1, R2",value:"10k",fp:"R_0603",qty:2},
+      {refs:"U1",value:"NE555",fp:"SOIC-8",qty:1},
+      {refs:"D1",value:"LED green",fp:"LED_0603",qty:1}]},
+    runs:[{t:"16:55:04",tool:"kicad_render.py",label:"Render PCB",exit:0,dur:6,detail:"--view top --png",met:[]}],
+    stage_history:[], conv:null,
+    chat:{tail:[
+      {ts:"16:54:59",role:"agent",text:"Board changed on disk — re-rendering all views."}],
+      dispatch:{}},
+    sim:{running:false,analyses:[]},
+    export:{groups:[
+      {label:"KiCad",items:[["rc_led.kicad_sch","12.4 kB"],["rc_led.kicad_pcb","38.1 kB"],["rc_led.kicad_pro","0.9 kB"],["Project ZIP","51.2 kB"]]},
+      {label:"LTspice",items:[["rc_led-tran.cir","1.8 kB"]]}],
+      note:"EasyEDA Pro: File → Import → KiCad (project or gerbers)."}
+  },
+
+  chat:{
+    proj:"rc_led", url:"localhost:8766", empty:false,
+    stage:{n:3,name:"Routing",updated:"16:56:40",ago:"updated 1 min ago",
+      notes:"Placed U1, R1–R4, C1–C2, D1 — LED loop kept short\nOpen: verify RC time constant vs spec (t ≈ 0.33 s)"},
+    running:[{label:"Autorouting",tool:"freerouting",pid:48211,elapsed:180,fr:{pass:8,score:"94.2",unconn:0,viol:0}}],
+    events:[
+      {t:"16:58:12",k:"DSN export — autoroute started",f:"rc_led.dsn"},
+      {t:"16:56:40",k:"Stage/state update",f:"DESIGN-STATE.md",agent:true},
+      {t:"16:55:03",k:"Board saved",f:"rc_led.kicad_pcb"},
+      {t:"16:41:22",k:"Report written",f:"rc_led-drc.json",peek:true,
+       rep:[["violations","0"],["nets checked","42"]]}],
+    views:{pcb:"rendered 16:58:13",sch:"rendered 16:55:04",cu:"rendered 16:58:14"},
+    layers:["F.Cu","B.Cu"],
+    bom:{updated:"16:55:10",lines:12,groups:[
+      {refs:"R1, R2",value:"10k",fp:"R_0603",qty:2},
+      {refs:"C1, C2",value:"100n",fp:"C_0402",qty:2},
+      {refs:"U1",value:"NE555",fp:"SOIC-8",qty:1}]},
+    runs:[
+      {t:"16:58:12",tool:"freerouting",label:"Autorouting",exit:null,dur:180,detail:"Job 'rc_led' running — Optimizer pass #8",met:[]},
+      {t:"16:41:22",tool:"kicad_drc.py",label:"DRC",exit:0,dur:11,detail:"rc_led.kicad_pcb → reports/rc_led-drc.json",met:[["violations","0"]]}],
+    stage_history:[
+      {n:0,name:"Setup",dur:62},{n:1,name:"Spec",dur:88},{n:2,name:"Placement",dur:213},
+      {n:3,name:"Routing",dur:null}],
+    conv:{score:[55,63,71,80,86,90,94],unconn:[7,5,4,2,1,0,0],drc:[3,2,2,1,0,0,0]},
+    chat:{tail:[
+      {ts:"16:52:01",role:"agent",text:"Stage 3 started — autorouting the LED loop with freerouting, 6 nets to solve."},
+      {ts:"16:56:40",role:"agent",text:"Placement locked: U1 center, R1–R4 on the right rail, C1–C2 decoupling at pin 8."},
+      {ts:"16:57:30",role:"user",text:"Keep the RC loop traces under 20 mm.",id:"9f2a1c"},
+      {ts:"16:57:31",role:"agent",text:"Will do — I'll check the loop length after the first route pass."},
+      {ts:"16:58:20",role:"user",text:"Wie steht's um den DRC?",id:"b7e40d"},
+      {ts:"16:59:02",role:"user",text:"Und wenn Violations auftauchen, stoppe und frag mich.",id:"c11aa3"}],
+      dispatch:{"9f2a1c":"answered","b7e40d":"dispatched","c11aa3":"new"}},
+    sim:{running:true,analyses:[
+      {kind:"tran",points:2000,x:{name:"time",unit:"s"},
+       series:[{name:"V(in)",unit:"V",color:"#57b87f"},{name:"V(out)",unit:"V",color:"#7ab0f5"}],
+       measures:[["V(out) p-p","2.04 V"],["V(out) avg","1.61 V"],["t rise","1.8 ms"]]}]},
+    export:{groups:[
+      {label:"KiCad",items:[["rc_led.kicad_sch","12.4 kB"],["rc_led.kicad_pcb","38.1 kB"],["rc_led.kicad_pro","0.9 kB"],["Project ZIP","51.2 kB"]]},
+      {label:"EasyEDA",items:[["EasyEDA ZIP","412.8 kB"]]},
+      {label:"LTspice",items:[["rc_led-tran.cir","1.8 kB"],["rc_led-tran.raw","1.2 MB"]]}],
+      note:"EasyEDA Pro: File → Import → KiCad (project or gerbers). LTspice: open .cir / .raw directly."}
+  },
+
+  zoomed:{
+    proj:"rc_led", url:"localhost:8766", empty:false,
+    stage:{n:3,name:"Routing",updated:"16:56:40",ago:"updated 2 min ago",
+      notes:"Placed U1, R1–R4, C1–C2, D1 — LED loop kept short"},
+    running:[],
+    events:[{t:"16:55:03",k:"Board saved",f:"rc_led.kicad_pcb"}],
+    views:{pcb:"rendered 16:58:13",sch:"rendered 16:55:04",cu:"rendered 16:58:14"},
+    layers:["F.Cu","B.Cu"],
+    bom:{updated:"16:55:10",lines:3,groups:[{refs:"R1, R2",value:"10k",fp:"R_0603",qty:2},{refs:"U1",value:"NE555",fp:"SOIC-8",qty:1},{refs:"D1",value:"LED green",fp:"LED_0603",qty:1}]},
+    runs:[{t:"16:41:22",tool:"kicad_drc.py",label:"DRC",exit:0,dur:11,detail:"rc_led-drc.json",met:[["violations","0"]]}],
+    stage_history:[{n:0,name:"Setup",dur:62},{n:1,name:"Spec",dur:88},{n:2,name:"Placement",dur:213}],
+    conv:{score:[55,63,71,80,86,90,94],unconn:[7,5,4,2,1,0,0],drc:[3,2,2,1,0,0,0]},
+    chat:{tail:[{ts:"16:52:01",role:"agent",text:"Stage 3 started — autorouting."}],dispatch:{}},
+    sim:{running:false,analyses:[
+      {kind:"tran",points:2000,x:{name:"time",unit:"s"},
+       series:[{name:"V(in)",unit:"V",color:"#57b87f"},{name:"V(out)",unit:"V",color:"#7ab0f5"}],
+       measures:[["V(out) p-p","2.04 V"],["V(out) avg","1.61 V"],["t rise","1.8 ms"]]}]},
+    export:{groups:[
+      {label:"KiCad",items:[["rc_led.kicad_sch","12.4 kB"],["rc_led.kicad_pcb","38.1 kB"],["Project ZIP","51.2 kB"]]}],
+      note:"EasyEDA Pro: File → Import → KiCad."}
+  }
+};
+
+/* ---------- placeholder image generators (mock only; real page uses png/svg URLs) ---------- */
+function ph(label,sub){
+  var g="";
+  for(var x=40;x<784;x+=52)g+="<line x1='"+x+"' y1='0' x2='"+x+"' y2='436' stroke='#141922' stroke-width='1'/>";
+  for(var y=40;y<436;y+=52)g+="<line x1='0' y1='"+y+"' x2='784' y2='"+y+"' stroke='#141922' stroke-width='1'/>";
+  var s="<svg xmlns='http://www.w3.org/2000/svg' width='784' height='436'>"+
+    "<rect width='784' height='436' fill='#0e1116'/>"+g+
+    "<text x='50%' y='47%' text-anchor='middle' font-family='Menlo,monospace' font-size='15' fill='#4a5560'>"+label+"</text>"+
+    "<text x='50%' y='55%' text-anchor='middle' font-family='Menlo,monospace' font-size='11' fill='#47505a'>"+sub+"</text></svg>";
+  return "data:image/svg+xml;utf8,"+encodeURIComponent(s);
+}
+/* copper placeholder: board outline + traces/pads/vias in per-layer tones */
+function phCu(layer,sub){
+  var col=layer==="F.Cu"?"#c26d68":(layer==="B.Cu"?"#67a67c":"#8b93a0");
+  var pad=layer==="F.Cu"?"#e0a49b":(layer==="B.Cu"?"#a3cfb4":"#b7bec9");
+  var g="";
+  if(layer==="Edge.Cuts"){
+    g="<rect x='60' y='48' width='664' height='340' fill='none' stroke='"+col+"' stroke-width='1.5'/>"+
+      "<rect x='72' y='60' width='640' height='316' fill='none' stroke='"+col+"' stroke-width='.7' stroke-dasharray='6 5'/>"+
+      "<text x='392' y='42' text-anchor='middle' font-family='Menlo,monospace' font-size='10' fill='"+col+"'>62 × 34 mm</text>";
+  }else{
+    var i,tr="";
+    for(i=0;i<7;i++){var y0=80+i*42;
+      tr+="<path d='M 90 "+y0+" H 340 Q 360 "+y0+" 380 "+(y0+18)+" H 690' fill='none' stroke='"+col+"' stroke-width='3' stroke-linecap='round'/>";}
+    if(layer==="B.Cu")tr="<g transform='rotate(90 392 218)'>"+tr+"</g>";
+    var pads="",vis="";
+    for(i=0;i<5;i++){pads+="<rect x='"+(100+i*140)+"' y='66' width='18' height='12' rx='2' fill='"+pad+"'/>";
+      pads+="<rect x='"+(100+i*140)+"' y='358' width='18' height='12' rx='2' fill='"+pad+"'/>";}
+    for(i=0;i<9;i++)vis+="<circle cx='"+(140+i*62)+"' cy='"+(120+(i%3)*90)+"' r='4' fill='"+pad+"'/><circle cx='"+(140+i*62)+"' cy='"+(120+(i%3)*90)+"' r='1.6' fill='#0e1116'/>";
+    g=tr+pads+vis;
+  }
+  var s="<svg xmlns='http://www.w3.org/2000/svg' width='784' height='436'>"+
+    "<rect width='784' height='436' fill='#0e1116'/>"+g+
+    "<text x='50%' y='30' text-anchor='middle' font-family='Menlo,monospace' font-size='11' fill='#47505a'>"+layer+" · "+sub+"</text></svg>";
+  return "data:image/svg+xml;utf8,"+encodeURIComponent(s);
+}
+
+/* keep old image until new one decoded (same technique as production refresh) */
+function refreshImage(img,src){var pre=new Image();pre.onload=function(){img.src=src};pre.src=src}
+
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m+"m "+String(r).padStart(2,"0")+"s"}
+function fmtDur(s){if(s==null)return "…";if(s<60)return s+"s";return fmt(s)}
+
+/* ---------- pan & zoom (shared by image panes + sim plot) ---------- */
+var PZ={};  /* port id -> {port, el, z, tx, ty, svg} */
+function clamp01(v,a,b){return v<a?a:(v>b?b:v)}
+function pzApply(p){
+  if(!p.el)return;
+  if(p.svg)p.el.setAttribute("transform","translate("+p.tx+","+p.ty+") scale("+p.z+")");
+  else p.el.style.transform="translate("+p.tx+"px,"+p.ty+"px) scale("+p.z+")";
+  var bd=p.port.querySelector(".zbadge");
+  if(p.z>1.005){bd.hidden=false;bd.textContent=Math.round(p.z*100)+"%"}
+  else bd.hidden=true;
+}
+function pzClamp(p){
+  var w=p.port.clientWidth,h=p.port.clientHeight;
+  p.tx=clamp01(p.tx,w*(1-p.z),0);p.ty=clamp01(p.ty,h*(1-p.z),0);
+}
+function pzZoomAt(p,cx,cy,f){
+  var r=p.port.getBoundingClientRect();
+  var px=cx-r.left,py=cy-r.top;
+  var z2=clamp01(p.z*f,1,8);
+  p.tx=px-(px-p.tx)*(z2/p.z);p.ty=py-(py-p.ty)*(z2/p.z);p.z=z2;
+  pzClamp(p);pzApply(p);
+}
+function pzReset(p){p.z=1;p.tx=0;p.ty=0;pzApply(p)}
+function pzInit(port,mover,svg){
+  var p={port:port,el:mover||null,z:1,tx:0,ty:0,svg:!!svg};PZ[port.id]=p;
+  port.addEventListener("wheel",function(e){
+    e.preventDefault();pzZoomAt(p,e.clientX,e.clientY,Math.exp(-e.deltaY*0.0016));
+  },{passive:false});
+  port.addEventListener("pointerdown",function(e){
+    if(e.button!==0)return;
+    p.sx=e.clientX-p.tx;p.sy=e.clientY-p.ty;p.drag=true;
+    port.classList.add("drag");port.setPointerCapture(e.pointerId);
+  });
+  port.addEventListener("pointermove",function(e){
+    if(!p.drag)return;
+    p.tx=e.clientX-p.sx;p.ty=e.clientY-p.sy;pzClamp(p);pzApply(p);
+  });
+  function up(){p.drag=false;port.classList.remove("drag")}
+  port.addEventListener("pointerup",up);port.addEventListener("pointercancel",up);
+  port.addEventListener("dblclick",function(){pzReset(p)});
+  port.querySelectorAll(".zctl button").forEach(function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      var z=b.dataset.z;
+      if(z==="fit")pzReset(p);
+      else{
+        var r=port.getBoundingClientRect();
+        pzZoomAt(p,r.left+r.width/2,r.top+r.height/2,z==="in"?1.4:1/1.4);
+      }
+    });
+  });
+  return p;
+}
+
+/* ---------- sparkline ---------- */
+function spark(a,w,h){
+  if(!a||!a.length)return "";
+  var mn=Math.min.apply(null,a),mx=Math.max.apply(null,a),rg=(mx-mn)||1;
+  var pts="";
+  for(var i=0;i<a.length;i++){
+    pts+=(i?" L":"M")+(i/(a.length-1)*(w-2)+1).toFixed(1)+","+(h-2-(a[i]-mn)/rg*(h-5)).toFixed(1);
+  }
+  return "<svg viewBox='0 0 "+w+" "+h+"' preserveAspectRatio='none'>"+
+    "<path d='"+pts+"' fill='none' stroke='rgba(154,160,168,.85)' stroke-width='1.2'/></svg>";
+}
+
+/* ---------- sim: fake waveform data (mock only; real page gets series from status.json.sim) ---------- */
+var SIMDATA={};
+function genSim(){
+  var n=220,i,t,vin=[],vout=[],x=[];
+  var tau=0.9; /* ms */
+  for(i=0;i<n;i++){
+    t=i*10/(n-1);x.push(t);
+    var sq=(t%4)<2?5:0;vin.push(sq);
+    var prev=vout.length?vout[i-1]:0;
+    vout.push(prev+(sq-prev)*(0.02/tau*2.2));
+  }
+  var fx=[],db=[];
+  for(i=0;i<160;i++){
+    var l=i/159,f=10*Math.pow(10000,l);fx.push(l);db.push(-10*Math.log10(1+Math.pow(f/1000,2)));
+  }
+  SIMDATA.tran={x:x,series:{"V(in)":vin,"V(out)":vout}};
+  SIMDATA.ac={x:fx,series:{"V(out)":db}};
+}
+genSim();
+
+/* ---------- sim plot rendering ---------- */
+var simState={an:0,hide:{}};
+function simRender(d){
+  var host=$("#simhost");
+  var W=784,H=436,PX=46,PY=16;
+  var ok=d.sim&&d.sim.analyses&&d.sim.analyses.length;
+  var tabs="",i;
+  if(ok){
+    for(i=0;i<d.sim.analyses.length;i++)
+      tabs+="<button data-an='"+i+"' class='"+(i===simState.an?"on":"")+"'>"+d.sim.analyses[i].kind.toUpperCase()+"</button>";
+  }
+  $("#sim-tabs").innerHTML=ok?tabs:"";
+  $("#sim-tabs").style.display=ok?"flex":"none";
+  document.querySelectorAll("#sim-tabs button").forEach(function(b){
+    b.onclick=function(){simState.an=+b.dataset.an;simState.hide={};render(DATA[window.__v])};
+  });
+  if(!ok){
+    host.innerHTML="<div class='zph'>"+(d.empty?"No project":"No sim outputs<br>run spice_run.py --want-raw")+"</div>";
+    $("#simlgd").innerHTML="";$("#simmeas").innerHTML="";
+    $("#rd-sim").textContent="waiting";
+    PZ["zp-sim"].el=null;
+    return;
+  }
+  var an=d.sim.analyses[Math.min(simState.an,d.sim.analyses.length-1)];
+  $("#rd-sim").textContent=(d.sim.running?"tran running … · ":an.kind+" · ")+
+    (an.points?an.points.toLocaleString("en")+" pts":"values only");
+  var sd=SIMDATA[an.kind];
+  if(!sd||!Object.keys(sd.series).length){
+    host.innerHTML="<div class='zph'>OP — no sweep<br>values in the measures row</div>";
+    $("#simlgd").innerHTML="";$("#simmeas").innerHTML=an.measures.map(function(m){return "<span>"+m[0]+" <b>"+m[1]+"</b></span>"}).join("");
+    PZ["zp-sim"].el=null;
+    return;
+  }
+  /* legend */
+  var lg="";
+  for(i=0;i<an.series.length;i++){
+    var s=an.series[i],off=simState.hide[s.name];
+    lg+="<button data-k='"+s.name+"' class='"+(off?"off":"")+"'><i style='background:"+s.color+"'></i>"+s.name+"</button>";
+  }
+  $("#simlgd").innerHTML=lg;
+  document.querySelectorAll("#simlgd button").forEach(function(b){
+    b.onclick=function(){simState.hide[b.dataset.k]=!simState.hide[b.dataset.k];simRender(DATA[window.__v])};
+  });
+  $("#simmeas").innerHTML=an.measures.map(function(m){return "<span>"+m[0]+" <b>"+m[1]+"</b></span>"}).join("");
+  /* plot svg: grid+axes static, traces in zoomable <g> */
+  var names=Object.keys(sd.series);
+  var ymin=0,ymax=6;
+  if(an.kind==="ac"){ymin=-40;ymax=2}
+  function X(i){return PX+i/(sd.x.length-1)*(W-PX-10)}
+  function Y(v){return H-PY-(v-ymin)/(ymax-ymin)*(H-PY*2)}
+  var grid="",tk="",j;
+  for(j=0;j<=10;j++){var gx=PX+j/10*(W-PX-10);
+    grid+="<line class='grid-l' x1='"+gx+"' y1='"+PY+"' x2='"+gx+"' y2='"+(H-PY)+"'/>";}
+  for(j=0;j<=6;j++){var gy=PY+j/6*(H-PY*2);
+    grid+="<line class='grid-l' x1='"+PX+"' y1='"+gy+"' x2='"+(W-10)+"' y2='"+gy+"'/>";}
+  if(an.kind==="ac"){
+    var fl=["10","100","1k","10k","100k"];
+    for(j=0;j<5;j++){var tx0=PX+j/4*(W-PX-10);
+      tk+="<line class='ax' x1='"+tx0+"' y1='"+(H-PY)+"' x2='"+tx0+"' y2='"+(H-PY+3)+"'/>"+
+      "<text class='tick' x='"+tx0+"' y='"+(H-PY+12)+"' text-anchor='middle'>"+fl[j]+"</text>";}
+  }else{
+    for(j=0;j<=5;j++){var tx1=PX+j/5*(W-PX-10);
+      tk+="<line class='ax' x1='"+tx1+"' y1='"+(H-PY)+"' x2='"+tx1+"' y2='"+(H-PY+3)+"'/>"+
+      "<text class='tick' x='"+tx1+"' y='"+(H-PY+12)+"' text-anchor='middle'>"+(j*2)+"ms</text>";}
+  }
+  for(j=0;j<=4;j++){var ty0=PY+j/4*(H-PY*2);
+    tk+="<line class='ax' x1='"+(PX-3)+"' y1='"+ty0+"' x2='"+PX+"' y2='"+ty0+"'/>"+
+    "<text class='tick' x='"+(PX-6)+"' y='"+(ty0+3)+"' text-anchor='end'>"+
+    (ymax-(j/4)*(ymax-ymin)).toFixed(0)+"</text>";}
+  var tr="";
+  for(i=0;i<an.series.length;i++){
+    var s2=an.series[i];if(simState.hide[s2.name])continue;
+    var arr=sd.series[s2.name],pp="";
+    for(j=0;j<arr.length;j++)pp+=(j?" L":"M")+X(j).toFixed(1)+","+Y(arr[j]).toFixed(1);
+    tr+="<path class='tr' d='"+pp+"' stroke='"+s2.color+"'/>";
+  }
+  var xh="<g class='xh' id='xh' visibility='hidden'>"+
+    "<line id='xh-v' y1='"+PY+"' y2='"+(H-PY)+"'/>"+
+    "<line id='xh-h' x1='"+PX+"' x2='"+(W-10)+"'/>"+
+    "<text id='xh-t' x='"+(W-14)+"' y='"+(PY+12)+"' text-anchor='end'></text></g>";
+  host.innerHTML="<svg class='plot' viewBox='0 0 "+W+" "+H+"' preserveAspectRatio='none'>"+
+    "<rect width='"+W+"' height='"+H+"' fill='#0d1015'/>"+grid+tk+
+    "<g id='plotg'>"+tr+"</g>"+xh+"</svg>";
+  PZ["zp-sim"].el=host.querySelector("#plotg");pzReset(PZ["zp-sim"]);
+  /* crosshair */
+  var svg=host.querySelector("svg"),xhg=svg.querySelector("#xh");
+  svg.addEventListener("mousemove",function(e){
+    var r=svg.getBoundingClientRect();
+    var mx=(e.clientX-r.left)/r.width*W,my=(e.clientY-r.top)/r.height*H;
+    if(mx<PX||mx>W-10||my<PY||my>H-PY){xhg.setAttribute("visibility","hidden");return}
+    xhg.setAttribute("visibility","visible");
+    svg.querySelector("#xh-v").setAttribute("x1",mx);svg.querySelector("#xh-v").setAttribute("x2",mx);
+    svg.querySelector("#xh-h").setAttribute("y1",my);svg.querySelector("#xh-h").setAttribute("y2",my);
+    var idx=clamp01(Math.round((mx-PX)/(W-PX-10)*(sd.x.length-1)),0,sd.x.length-1);
+    var xv=an.kind==="ac"?(10*Math.pow(10000,sd.x[idx])).toFixed(0)+" Hz":sd.x[idx].toFixed(2)+" ms";
+    var yv=sd.series[names[0]][idx];
+    svg.querySelector("#xh-t").textContent=xv+" · "+names[0]+" "+yv.toFixed(2)+" "+an.series[0].unit;
+  });
+  svg.addEventListener("mouseleave",function(){xhg.setAttribute("visibility","hidden")});
+}
+
+/* ---------- chat ---------- */
+function chatRender(d){
+  var tr=$("#transcript");
+  var stick=tr.scrollHeight-tr.scrollTop-tr.clientHeight<40;
+  var html="";
+  var tail=d.chat?d.chat.tail:[];
+  for(var i=0;i<tail.length;i++){
+    var m=tail[i];
+    var st=d.chat&&d.chat.dispatch?d.chat.dispatch[m.id]:null;
+    var dot=st==="answered"?"<i class='mdot answered'></i>":(st==="dispatched"?"<i class='mdot dispatched'></i>":(st?"<i class='mdot'></i>":""));
+    html+="<div class='msg "+m.role+"'><div class='bub'>"+m.text.replace(/</g,"&lt;")+"</div>"+
+      "<div class='mmeta'>"+dot+"<span>"+m.ts+"</span></div></div>";
+  }
+  tr.innerHTML="<button class='newpill' id='newpill'>↓ new messages</button>"+html;
+  if(stick)tr.scrollTop=tr.scrollHeight;
+  $("#newpill").onclick=function(){tr.scrollTop=tr.scrollHeight;this.classList.remove("on")};
+  $("#workind").classList.toggle("on",!!(d.running&&d.running.length));
+  $("#chatinput").disabled=!!d.empty;
+  $("#chatinput").placeholder=d.empty?"No project":"Message the agent…";
+}
+
+/* ---------- export menu ---------- */
+function expRender(d){
+  var m=$("#expmenu"),b=$("#expbtn");
+  if(d.empty||!d.export){m.innerHTML="<div class='expnote'>no project — nothing to export</div>";b.classList.add("dis");return}
+  b.classList.remove("dis");
+  var h="";
+  for(var g=0;g<d.export.groups.length;g++){
+    var grp=d.export.groups[g];h+="<div class='expgrp'><h3>"+grp.label+"</h3>";
+    for(var i=0;i<grp.items.length;i++){
+      h+="<div class='exprow'><span class='fn'>"+grp.items[i][0]+"</span><span class='fs'>"+grp.items[i][1]+"</span><span class='dl'>↓</span></div>";
+    }
+    h+="</div>";
+  }
+  h+="<div class='expnote'>"+(d.export.note||"")+"</div>";
+  m.innerHTML=h;
+}
+
+/* ---------- bottom tabs ---------- */
+document.querySelectorAll(".tabbar button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".tabbar button").forEach(function(x){x.classList.toggle("on",x===b)});
+    var v=b.dataset.tab;
+    $("#tab-act").style.display=v==="act"?"flex":"none";
+    $("#runs").style.display=v==="runs"?"block":"none";
+    $("#tab-bom").style.display=v==="bom"?"flex":"none";
+  });
+});
+
+/* ---------- render ---------- */
+function render(d){
+  $("#proj").textContent=d.proj;
+  $("#url").textContent=d.url;
+  document.body.classList.toggle("empty",!!d.empty);
+
+  /* NOW card */
+  var t=d.running&&d.running[0];
+  if(d.stage){
+    $("#eyebrow").textContent="Stage "+d.stage.n+" / 6";
+    $("#stname").textContent=d.stage.name;
+    $("#stsub").textContent="DESIGN-STATE.md";
+  }else{
+    $("#eyebrow").textContent=d.empty?"—":"No state file";
+    $("#stname").textContent=d.empty?"No project":"Stage unknown";
+    $("#stsub").textContent=d.empty?"start netloom with a project dir":"DESIGN-STATE.md not found";
+  }
+  var tag=$("#na-tag");
+  if(d.empty){
+    $("#nowact").className="now-act idle";
+    $("#nowact").querySelector(".pulse").style.visibility="hidden";
+    tag.style.visibility="hidden";
+    $("#na-main").textContent="Nothing to watch";
+    $("#na-meta").textContent="—";
+  }else if(t){
+    $("#nowact").className="now-act";
+    $("#nowact").querySelector(".pulse").style.visibility="visible";
+    tag.style.visibility="visible";
+    $("#na-main").textContent=t.label;
+    $("#na-meta").textContent=t.fr
+      ?t.tool+" · pass "+t.fr.pass+" · score "+t.fr.score+" · "+fmt(t.elapsed)
+      :t.tool+" · pid "+t.pid+" · "+fmt(t.elapsed);
+  }else{
+    $("#nowact").className="now-act idle";
+    $("#nowact").querySelector(".pulse").style.visibility="hidden";
+    tag.style.visibility="hidden";
+    $("#na-main").textContent="Idle";
+    $("#na-meta").textContent="no tool running";
+  }
+
+  /* convergence strip */
+  var cv=d.conv,ch="";
+  if(cv){
+    ch+="<div class='cv'><div class='cl'><span>score</span><b>"+cv.score[cv.score.length-1]+"</b></div>"+spark(cv.score,90,20)+"</div>"+
+        "<div class='cv'><div class='cl'><span>unconn</span><b>"+cv.unconn[cv.unconn.length-1]+"</b></div>"+spark(cv.unconn,90,20)+"</div>"+
+        "<div class='cv'><div class='cl'><span>drc</span><b>"+cv.drc[cv.drc.length-1]+"</b></div>"+spark(cv.drc,90,20)+"</div>";
+  }
+  $("#conv").innerHTML=ch;
+  $("#conv").style.display=cv?"flex":"none";
+
+  /* ladder + stage timeline */
+  var cur=d.stage?d.stage.n:-1, html="";
+  var hist=d.stage_history||[];
+  var durMap={};for(var hh=0;hh<hist.length;hh++)durMap[hist[hh].n]=hist[hh].dur;
+  for(var i=0;i<6;i++){
+    var st=i<cur?"done":(i===cur?"cur":"todo");
+    html+="<div class='st "+st+"'><span class='mk'>"+(st==="done"?"✓":"")+"</span>"+
+          "<span class='ix'>"+i+"</span><span class='nm'>"+LADDER[i]+"</span>"+
+          "<span class='du'>"+(st==="todo"?"":fmtDur(durMap[i]))+"</span></div>";
+  }
+  $("#ladder").innerHTML=html;
+  /* timeline: current stage without dur yet shows as a growing placeholder slice */
+  var durs=[],tot=0;
+  for(var j2=0;j2<hist.length;j2++){
+    var du=hist[j2].dur;
+    if(du==null&&hist[j2].n===cur){du=Math.max(20,Math.round(tot*0.08));hist[j2]._ph=true}
+    durs.push(du);tot+=du;
+  }
+  var SNAME=["Setup","Spec","Place","Route","Valid","Fab"];
+  var tl="",lb="";
+  for(j2=0;j2<hist.length;j2++){
+    var h2=hist[j2],cls=h2.n===cur?"cur":"done";
+    tl+="<i class='"+cls+"' style='width:"+Math.round(durs[j2]/tot*100)+"%'></i>";
+    lb+=(j2?" · ":"")+(SNAME[h2.n]||h2.name)+" "+fmtDur(h2.dur);
+  }
+  $("#tlbar").innerHTML=tl;
+  $("#tllb").textContent=lb;
+
+  /* decisions */
+  $("#dtext").textContent=d.stage?(d.stage.notes||"—"):"—";
+  $("#dupdated").textContent=d.stage?("STATE "+d.stage.updated+" · "+d.stage.ago):"—";
+
+  /* views */
+  function vsub(x){return d.empty?"netloom PROJECT_DIR":((d.views&&d.views[x])?d.views[x]:"waiting for first render")}
+  refreshImage($("#img-pcb"),ph(d.empty?"No project":"PCB (3D)",vsub("pcb")));
+  refreshImage($("#img-sch"),ph(d.empty?"No project":"Schematic",vsub("sch")));
+  $("#rd-pcb").textContent=(d.views&&d.views.pcb)||"waiting";
+  $("#rd-sch").textContent=(d.views&&d.views.sch)||"waiting";
+
+  /* copper pane: layer tabs from the discovered layer list */
+  var layers=d.layers||[];
+  $("#cu-cnt").textContent=layers.length+" Cu layers";
+  $("#cu-cnt").style.display=layers.length?"inline-block":"none";
+  var ctab="";
+  for(var li=0;li<layers.length;li++)
+    ctab+="<button data-l='"+layers[li]+"' class='"+(li===cuState?"on":"")+"'>"+layers[li]+"</button>";
+  ctab+="<button data-l='Edge.Cuts' class='"+(cuState===layers.length?"on":"")+"'>Edge.Cuts</button>";
+  $("#cu-tabs").innerHTML=ctab;
+  $("#cu-tabs").style.display=layers.length?"flex":"none";
+  document.querySelectorAll("#cu-tabs button").forEach(function(b,idx){
+    b.onclick=function(){cuState=idx;render(DATA[window.__v])};
+  });
+  var lay=cuState<layers.length?layers[cuState]:"Edge.Cuts";
+  refreshImage($("#img-cu"),d.empty||!layers.length?ph("No copper","no layers discovered"):phCu(lay,vsub("cu")));
+  $("#rd-cu").textContent=(d.views&&d.views.cu)?d.views.cu.replace("rendered ",""):"waiting";
+
+  simRender(d);
+
+  /* tools */
+  tickChips(d);
+
+  /* events (+ report peek) */
+  var eh="";
+  if(!d.events.length){
+    eh="<li class='emptyline'>no file events yet</li>";
+  }else for(var e=0;e<d.events.length;e++){
+    var v=d.events[e];
+    eh+="<li class='"+(v.peek?"peek":"")+"'><div class='erow'><span class='tm'>"+v.t+"</span><span class='kk'>"+v.k+"</span>"+
+        "<span class='ff'>"+v.f+"</span>"+(v.agent?"<span class='tag'>AGENT</span>":"<span></span>")+
+        (v.peek?"<span class='tag'>"+(v.open?"▾":"▸")+"</span>":"<span></span>")+"</div>";
+    if(v.rep){
+      var pk="";for(var q=0;q<v.rep.length;q++)pk+="<span class='pk'>"+v.rep[q][0]+" <b>"+v.rep[q][1]+"</b></span>";
+      eh+="<div class='peekrow'>"+pk+"</div>";
+    }
+    eh+="</li>";
+  }
+  $("#events").innerHTML=eh;
+
+  /* runs */
+  var rh="";
+  if(!d.runs||!d.runs.length){
+    rh="<li class='emptyline'>no completed runs yet</li>";
+  }else for(var ri=0;ri<d.runs.length;ri++){
+    var rn=d.runs[ri];
+    var xb=rn.exit==null?"<span class='xb run'>run</span>":(rn.exit===0?"<span class='xb pass'>pass</span>":"<span class='xb fail'>fail</span>");
+    var mt="";for(var m2=0;m2<rn.met.length;m2++)mt+="<span class='pk'>"+rn.met[m2][0]+" <b>"+rn.met[m2][1]+"</b></span>";
+    rh+="<li><div class='rrow'><span class='tm'>"+rn.t+"</span>"+
+        "<span class='rl'><b>"+rn.label+"</b> <span>"+rn.tool+"</span></span>"+xb+
+        "<span class='du'>"+(rn.dur==null?"—":fmt(rn.dur))+"</span><span class='cv2'>▸</span></div>"+
+        "<div class='rdet'>"+rn.detail+mt+"</div></li>";
+  }
+  $("#runs").innerHTML=rh;
+
+  /* bom */
+  var bo=d.bom,bh="",bh2="";
+  if(!bo){
+    bh2="<li class='emptyline'>"+(d.empty?"no project":"no schematic — no BOM")+"</li>";
+    bh="<span>no BOM</span>";
+  }else{
+    bh="<span><b>"+bo.lines+"</b> lines</span><span><b>"+bo.groups.length+"</b> groups</span><span>updated "+bo.updated+"</span>";
+    bh2="<li class='bh'><span class='rf'>REFS</span><span class='vl'>VALUE</span><span class='fp'>FOOTPRINT</span><span class='qt'>QTY</span></li>";
+    for(var bi=0;bi<bo.groups.length;bi++){
+      var g3=bo.groups[bi];
+      bh2+="<li><span class='rf'>"+g3.refs+"</span><span class='vl'>"+g3.value+"</span><span class='fp'>"+g3.fp+"</span><span class='qt'>"+g3.qty+"</span></li>";
+    }
+  }
+  $("#bomhead").innerHTML=bh;
+  $("#bom").innerHTML=bh2;
+
+  chatRender(d);
+  expRender(d);
+}
+
+/* light per-second tick: only NOW meta + chips (keeps sim/chat/scroll state untouched) */
+function tickChips(d){
+  var th="";
+  if(!d.running.length){
+    th="<span class='chip none'>no tool running</span>";
+  }else for(var j=0;j<d.running.length;j++){
+    var r=d.running[j];
+    th+="<span class='chip'><span class='pulse'></span>"+r.label+
+        " <span class='el'>"+r.tool+" · "+fmt(r.elapsed)+"</span></span>";
+  }
+  $("#tools").innerHTML=th;
+  var t=d.running&&d.running[0];
+  if(t&&t.fr)$("#na-meta").textContent=t.tool+" · pass "+t.fr.pass+" · score "+t.fr.score+" · "+fmt(t.elapsed);
+}
+
+/* event delegation: report peek + run detail toggles */
+$("#events").addEventListener("click",function(e){
+  var li=e.target.closest("li.peek");if(!li)return;
+  li.classList.toggle("open");
+  var tg=li.querySelector(".erow .tag:last-child");
+  if(tg)tg.textContent=li.classList.contains("open")?"▾":"▸";
+});
+$("#runs").addEventListener("click",function(e){
+  if(!e.target.closest(".rrow"))return;
+  e.target.closest("li").classList.toggle("open");
+});
+
+/* ---------- chat send (mock: local echo + staged dot states) ---------- */
+$("#chatin").addEventListener("submit",function(e){
+  e.preventDefault();
+  var inp=$("#chatinput"),txt=inp.value.trim();
+  if(!txt||DATA[window.__v].empty)return;
+  inp.value="";
+  var d=DATA[window.__v],id=Math.random().toString(16).slice(2,8);
+  var now=new Date().toTimeString().slice(0,8);
+  d.chat.tail.push({ts:now,role:"user",text:txt,id:id});
+  d.chat.dispatch=d.chat.dispatch||{};d.chat.dispatch[id]="new";
+  render(d);
+  setTimeout(function(){d.chat.dispatch[id]="dispatched";render(d)},1200);
+  setTimeout(function(){
+    d.chat.dispatch[id]="answered";
+    d.chat.tail.push({ts:new Date().toTimeString().slice(0,8),role:"agent",text:"Noted — I'll fold that into the current pass and report back."});
+    render(d);
+  },3200);
+});
+
+/* transcript auto-scroll pause: if user scrolled up, show the new-messages pill */
+$("#transcript").addEventListener("scroll",function(){
+  var tr=$("#transcript");
+  var atBottom=tr.scrollHeight-tr.scrollTop-tr.clientHeight<40;
+  if(!atBottom)$("#newpill").classList.add("on");
+});
+
+/* ---------- export menu toggle ---------- */
+$("#expbtn").addEventListener("click",function(e){
+  e.stopPropagation();
+  if(this.classList.contains("dis"))return;
+  $("#expmenu").classList.toggle("open");
+});
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".expwrap"))$("#expmenu").classList.remove("open");
+});
+
+/* ---------- mock controls (delete in implementation) ---------- */
+var cuState=0;
+function setVariant(v){
+  document.querySelectorAll(".mockbar button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  window.__v=v;cuState=0;simState.an=0;simState.hide={};
+  render(DATA[v]);
+  if(v==="zoomed"){
+    var p=PZ["zp-sch"];
+    if(p&&p.el){var r=$("#zp-sch").getBoundingClientRect();pzZoomAt(p,r.left+r.width*0.6,r.top+r.height*0.4,2.2)}
+  }
+}
+document.querySelectorAll(".mockbar button").forEach(function(b){
+  b.addEventListener("click",function(){setVariant(b.dataset.v)});
+});
+
+/* mock heartbeat: elapsed ticks tick up (light tick only) */
+setInterval(function(){
+  var d=DATA[window.__v];
+  for(var i=0;i<d.running.length;i++)d.running[i].elapsed++;
+  tickChips(d);
+},1000);
+
+/* pane panzoom init (ports are stable; sim mover is re-attached by simRender) */
+pzInit($("#zp-pcb"),$("#img-pcb"));
+pzInit($("#zp-sch"),$("#img-sch"));
+pzInit($("#zp-cu"),$("#img-cu"));
+pzInit($("#zp-sim"),null,true);
+
+setVariant(new URLSearchParams(location.search).get("state")||"running");
+</script>
+</body>
+</html>

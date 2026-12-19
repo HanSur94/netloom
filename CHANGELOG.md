@@ -5,6 +5,12 @@ and versions follow [Semantic Versioning](https://semver.org/) (before 1.0, a mi
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-19
+
+### Fixed
+- The public repository now holds the whole source tree: 0.6.0 was missing the demo boards'
+  fab files and `docs/design/`, which some tests read.
+
 ## [0.6.0] - 2026-12-17
 
 The first public release.
@@ -26,5 +32,6 @@ The first public release.
 - Fab package, Gerber viewer, Freerouting autoroute, autoplace, EAGLE / Altium / EasyEDA import,
   git version history, LAN session sharing, and the `netloom` MCP server.
 
-[Unreleased]: https://github.com/HanSur94/netloom/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/HanSur94/netloom/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/HanSur94/netloom/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/HanSur94/netloom/releases/tag/v0.6.0
