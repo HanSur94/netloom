@@ -1,11 +1,19 @@
 name: ci
 
-# The checks of every pull request and of master (netloom #272). The PR agent of the Software Factory merges a
-# pull request only once the jobs are green. Run the same commands locally: see "Tests" in CONTRIBUTING.md. The runner has no KiCad, ngspice or DeepAgents; tests that need them are skipped with a reason.
+# The checks of every pull request (netloom #272). The PR agent of the Software Factory merges a pull request
+# only once the jobs are green. Run the same commands locally: see "Tests" in CONTRIBUTING.md. The runner has
+# no KiCad, ngspice or DeepAgents; tests that need them are skipped with a reason.
+#
+# Master is not checked again on every merge: each merge already passed on its pull request. A nightly run
+# checks it instead, for pull requests that pass alone and break together. The public repository
+# (HanSur94/netloom) gets one commit per release and no pull requests, so there the push is the check and
+# there is no nightly run.
 on:
   pull_request:
   push:
     branches: [master]
+  schedule:
+    - cron: '30 2 * * *' # before the Mac mini redeploys master at 03:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -17,12 +25,19 @@ concurrency:
 
 jobs:
   python:
+    if: >-
+      (github.event_name != 'push' || github.repository == 'HanSur94/netloom') &&
+      (github.event_name != 'schedule' || github.repository != 'HanSur94/netloom')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      # The installer, first because it takes a second: shellcheck ships with the ubuntu runner image, and
+      # the dry run walks the Linux path up to the Docker checks without changing anything.
+      - run: shellcheck -S warning install.sh bin/netloom scripts/install.sh
+      - run: NETLOOM_REPO="$PWD" NETLOOM_REF="$(git rev-parse --abbrev-ref HEAD)" bash install.sh --dry-run --dir "$RUNNER_TEMP/netloom"
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
@@ -34,6 +49,9 @@ jobs:
       - run: pytest -q -rs -n auto
 
   web:
+    if: >-
+      (github.event_name != 'push' || github.repository == 'HanSur94/netloom') &&
+      (github.event_name != 'schedule' || github.repository != 'HanSur94/netloom')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -49,18 +67,6 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
       - run: npm ci
-      - run: npm run typecheck
       - run: npm test
+      # The build runs tsc --noEmit first, so it is also the typecheck.
       - run: npm run build
-
-  installer:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-      # shellcheck ships with the ubuntu runner image
-      - run: shellcheck -S warning install.sh bin/netloom scripts/install.sh
-      # the Linux path up to the Docker checks, without changing anything
-      - run: NETLOOM_REPO="$PWD" NETLOOM_REF="$(git rev-parse --abbrev-ref HEAD)" bash install.sh --dry-run --dir "$RUNNER_TEMP/netloom"

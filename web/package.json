@@ -1,7 +1,7 @@
 {
   "name": "netloom-web",
   "private": true,
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "netloom v6 client (docs/design/netloom-v6-architecture.md)",
   "type": "module",
   "scripts": {

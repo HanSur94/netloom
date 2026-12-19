@@ -200,6 +200,14 @@ Demo paths used below:
 - Observed (macropad EN-net RC testbench, R3 10k / C4 1u): `t63=0.00999722` s (expected R·C = 10 ms, −0.03 %) and `v_at_10ms=2.08594`. LED branch op-point: `i(v1)=-0.00168763` A (≈1.69 mA), `v(led_a)=1.612365` V (0.11 s).
 - `.meas` lines win; else op-table node voltages. A failed `.meas` lands in `extra.errors` with rc=0. `--want-raw` disables `.meas` on ngspice-47 (expected). Use PULSE sources for transient `.meas` — a DC source gives "out of interval".
 
+### 5.7a Rail voltage drop — `ir_drop.py` (CLI only)
+- `python3 scripts/netloom/ir_drop.py BOARD.kicad_pcb --net NET --source PAD --volts V --load PAD=AMPS [--load ...] [--deck-only] [--json]`; `PAD` is `REF.NUMBER` (e.g. `J1.1`).
+- Builds the copper resistor network of one net (tracks rho·L/(w·t), via barrels over the annulus area with the wall thickness t = copper thickness, pads/vias as nodes), drives the source pad with `--volts`, draws `--load` currents at the load pads and solves the DC operating point with ngspice (`.options klu`, `.op`).
+- Report: voltage and drop per load, loads over 2 % of `--volts` flagged, the worst load, the track with the highest current density, and the smallest width (0.05 mm steps, max 10 mm) that brings the worst drop under the limit as a `set-track-width` operation (`args: ids=[track uuid], width`); its new drop comes from a fresh solve. If no width up to 10 mm is enough the report holds a note instead of a suggestion. The operation is only suggested, never applied.
+- Copper thickness comes from the board stackup; without one 35 µm is used and marked `FALLBACK` (`copper.source` in `--json`). `--json` prints the whole report (`loads`, `worst_load`, `highest_current_density`, `correction`, `copper`, `notes`). Importable: `ir_drop.solve(pcb, net, source, volts, {pad: amps})`.
+- `--deck-only` prints the ngspice deck and needs no ngspice. A full run needs ngspice (`brew install ngspice`); without it the tool exits 4.
+- Limits: copper zones are not part of the network (note "zones not included: the drop shown is an upper bound"); a load without a track/via path to the source is rejected.
+
 ### 5.8 HDL — `hdl_synth` / `hdl_sim` / `hdl_netlist_svg`
 - CLI (from repo root): `python3 scripts/netloom/hdl_synth.py samples/hdl/counter.v --top counter -o /private/tmp/eda-validate/out2/hdl --json` (rc=0, 0.18 s) → `{json_path, cells:22, wires:11, cells_by_type:{…}}` (13,684 B JSON)
 - `python3 scripts/netloom/hdl_sim.py samples/hdl/counter.v --testbench samples/hdl/tb.v --json` (rc=0, 0.12 s) → `pass_hint:"IVERILOG_SIM_PASS count=2"`; verilator lint: `… --simulator verilator --json` (rc=0, 0.16 s, 5.052).

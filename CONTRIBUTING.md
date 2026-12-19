@@ -25,15 +25,17 @@ npm --prefix web ci && npm --prefix web run build
 
 ## Tests
 
-The CI runs two jobs. Run the same commands before you open a pull request:
+The CI runs two jobs on every pull request. Run the same commands before you open one:
 
 ```bash
-# python, from the repository root
+# python, from the repository root (the CI job also shellchecks and dry-runs the installer)
 .venv/bin/pytest -q -n auto
 
-# web
-cd web && npm run typecheck && npm test && npm run build
+# web (the build runs the typecheck first)
+cd web && npm test && npm run build
 ```
+
+Master is checked once a night rather than on every merge.
 
 The CI runner has no KiCad, ngspice or KiCad python; tests that need them are skipped with a
 reason (`pytest -q -rs` lists them). With the tools installed, the same tests run locally.

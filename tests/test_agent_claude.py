@@ -59,7 +59,8 @@ def say(event):
     print(json.dumps(event), flush=True)
 with open(os.environ["FAKE_CLAUDE_LOG"] + ".all", "a") as fh:
     fh.write(json.dumps({"argv": sys.argv[1:], "prompt": prompt}) + "\n")
-if "usage limit is nearly reached" in prompt:      # the hand-off turn
+if ("usage limit is nearly reached" in prompt      # the hand-off turn, after a limit
+        or "reached its limit of" in prompt):     # or after the tool-call cap
     say({"type": "result", "subtype": "success", "is_error": False,
          "result": os.environ.get("FAKE_HANDOFF", "Placed R1. Next: wire C1.")})
     sys.exit(0)
@@ -1059,8 +1060,8 @@ def test_the_worker_treats_a_stopped_claude_turn_as_a_normal_end(claude, monkeyp
                              done=lambda r: (result.append(r), done.set()))
     import time
     deadline = time.time() + 20
-    while time.time() < deadline and not any(
-            "claude code" in str(r.get("text")) for r in netloom.read_chat_tail(claude.dir)[0]):
+    while time.time() < deadline and not any(      # the tool call is answered: the turn is idle
+            '"pads": 8' in str(r.get("text")) for r in netloom.read_chat_tail(claude.dir)[0]):
         time.sleep(0.05)
     netloom.agent_turn_stop(claude.dir, "main")
     assert done.wait(20)

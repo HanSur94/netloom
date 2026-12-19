@@ -5,6 +5,13 @@ and versions follow [Semantic Versioning](https://semver.org/) (before 1.0, a mi
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-19
+
+### Added
+- `netloom ir_drop`: the voltage drop along one net's copper, from a source pad to the load
+  pads, solved with ngspice. Drops above 2 % are flagged, with one track width that brings
+  the worst one under the limit. `--deck-only` writes the ngspice deck without solving it.
+
 ## [0.6.1] - 2026-12-19
 
 ### Fixed
@@ -32,6 +39,7 @@ The first public release.
 - Fab package, Gerber viewer, Freerouting autoroute, autoplace, EAGLE / Altium / EasyEDA import,
   git version history, LAN session sharing, and the `netloom` MCP server.
 
-[Unreleased]: https://github.com/HanSur94/netloom/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/HanSur94/netloom/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/HanSur94/netloom/compare/v0.6.1...v0.6.2
 [0.6.1]: https://github.com/HanSur94/netloom/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/HanSur94/netloom/releases/tag/v0.6.0

@@ -33,6 +33,7 @@ test carries its own skipif it needs no entry. A machine with KiCad runs them al
 """
 import os
 import shutil
+import socketserver
 import sys
 import tempfile
 from pathlib import Path
@@ -40,6 +41,18 @@ from pathlib import Path
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# The test servers run serve_forever() with the default poll of 0.5 s, so every shutdown() in a
+# fixture's teardown waited up to half a second; across the suite that was a minute of CI time.
+# A call that names its own poll_interval (netloom.py's server) keeps it.
+_serve_forever = socketserver.BaseServer.serve_forever
+
+
+def _serve_forever_fast(self, poll_interval=0.05):
+    return _serve_forever(self, poll_interval)
+
+
+socketserver.BaseServer.serve_forever = _serve_forever_fast
 _ENV_KEYS = ("TMPDIR", "TEMP", "TMP")
 
 _original_env = {k: os.environ.get(k) for k in _ENV_KEYS}
